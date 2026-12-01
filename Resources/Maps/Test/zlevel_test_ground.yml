@@ -43,8 +43,6 @@ entities:
         version: 2
         nodes: []
     - type: SpreaderGrid
-    - type: CMUZLevelMapComponent
-      mapAbove: zlevel_test_above
 - proto: WallSolid
   entities:
   - uid: 100

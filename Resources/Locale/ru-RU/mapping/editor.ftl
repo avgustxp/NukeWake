@@ -17,6 +17,7 @@ mapping-visibility-tooltip = Видимость
 mapping-pick-tooltip = Выбрать объект или тайл (Удерживайте {$key})
 mapping-pick-decal-tooltip = Выбрать декаль (Удерживайте {$key})
                              Нажмите среднюю кнопку мыши для переключения между декалями
+mapping-add-zlevel-tooltip = Добавить z-уровень сверху
 mapping-fixgridatmos-tooltip = Добавить атмосферу на грид
 mapping-remove-grid-tooltip = Удалить грид
 mapping-move-grid-tooltip = Переместить грид

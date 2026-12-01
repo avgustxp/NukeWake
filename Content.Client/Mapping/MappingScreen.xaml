@@ -57,6 +57,8 @@
                                                       ToolTip="" Visible="False" />
                         <mapping:MappingActionsButton Name="Move" Access="Public"
                                                       ToolTip="" Visible="False" />
+                        <mapping:MappingActionsButton Name="AddZLevel" Access="Public" ToggleMode="False"
+                                                      ToolTip="{Loc 'mapping-add-zlevel-tooltip'}" />
                         <mapping:MappingActionsButton Name="Pick" Access="Public" />
                         <mapping:MappingActionsButton Name="PickDecal" Access="Public" />
                         <mapping:MappingActionsButton Name="Flip" Access="Public" ToggleMode="False"

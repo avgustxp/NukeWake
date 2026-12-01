@@ -15,6 +15,9 @@ cmu-zlevel-shoot-up-no-level = Нет Z-уровня выше, в который
 cmu-zlevel-shoot-down-blocked-floor = Рядом нет отверстия, через которое можно стрелять вниз.
 cmu-zlevel-shoot-up-blocked-floor = Рядом нет отверстия, через которое можно стрелять вверх.
 
+cmu-zlevel-incoming-fire-above = По вам ведут огонь сверху!
+cmu-zlevel-incoming-fire-below = По вам ведут огонь снизу!
+
 cmu-zlevel-voice-from-up = {$name} (сверху)
 cmu-zlevel-voice-from-down = {$name} (снизу)
 

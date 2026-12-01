@@ -17,6 +17,7 @@ mapping-visibility-tooltip = Visibility
 mapping-pick-tooltip = Pick entity or tile (Hold {$key})
 mapping-pick-decal-tooltip = Pick decal (Hold {$key})
                              Press the middle mouse button to switch between decals
+mapping-add-zlevel-tooltip = Add a z-level above this map
 mapping-fixgridatmos-tooltip = Add atmosphere to the grid
 mapping-remove-grid-tooltip = Remove grid
 mapping-move-grid-tooltip = Move grid

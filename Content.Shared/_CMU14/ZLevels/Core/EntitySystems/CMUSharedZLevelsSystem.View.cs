@@ -247,6 +247,29 @@ public abstract partial class CMUSharedZLevelsSystem
 
         return false;
     }
+
+    /// <summary>
+    /// Whether the straight line between two points on <paramref name="map"/> only crosses
+    /// opening tiles. Used by cross-Z aiming to tell a hole in the floor from solid ground.
+    /// </summary>
+    public bool IsZShotPathOpen(EntityUid map, Vector2 from, Vector2 to)
+    {
+        if (!_gridQuery.TryComp(map, out var grid))
+            return false;
+
+        var distance = Vector2.Distance(from, to);
+        var step = MathF.Max(0.1f, grid.TileSize * 0.5f);
+        var steps = Math.Max(1, (int) MathF.Ceiling(distance / step));
+
+        for (var i = 0; i <= steps; i++)
+        {
+            var position = Vector2.Lerp(from, to, i / (float) steps);
+            if (!CMUZLevelOpeningCache.IsOpeningTile(map, grid, position, _map, TilDefMan))
+                return false;
+        }
+
+        return true;
+    }
 }
 
 public sealed partial class CMUToggleZLevelLookUpAction : InstantActionEvent

@@ -28,6 +28,7 @@ public sealed partial class ScalingViewport
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private ProfManager _prof = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IOverlayManager _overlayManager = default!;
 
     private static readonly ProtoId<ShaderPrototype> StencilClearShader = "StencilClear";
     private static readonly ProtoId<ShaderPrototype> StencilMaskShader = "StencilMask";
@@ -52,6 +53,11 @@ public sealed partial class ScalingViewport
     private readonly ZEye _stairPreviewEye = new();
     private IClydeViewport? _stairPreviewViewport;
     private bool _drawStairPreviewComposite;
+
+    // The engine's placement overlay is tied to the local player's map and crashes when
+    // drawn with a z-level eye that points at another map, so hide it on those passes.
+    private Overlay? _placementOverlay;
+    private bool _placementOverlaySuppressed;
 
     /// <summary>
     /// We are looking for at least one empty tile on the screen.
@@ -279,13 +285,49 @@ public sealed partial class ScalingViewport
                 }
 
                 viewport.ClearColor = depth == lowestDepth ? Color.Black : null;
+
+                SetPlacementOverlaySuppressed(depth != 0);
                 viewport.Render();
+                SetPlacementOverlaySuppressed(false);
             }
         }
 
         // Restore the Eye
         Eye = fallbackEye;
         viewport.Eye = Eye;
+    }
+
+    /// <summary>
+    /// Hides the engine placement overlay while rendering z-level passes whose eye is on a
+    /// different map. Its mouse coordinates are always on the local player's map, which makes
+    /// its grid projection throw if it is drawn with another map's eye.
+    /// </summary>
+    private void SetPlacementOverlaySuppressed(bool suppressed)
+    {
+        if (suppressed == _placementOverlaySuppressed)
+            return;
+
+        if (_placementOverlay is null)
+        {
+            foreach (var overlay in _overlayManager.AllOverlays)
+            {
+                if (overlay.GetType().FullName == "Robust.Client.Placement.PlacementManager+PlacementOverlay")
+                {
+                    _placementOverlay = overlay;
+                    break;
+                }
+            }
+
+            if (_placementOverlay is null)
+                return;
+        }
+
+        if (suppressed)
+            _overlayManager.RemoveOverlay(_placementOverlay);
+        else
+            _overlayManager.AddOverlay(_placementOverlay);
+
+        _placementOverlaySuppressed = suppressed;
     }
 
     private MapId GetWeatherSourceMapId(EntityUid baseMap, MapId fallback)
@@ -312,7 +354,9 @@ public sealed partial class ScalingViewport
 
         _stairPreviewViewport.Eye = _stairPreviewEye;
         _stairPreviewViewport.ClearColor = Color.Transparent;
+        SetPlacementOverlaySuppressed(true);
         _stairPreviewViewport.Render();
+        SetPlacementOverlaySuppressed(false);
         _drawStairPreviewComposite = true;
     }
 

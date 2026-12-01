@@ -17,8 +17,12 @@
     heightCurve:
     - 1.05
     - 1.05
+    - 0.575
     - 0.1
     stick: true
+    # Stairs must not force-reveal the level above while you simply stand
+    # on the lower floor near them. Use the explicit "look up" action instead.
+    previewUpLevel: false
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic

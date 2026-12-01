@@ -132,6 +132,7 @@ public sealed class MappingState : GameplayStateBase
         Screen.Decals.GetPrototypeData += OnGetData;
         Screen.Decals.SelectionChanged += OnSelected;
 
+        Screen.AddZLevel.OnPressed += OnAddZLevelPressed;
         Screen.Pick.OnPressed += OnPickPressed;
         Screen.PickDecal.OnPressed += OnPickDecalPressed;
         Screen.EntityReplaceButton.OnToggled += OnEntityReplacePressed;
@@ -183,6 +184,7 @@ public sealed class MappingState : GameplayStateBase
         Screen.Decals.GetPrototypeData -= OnGetData;
         Screen.Decals.SelectionChanged -= OnSelected;
 
+        Screen.AddZLevel.OnPressed -= OnAddZLevelPressed;
         Screen.Pick.OnPressed -= OnPickPressed;
         Screen.PickDecal.OnPressed -= OnPickDecalPressed;
         Screen.EntityReplaceButton.OnToggled -= OnEntityReplacePressed;
@@ -900,6 +902,21 @@ public sealed class MappingState : GameplayStateBase
     #endregion
 
     #region Mapping Actions
+    private void OnAddZLevelPressed(ButtonEventArgs args)
+    {
+        if (Screen.MoveGrid.Pressed && _gridDrag.Enabled)
+            _consoleHost.ExecuteCommand("griddrag");
+
+        if (_placement.Eraser)
+            _placement.ToggleEraser();
+
+        Deselect();
+        Screen.UnPressActionsExcept(new Control());
+        Meta.State = CursorState.None;
+
+        _consoleHost.ExecuteCommand("znetwork-add-above");
+    }
+
     private void OnPickPressed(ButtonEventArgs args)
     {
         if (args.Button.Pressed)

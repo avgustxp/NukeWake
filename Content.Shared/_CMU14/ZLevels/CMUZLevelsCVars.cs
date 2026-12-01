@@ -15,9 +15,6 @@ public sealed partial class CMUZLevelsCVars : CVars
     public static readonly CVarDef<int> MaxRenderDepth =
         CVarDef.Create("cmu.zlevels.max_render_depth", 8, CVar.REPLICATED | CVar.SERVER);
 
-    public static readonly CVarDef<bool> BlurEnabled =
-        CVarDef.Create("cmu.zlevels.blur_enabled", true, CVar.CLIENTONLY | CVar.ARCHIVE);
-
     public static readonly CVarDef<bool> WeatherLowerLayers =
         CVarDef.Create("cmu.zlevels.weather_lower_layers", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 

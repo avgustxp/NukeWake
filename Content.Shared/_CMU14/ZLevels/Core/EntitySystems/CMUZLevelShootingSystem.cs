@@ -9,6 +9,7 @@ using Content.Shared.Wieldable.Components;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._CMU14.ZLevels.Core.EntitySystems;
@@ -39,6 +40,8 @@ public sealed partial class CMUZLevelShootingSystem : EntitySystem
                     },
                     handle: false))
             .Register<CMUZLevelShootingSystem>();
+
+        SubscribeAllEvent<CMUZLevelSetAimDownEvent>(OnSetAimDown);
     }
 
     public override void Shutdown()
@@ -47,9 +50,48 @@ public sealed partial class CMUZLevelShootingSystem : EntitySystem
         CommandBinds.Unregister<CMUZLevelShootingSystem>();
     }
 
+    private void OnSetAimDown(CMUZLevelSetAimDownEvent ev, EntitySessionEventArgs args)
+    {
+        if (_timing.ApplyingState ||
+            args.SenderSession.AttachedEntity is not { } user)
+        {
+            return;
+        }
+
+        SetAimDown(user, ev.AimDown);
+    }
+
     private void OnLookUpEnabled(Entity<CMUZLevelViewerComponent> ent, ref CMUZLevelLookUpEnabledEvent args)
     {
         TryDisableShootDown(ent);
+    }
+
+    public bool IsAimingDown(EntityUid user)
+    {
+        return TryComp<CMUZLevelShooterComponent>(user, out var shooter) && shooter.AimDown;
+    }
+
+    public void SetAimDown(EntityUid user, bool enabled)
+    {
+        if (!TryComp<CMUZLevelShooterComponent>(user, out var shooter))
+        {
+            if (!enabled)
+                return;
+
+            shooter = EnsureComp<CMUZLevelShooterComponent>(user);
+        }
+
+        if (shooter.AimDown == enabled)
+            return;
+
+        shooter.AimDown = enabled;
+        DirtyField(user, shooter, nameof(CMUZLevelShooterComponent.AimDown));
+    }
+
+    // The client needs the same answer the server will get, wield check included.
+    public int GetShotOffset(EntityUid shooter)
+    {
+        return GetRequestedShotOffset(shooter, requireReadyGunForLookUp: true);
     }
 
     private void OnGunUnwielded(Entity<GunComponent> ent, ref ItemUnwieldedEvent args)
@@ -235,7 +277,7 @@ public sealed partial class CMUZLevelShootingSystem : EntitySystem
         var fromMap = _transform.ToMapCoordinates(fromCoordinates);
         var toMap = _transform.ToMapCoordinates(toCoordinates);
         var clampedTo = ClampCrossZShotTarget(fromMap.Position, toMap.Position);
-        if (!_zLevels.TryFindZShotOpening(shooterMap.Value, targetMap.Value, offset, fromMap.Position, clampedTo, out _))
+        if (!_zLevels.TryFindZShotOpening(shooterMap.Value, targetMap.Value, offset, fromMap.Position, clampedTo, out var opening))
         {
             PopupSelf(shooter, offset > 0
                 ? "cmu-zlevel-shoot-up-blocked-floor"
@@ -244,11 +286,10 @@ public sealed partial class CMUZLevelShootingSystem : EntitySystem
         }
 
         var renderOffset = GetCrossZRenderOffset(offset);
-        var targetFrom = new MapCoordinates(fromMap.Position - renderOffset, map.MapId);
-        var targetTo = new MapCoordinates(clampedTo - renderOffset, map.MapId);
+        GetCrossZProjectilePath(opening, clampedTo, renderOffset, out var projectileFrom, out var projectileTo);
 
-        adjustedFromCoordinates = _transform.ToCoordinates(targetFrom);
-        adjustedToCoordinates = _transform.ToCoordinates(targetTo);
+        adjustedFromCoordinates = _transform.ToCoordinates(new MapCoordinates(projectileFrom, map.MapId));
+        adjustedToCoordinates = _transform.ToCoordinates(new MapCoordinates(projectileTo, map.MapId));
         return true;
     }
 
@@ -277,7 +318,7 @@ public sealed partial class CMUZLevelShootingSystem : EntitySystem
         }
 
         var clampedTo = ClampCrossZShotTarget(fromCoordinates.Position, toCoordinates.Position);
-        if (!_zLevels.TryFindZShotOpening(shooterMap.Value, targetMap.Value, offset, fromCoordinates.Position, clampedTo, out _))
+        if (!_zLevels.TryFindZShotOpening(shooterMap.Value, targetMap.Value, offset, fromCoordinates.Position, clampedTo, out var opening))
         {
             PopupSelf(shooter, offset > 0
                 ? "cmu-zlevel-shoot-up-blocked-floor"
@@ -286,9 +327,37 @@ public sealed partial class CMUZLevelShootingSystem : EntitySystem
         }
 
         var renderOffset = GetCrossZRenderOffset(offset);
-        adjustedFromCoordinates = new MapCoordinates(fromCoordinates.Position - renderOffset, map.MapId);
-        adjustedToCoordinates = new MapCoordinates(clampedTo - renderOffset, map.MapId);
+        GetCrossZProjectilePath(opening, clampedTo, renderOffset, out var projectileFrom, out var projectileTo);
+
+        adjustedFromCoordinates = new MapCoordinates(projectileFrom, map.MapId);
+        adjustedToCoordinates = new MapCoordinates(projectileTo, map.MapId);
         return true;
+    }
+
+    /// <summary>
+    /// Builds the projectile path for a cross-Z shot. The projectile starts at the opening
+    /// between the levels instead of at the shooter, so it cannot immediately collide with
+    /// the floor/ceiling geometry next to the hole and actually reaches entities below.
+    /// </summary>
+    private static void GetCrossZProjectilePath(
+        Vector2 opening,
+        Vector2 clampedTo,
+        Vector2 renderOffset,
+        out Vector2 projectileFrom,
+        out Vector2 projectileTo)
+    {
+        projectileFrom = opening - renderOffset;
+        var target = clampedTo - renderOffset;
+        var direction = target - projectileFrom;
+
+        if (direction.LengthSquared() <= 0.001f)
+        {
+            projectileTo = target;
+            return;
+        }
+
+        var distance = Math.Max(1f, direction.Length());
+        projectileTo = projectileFrom + Vector2.Normalize(direction) * distance;
     }
 
     private static Vector2 GetCrossZRenderOffset(int offset)
@@ -314,11 +383,9 @@ public sealed partial class CMUZLevelShootingSystem : EntitySystem
 
     private int GetRequestedShotOffset(EntityUid shooter, bool requireReadyGunForLookUp = false)
     {
-        if (TryComp<CMUZLevelShooterComponent>(shooter, out var shooterComp) &&
-            shooterComp.ShootDown)
-        {
+        TryComp<CMUZLevelShooterComponent>(shooter, out var shooterComp);
+        if (shooterComp is { ShootDown: true })
             return -1;
-        }
 
         if (TryComp<CMUZLevelViewerComponent>(shooter, out var viewer) &&
             viewer.LookUp &&
@@ -327,6 +394,18 @@ public sealed partial class CMUZLevelShootingSystem : EntitySystem
             return 1;
         }
 
+        if (shooterComp is { AimDown: true } &&
+            (!requireReadyGunForLookUp || HasReadyGun(shooter)))
+        {
+            return -1;
+        }
+
         return 0;
     }
+}
+
+[Serializable, NetSerializable]
+public sealed class CMUZLevelSetAimDownEvent(bool aimDown) : EntityEventArgs
+{
+    public readonly bool AimDown = aimDown;
 }

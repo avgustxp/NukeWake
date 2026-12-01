@@ -15,6 +15,9 @@ cmu-zlevel-shoot-up-no-level = There is no Z-level above to shoot into.
 cmu-zlevel-shoot-down-blocked-floor = There is no opening nearby to shoot down through.
 cmu-zlevel-shoot-up-blocked-floor = There is no opening nearby to shoot up through.
 
+cmu-zlevel-incoming-fire-above = You are taking fire from above!
+cmu-zlevel-incoming-fire-below = You are taking fire from below!
+
 cmu-zlevel-voice-from-up = {$name} (from above)
 cmu-zlevel-voice-from-down = {$name} (from below)
 
