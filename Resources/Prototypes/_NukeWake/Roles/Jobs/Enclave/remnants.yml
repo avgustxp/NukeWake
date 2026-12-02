@@ -1,5 +1,5 @@
 - type: startingGear
-  id: EnclaveSergeantGear
+  id: EnclaveRemnantsSergeantGear
   equipment:
     jumpsuit: N14ClothingUniformJumpsuitEnclave
     head: N14ClothingHeadHatEnclaveOfficer
@@ -11,7 +11,7 @@
     belt: ClothingBeltEnclave
 
 - type: startingGear
-  id: EnclavePrivateGear
+  id: EnclaveRemnantsPrivateGear
   equipment:
     jumpsuit: N14ClothingUniformJumpsuitEnclave
     mask: ClothingMaskGasRiot

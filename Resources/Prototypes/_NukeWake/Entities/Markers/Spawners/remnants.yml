@@ -1,0 +1,43 @@
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointEnclaveRemnantsSergeant
+  name: Enclave Remnants Sergeant sleeper
+  suffix: Spawner, Enclave Remnants Sergeant Ghost Role, Player Appearance
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRole
+    whitelisted: true
+    name: ghost-role-information-enclave-sergeant
+    description: ghost-role-information-enclave-sergeant-description
+    rules: ghost-role-information-enclave-rules
+    requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - Human
+  - type: CloningAppearance
+    startingGear: EnclaveRemnantsSergeantGear
+    components:
+    - type: GlobalAntagonist
+      antagonistPrototype: globalAntagonistGhostRole
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointEnclaveRemnantsPrivate
+  name: Enclave Remnants Private sleeper
+  suffix: Spawner, Enclave Remnants Private Ghost Role, Player Appearance
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRole
+    whitelisted: true
+    name: ghost-role-information-enclave-private
+    description: ghost-role-information-enclave-private-description
+    rules: ghost-role-information-enclave-rules
+    requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - Human
+  - type: CloningAppearance
+    startingGear: EnclaveRemnantsPrivateGear
+    components:
+    - type: GlobalAntagonist
+      antagonistPrototype: globalAntagonistGhostRole
