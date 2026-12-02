@@ -1,7 +1,7 @@
 - type: entity
   parent: MarkerBase
   id: SpawnPointEnclaveRemnantsSergeant
-  name: Enclave Remnants Sergeant sleeper
+  name: spawn-point-enclave-remnants-sergeant
   suffix: Spawner, Enclave Remnants Sergeant Ghost Role, Player Appearance
   components:
   - type: GhostTakeoverAvailable
@@ -23,7 +23,7 @@
 - type: entity
   parent: MarkerBase
   id: SpawnPointEnclaveRemnantsPrivate
-  name: Enclave Remnants Private sleeper
+  name: spawn-point-enclave-remnants-solider
   suffix: Spawner, Enclave Remnants Private Ghost Role, Player Appearance
   components:
   - type: GhostTakeoverAvailable
