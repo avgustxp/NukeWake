@@ -14,6 +14,7 @@ using Content.Server.Sticky.Components;
 using Content.Server.Sticky.Systems;
 using Content.Server._Forge.NPC;
 using Content.Shared._N14.RandomEncounters;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -55,6 +56,7 @@ public sealed class N14RaiderAssaultSystem : EntitySystem
     [Dependency] private readonly PathfindingSystem _pathfinding = default!;
     [Dependency] private readonly StickySystem _sticky = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -687,8 +689,9 @@ public sealed class N14RaiderAssaultSystem : EntitySystem
     }
 
     /// <summary>
-    /// Spawns C4 on the sapper and starts the standard sticky do-after on the wall.
-    /// The <c>startOnStick</c> trigger then arms and detonates the charge, opening a hole.
+    /// Spawns C4 into the sapper's hand and starts the standard sticky do-after on
+    /// the wall. The <c>startOnStick</c> trigger then arms and detonates the charge,
+    /// opening a hole.
     /// </summary>
     private void PlantCharge(
         EntityUid sapper,
@@ -702,7 +705,11 @@ public sealed class N14RaiderAssaultSystem : EntitySystem
 
         var charge = Spawn(BreachChargePrototype, _transform.GetMapCoordinates(sapper));
 
-        if (!TryComp<StickyComponent>(charge, out var sticky) ||
+        // The charge has to stay in the sapper's hand for the whole do-after.
+        // Force the pickup so a weapon in hand is dropped instead of leaving the
+        // C4 on the floor.
+        if (!_hands.TryForcePickupAnyHand(sapper, charge, checkActionBlocker: false) ||
+            !TryComp<StickyComponent>(charge, out var sticky) ||
             !_sticky.TryStartSticking(charge, sapper, wall, sticky, needHand: false))
         {
             // Could not start planting; release the wall so another attempt can happen.

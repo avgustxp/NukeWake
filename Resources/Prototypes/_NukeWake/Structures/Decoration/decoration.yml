@@ -1,0 +1,247 @@
+# Decor and structures made from the _NukeWake decoration sprites.
+
+# Cardboard boxes. boxes.rsi has 6 states, so each one is a separate entity.
+- type: entity
+  parent: N14DecorFloorCardboard
+  id: N14DecorBoxesCardboard1
+  name: cardboard boxes
+  description: cardboard scrap boxes
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/boxes.rsi
+    state: base
+
+- type: entity
+  parent: N14DecorFloorCardboard
+  id: N14DecorBoxesCardboard2
+  name: cardboard boxes
+  description: cardboard scrap boxes
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/boxes.rsi
+    state: base2
+
+- type: entity
+  parent: N14DecorFloorCardboard
+  id: N14DecorBoxesCardboard3
+  name: cardboard boxes
+  description: cardboard scrap boxes
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/boxes.rsi
+    state: base3
+
+- type: entity
+  parent: N14DecorFloorCardboard
+  id: N14DecorBoxesCardboard4
+  name: cardboard boxes
+  description: cardboard scrap boxes
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/boxes.rsi
+    state: base4
+
+- type: entity
+  parent: N14DecorFloorCardboard
+  id: N14DecorBoxesCardboard5
+  name: cardboard boxes
+  description: cardboard scrap boxes
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/boxes.rsi
+    state: base5
+
+- type: entity
+  parent: N14DecorFloorCardboard
+  id: N14DecorBoxesCardboard6
+  name: cardboard boxes
+  description: cardboard scrap boxes
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/boxes.rsi
+    state: base6
+
+# Crashed Enclave vertibird. The entity is rotated on map init so its fixture
+# (collision) follows the diagonal hull, while the parent sprite noRot keeps
+# the sprite itself upright. A plain Transform rot in the prototype is reset
+# when the entity is spawned at map coordinates, hence the component.
+- type: entity
+  parent: N14CrashedVertibird
+  id: N14CrashedVertibirdEnclave
+  name: crashed Enclave vertibird
+  description: A crashed vertibird bearing Enclave markings.
+  components:
+  - type: N14FixedRotation
+    rotation: -210
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/cruchedvertibirdenclave.rsi
+    state: base
+    scale: 1.5, 1.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-3.7,-1.2,2.6,1.2"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+        - BulletImpassable
+
+# Flags.
+- type: entity
+  parent: NTFlag
+  id: N14FlagEnclave
+  name: Enclave flag
+  description: A flag of the Enclave.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/flags.rsi
+    state: enclaveflag
+
+- type: entity
+  parent: NTFlag
+  id: N14FlagUSA
+  name: United States flag
+  description: A flag of the pre-war United States.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/flags.rsi
+    state: usaflag
+
+# Large crates. They use a large collision box and cannot be pulled or
+# searched, matching the metal shop shelf layer.
+- type: entity
+  parent: N14ShelfMetalShop
+  id: N14CrateLargeBase
+  abstract: true
+  components:
+  - type: Sprite
+    offset: 0, 0
+    state: base
+    scale: 1.3, 1.3
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.4,-0.8,1.4,0.8"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: RemoveComponents
+    components:
+    - Pullable
+    - Storage
+    - UserInterface
+    - ContainerContainer
+
+- type: entity
+  parent: N14CrateLargeBase
+  id: N14CrateBOSGray
+  name: Brotherhood crate
+  description: A large grey Brotherhood of Steel crate.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/largeBOSgraycrate.rsi
+
+- type: entity
+  parent: N14CrateLargeBase
+  id: N14CrateBrownLarge
+  name: large brown crate
+  description: A large brown crate.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/largebrowncrate.rsi
+
+- type: entity
+  parent: N14CrateLargeBase
+  id: N14CrateGreyLarge
+  name: large grey crate
+  description: A large grey crate.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/largegreycrate.rsi
+
+- type: entity
+  parent: N14CrateLargeBase
+  id: N14CrateSunsetBrownLarge
+  name: Sunset Sarsaparilla crate
+  description: A large brown crate with a Sunset Sarsaparilla logo.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/largesunsetbrowncrate.rsi
+
+- type: entity
+  parent: N14CrateLargeBase
+  id: N14CrateYellowLarge
+  name: large yellow crate
+  description: A large yellow crate.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/largeyellowcrate.rsi
+
+# Floor signs, built like StreetFurnitureBillboardRedrocket1worn. The
+# collision box sits at the bottom of the sprite and uses the wall layer.
+- type: entity
+  parent: N14SignFloorBase
+  id: N14SignPoseidonEnergi
+  name: Poseidon Energy sign
+  description: A neon Poseidon Energy sign.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/poseidonenergisign.rsi
+    offset: 0, 0.5
+    scale: 1.5, 1.5
+    layers:
+    - state: base
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "0.1,-0.9,-0.07,-0.09"
+        density: 60
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+
+- type: entity
+  parent: N14SignFloorBase
+  id: N14SignNewVegas
+  name: New Vegas sign
+  description: A large New Vegas sign.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/newvegassign.rsi
+    offset: 0, 2
+    scale: 1.5, 1.5
+    layers:
+    - state: newvegas-logo
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.4,1,-0.6,-1.7"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-1.6,1,-1.8,-1.7"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer

@@ -1,0 +1,22 @@
+# Tables made from the _NukeWake table sprites.
+# The parent N14TableMetalWide provides the table collision and layer.
+
+- type: entity
+  parent: N14TableMetalWide
+  id: N14TableDust
+  name: dusty table
+  description: A wide metal table covered in dust.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Furniture/Tables/dusttable.rsi
+    state: base
+
+- type: entity
+  parent: N14TableMetalWide
+  id: N14TableEnclave
+  name: Enclave table
+  description: A wide metal table bearing Enclave markings.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Furniture/Tables/enclavetable.rsi
+    state: base
