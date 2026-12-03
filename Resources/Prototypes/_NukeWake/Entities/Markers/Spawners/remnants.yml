@@ -8,7 +8,7 @@
   - type: GhostRole
     whitelisted: true
     name: ghost-role-information-enclave-sergeant
-    description: ghost-role-information-enclave-sergeant-description
+    description: ghost-role-information-enclave-remnants-sergeant-description
     rules: ghost-role-information-enclave-remnants-rules
     requirements:
     - !type:CharacterSpeciesRequirement
@@ -36,7 +36,7 @@
   - type: GhostRole
     whitelisted: true
     name: ghost-role-information-enclave-solider
-    description: ghost-role-information-enclave-solider-description
+    description: ghost-role-information-enclave-remnants-solider-description
     rules: ghost-role-information-enclave-remnants-rules
     requirements:
     - !type:CharacterSpeciesRequirement
