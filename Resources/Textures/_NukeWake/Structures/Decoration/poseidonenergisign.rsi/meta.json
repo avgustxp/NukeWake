@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "license": "All Rights Reserved",
+  "copyright": "Sprited by bane",
+  "size": {
+    "x": 48,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "base"
+    }
+  ]
+}

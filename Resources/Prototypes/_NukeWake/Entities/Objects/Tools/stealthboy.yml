@@ -1,0 +1,30 @@
+# Personal stealth device made from the _NukeWake stealth boy sprite.
+
+- type: entity
+  parent: BaseItem
+  id: N14StealthBoy
+  name: stealth boy
+  description: A pre-war personal cloaking device. Activate it to disappear for four minutes.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Objects/Tools/stealthboy.rsi
+    layers:
+    - state: icon
+      map: [ "enum.ToggleVisuals.Layer" ]
+  - type: Item
+    sprite: _NukeWake/Objects/Tools/stealthboy.rsi
+    size: Small
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleVisuals.Toggled:
+        enum.ToggleVisuals.Layer:
+          True: { state: icon-activated }
+          False: { state: icon }
+  - type: ItemToggle
+    predictable: false
+  - type: UseDelay
+    delay: 1
+  - type: N14StealthBoy
+    duration: 240
+    visibility: 0.1
