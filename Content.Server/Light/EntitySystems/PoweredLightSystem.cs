@@ -280,7 +280,7 @@ namespace Content.Server.Light.EntitySystems
         }
         #endregion
 
-        private void UpdateLight(EntityUid uid,
+        public void UpdateLight(EntityUid uid,
             PoweredLightComponent? light = null,
             ApcPowerReceiverComponent? powerReceiver = null,
             AppearanceComponent? appearance = null)
