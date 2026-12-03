@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "license": "All Rights Reserved",
+  "copyright": "Sprited by VilllL",
+  "size": {
+    "x": 128,
+    "y": 158
+  },
+  "states": [
+    {
+      "name": "newvegas-logo"
+    }
+  ]
+}

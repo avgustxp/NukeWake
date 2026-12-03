@@ -7,9 +7,9 @@ ui-options-tab-audio = Audio
 ui-options-tab-network = Network
 ui-options-tab-misc = General
 
-ui-options-apply = Apply
-ui-options-reset-all = Reset All
-ui-options-default = Default
+ui-options-apply = Save & apply
+ui-options-reset-all = Reset changed
+ui-options-default = Reset to defaults
 
 # Misc/General menu
 
@@ -89,7 +89,7 @@ ui-options-hud-theme-minimalist = Minimalist
 ui-options-hud-theme-ashen = Ashen
 ui-options-hud-theme-fallout2 = Fallout2
 ui-options-vp-stretch = Stretch viewport to fit game window
-ui-options-vp-scale = Fixed viewport scale: x{ $scale }
+ui-options-vp-scale = Fixed viewport scale:
 ui-options-vp-integer-scaling = Prefer integer scaling (might cause black bars/clipping)
 ui-options-vp-integer-scaling-tooltip = If this option is enabled, the viewport will be scaled using an integer value
                                         at specific resolutions. While this results in crisp textures, it also often
@@ -102,7 +102,7 @@ ui-options-vp-vertical-fit-tooltip = When enabled, the main viewport will ignore
 ui-options-vp-low-res = Low-resolution viewport
 ui-options-parallax-low-quality = Low-quality Parallax (background)
 ui-options-fps-counter = Show FPS counter
-ui-options-vp-width = Viewport width: { $width }
+ui-options-vp-width = Viewport width:
 ui-options-hud-layout = HUD layout:
 
 ## Controls menu
@@ -299,3 +299,94 @@ cmd-options-help = Usage: options [tab]
 ui-options-function-look-up = Look up/Take aim
 ui-options-function-auto-get-up = Automatically get up after falling
 ui-options-function-hold-look-up = Hold down the key to aim
+
+## Starlight lighting
+ui-options-lighting-title = Lighting & Atmosphere
+ui-options-screen-brightness = Screen brightness
+ui-options-light-boost = Light source brightness
+ui-options-light-tonemap = Soft light
+ui-options-gi = Light reflection
+ui-options-gi-rays = Quality
+ui-options-night-vision = Night vision
+ui-options-night-vision-strength = Intensity
+ui-options-vignette = Vignette
+ui-options-vignette-strength = Intensity
+ui-options-bloom = Bloom
+ui-options-bloom-strength = Intensity
+ui-options-bloom-threshold = Threshold
+ui-options-bloom-radius = Radius
+ui-options-film-grain = Film grain
+ui-options-film-grain-strength = Intensity
+ui-options-light-tonemap-tooltip = Rolls off bright spots where lights overlap, so sprites don't wash out.
+ui-options-gi-tooltip = Lit walls throw some of their light back onto the floor around them. Costs some GPU time.
+ui-options-gi-rays-desc = Rays per pixel. More is smoother and slower.
+ui-options-night-vision-tooltip = Poorly lit areas lose their colour and turn cold blue, the way the eye sees in the dark.
+ui-options-vignette-tooltip = Darkens the edges of the view.
+ui-options-bloom-tooltip = Screens, lamps and other glowing things bleed light around them. Costs some performance.
+ui-options-bloom-threshold-desc = How much brighter than its light a pixel has to be to glow. Lower makes more things glow.
+ui-options-bloom-radius-desc = How far the glow spreads.
+ui-options-film-grain-tooltip = Draws a light film grain over the view.
+ui-options-atmosphere-label = Lighting and atmosphere
+ui-options-screen-brightness-desc = Lifts dim areas of the view. Pitch black stays black.
+ui-options-light-boost-desc = Makes every lamp a little brighter and reach a little further.
+ui-options-display-label = Display
+ui-options-quality-label = Quality
+ui-options-viewport-label = Viewport
+ui-options-vp-scale-label = Viewport scale
+ui-options-vp-width-label = Viewport width
+ui-options-ambient-occlusion = Ambient occlusion
+ui-options-ambient-occlusion-tooltip = Soft shadows in corners and near walls. Disabling improves performance.
+ui-options-post-process = Post-processing
+ui-options-post-process-tooltip = Additional screen post-processing effects (additive lighting blending).
+
+ui-options-value-percent = { TOSTRING($value, "P0") }
+ui-options-misc-label = Misc
+ui-options-vp-scale-value = x{ $scale }
+ui-options-filter-label = Scaling filter:
+ui-options-filter-nearest = Nearest (no smoothing)
+ui-options-filter-bilinear = Bilinear (smoothed)
+ui-options-particles-label = Particle Quality:
+ui-options-particles-off = Off
+ui-options-particles-low = Low
+ui-options-particles-medium = Medium
+ui-options-particles-high = High
+ui-options-sprite-quality = Weather Quality:
+ui-options-sprite-quality-low = Low
+ui-options-sprite-quality-medium = Medium
+ui-options-sprite-quality-high = High
+ui-options-sprite-quality-tooltip =
+    Selects the visual quality used by sprites and effects that provide alternate versions.
+ui-options-interaction-particles = Interaction particles:
+ui-options-interaction-particles-all = All
+ui-options-interaction-particles-without-inhand = Except In-hand
+ui-options-interaction-particles-none = None
+ui-options-interaction-particles-tooltip =
+    In-hand and inventory particles are only shown for actions performed by your character.
+ui-options-footprint-visibility = Footprints:
+ui-options-footprint-visibility-all = All
+ui-options-footprint-visibility-half = Half
+ui-options-footprint-visibility-none = None
+ui-options-footprint-visibility-tooltip = Controls how many footprints and drag marks are shown.
+ui-options-show-stains = Show clothing stains
+ui-options-trace = Display the bullet's trace
+ui-options-trace-tooltip =
+    If you're lagging while shooting, uncheck this box,
+    and the hitscan won't display the texture of the smoke behind the flying bullet.
+ui-options-holes = Display the bullet's holes
+ui-options-holes-tooltip =
+    If you're lagging while shooting, uncheck this box,
+    and the hitscan won't display the texture of the bullet holes.
+ui-options-sparks = Display sparks
+ui-options-sparks-tooltip =
+    If you're lagging while shooting, uncheck this box,
+    and the hitscan won't display sparks when the bullet hits a surface.
+ui-options-hitscan-prediction = Predict your own shots
+ui-options-hitscan-prediction-tooltip =
+    Draws your bullets the moment you fire instead of waiting for the server.
+    The server still decides what was hit.
+cp14-ui-options-postprocess = Additive lighting
+cp14-ui-options-postprocess-tooltip =
+    When enabled, cosmetic post-processing effects such as
+    additive lighting will be present. This does not control
+    post-process effects that affect the game or otherwise
+    carry some form of gameplay-related meaning.

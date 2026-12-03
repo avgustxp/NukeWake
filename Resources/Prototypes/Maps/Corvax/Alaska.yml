@@ -1,4 +1,4 @@
-# Author Info
+﻿# Author Info
 # GitHub: https://github.com/Forge-Station/nuclear-14
 # Discord: pekl0l
 # License: CC-BY-NC-ND-3.0
@@ -9,15 +9,12 @@
   # Forge-Change-Start
   weatherWeights:
     Hail: 1
-    Sandstorm: 0
-    SandstormHeavy: 0
-    SandstormHeavyExtreme: 0
     SnowfallLight: 1
     SnowfallMedium: 1
     SnowfallHeavy: 1
     SnowfallHeavyExtreme: 1
   # Forge-Change-End
-  mapName: 'Джуно'
+  mapName: 'Р”Р¶СѓРЅРѕ'
   mapPath: /Maps/Corvax/Juneau.yml
   minPlayers: 0
   stations:
@@ -25,7 +22,7 @@
       stationProto: FalloutStation
       components:
       - type: StationNameSetup
-        mapNameTemplate: 'Джуно'
+        mapNameTemplate: 'Р”Р¶СѓРЅРѕ'
       - type: StationJobs
         overflowJobs:
         - Wastelander
