@@ -27,7 +27,7 @@ namespace Content.Client.Options.UI
 
         public void UpdateTabs()
         {
-            GraphicsTab.UpdateProperties();
+            GraphicsTab.Control.ReloadValues();
         }
     }
 }

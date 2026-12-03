@@ -1,27 +1,5 @@
 #! Corvax-Change
 
-# Forge-Change-Start
-# Restore a sandstorm weather prototype and point it at the imported Fallout loop.
-- type: weather
-  id: SandstormHeavyExtreme
-  sprite:
-    sprite: /Textures/Effects/weather.rsi
-    state: sandstorm_heavy
-  sound:
-    path: /Audio/_Nuclear14/Weather/sandstorm_loop.ogg
-    params:
-      loop: true
-      volume: -6
-  temperature: 400
-  duration: 600
-  chance: 1
-  visibilityClearRadius: 5
-  visibilityClearBuffer: 2
-  showMessage: true
-  sender: weather-announcement
-  message: weather-sandstorm-extreme
-# Forge-Change-End
-
 - type: weather
   id: SnowfallHeavyExtreme
   sprite:

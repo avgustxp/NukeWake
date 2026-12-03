@@ -6,8 +6,8 @@ ui-options-tab-controls = Управление
 ui-options-tab-audio = Аудио
 ui-options-tab-network = Сеть
 ui-options-tab-misc = Основные
-ui-options-apply = Применить
-ui-options-reset-all = Сбросить всё
+ui-options-apply = Сохранить
+ui-options-reset-all = Сбросить изменения
 ui-options-default = По-умолчанию
 
 # Misc/General menu
@@ -90,7 +90,7 @@ ui-options-hud-theme-minimalist = Минимализм
 ui-options-hud-theme-ashen = Пепел
 ui-options-hud-theme-fallout2 = Fallout
 ui-options-vp-stretch = Растянуть изображение для соответствия окну игры
-ui-options-vp-scale = Фиксированный масштаб окна игры: x{ $scale }
+ui-options-vp-scale = Фиксированный масштаб окна игры:
 ui-options-vp-integer-scaling = Использовать целочисленное масштабирование (может вызывать появление чёрных полос/обрезания)
 ui-options-vp-integer-scaling-tooltip =
     Если эта опция включена, область просмотра будет масштабироваться,
@@ -105,7 +105,7 @@ ui-options-vp-vertical-fit-tooltip =
 ui-options-vp-low-res = Изображение низкого разрешения
 ui-options-parallax-low-quality = Низкокачественный параллакс (фон)
 ui-options-fps-counter = Показать счётчик FPS
-ui-options-vp-width = Ширина окна игры: { $width }
+ui-options-vp-width = Ширина окна игры:
 ui-options-hud-layout = Тип HUD:
 
 ## Controls menu
@@ -292,3 +292,92 @@ cmd-options-help = Использование: options [tab]
 ui-options-function-look-up = Смотреть вверх/Целиться
 ui-options-function-auto-get-up = Автоматически вставать после падения
 ui-options-function-hold-look-up = Удерживать клавишу для прицеливания
+
+## Starlight lighting
+ui-options-lighting-title = Освещение и атмосфера
+ui-options-atmosphere-label = Освещение и атмосфера
+ui-options-screen-brightness = Яркость экрана
+ui-options-screen-brightness-desc = Осветляет тёмные участки изображения. Полностью чёрный цвет остаётся чёрным.
+ui-options-light-boost = Яркость источников света
+ui-options-light-boost-desc = Делает лампы немного ярче и слегка увеличивает радиус их света.
+ui-options-light-tonemap = Мягкий свет
+ui-options-light-tonemap-tooltip = Смягчает пересвет в местах, где несколько источников света накладываются друг на друга, чтобы спрайты не выбеливались.
+ui-options-gi = Отражение света
+ui-options-gi-tooltip = Освещённые стены отражают часть света на пол вокруг. Нагружает видеокарту.
+ui-options-gi-rays = Качество
+ui-options-gi-rays-desc = Количество лучей на пиксель. Больше — чище картинка, но выше нагрузка.
+ui-options-night-vision = Ночное зрение
+ui-options-night-vision-strength = Интенсивность
+ui-options-night-vision-tooltip = В плохо освещённых местах цвета приглушаются и уходят в холодный синий оттенок, как при реальном ночном зрении.
+ui-options-vignette = Виньетка
+ui-options-vignette-strength = Интенсивность
+ui-options-vignette-tooltip = Затемняет края экрана.
+ui-options-bloom = Свечение
+ui-options-bloom-strength = Интенсивность
+ui-options-bloom-threshold = Порог
+ui-options-bloom-threshold-desc = Насколько пиксель должен быть ярче окружающего освещения, чтобы начать светиться. Меньше значение — светится больше объектов.
+ui-options-bloom-radius = Радиус
+ui-options-bloom-radius-desc = Как далеко распространяется ореол свечения.
+ui-options-bloom-tooltip = Яркие экраны, лампы и другие светящиеся объекты дают мягкое свечение вокруг. Влияет на производительность.
+ui-options-film-grain = Зернистость
+ui-options-film-grain-strength = Интенсивность
+ui-options-film-grain-tooltip = Добавляет лёгкую плёночную зернистость поверх изображения.
+ui-options-display-label = Отображение
+ui-options-quality-label = Качество
+ui-options-viewport-label = Область просмотра
+ui-options-vp-scale-label = Масштаб области просмотра
+ui-options-vp-width-label = Ширина области просмотра
+ui-options-ambient-occlusion = Затемнение окружения
+ui-options-ambient-occlusion-tooltip = Мягкие тени в углах и у стен. Отключение повышает производительность.
+ui-options-post-process = Постобработка
+ui-options-post-process-tooltip = Дополнительные эффекты постобработки экрана (смещение добавочного освещения).
+
+ui-options-value-percent = { TOSTRING($value, "P0") }
+ui-options-misc-label = Разное
+ui-options-vp-scale-value = x{ $scale }
+ui-options-filter-label = Фильтр масштабирования:
+ui-options-filter-nearest = Без сглаживания
+ui-options-filter-bilinear = Билинейный (сглаженный)
+ui-options-particles-label = Качество частиц:
+ui-options-particles-off = Выключено
+ui-options-particles-low = Низкое
+ui-options-particles-medium = Среднее
+ui-options-particles-high = Высокое
+ui-options-sprite-quality = Качество спрайтов и эффектов:
+ui-options-sprite-quality-low = Низкое
+ui-options-sprite-quality-medium = Среднее
+ui-options-sprite-quality-high = Высокое
+ui-options-sprite-quality-tooltip =
+    Выбирает визуальное качество для спрайтов и эффектов, у которых есть альтернативные версии.
+ui-options-interaction-particles = Частицы взаимодействий:
+ui-options-interaction-particles-all = Все
+ui-options-interaction-particles-without-inhand = Кроме предметов в руках
+ui-options-interaction-particles-none = Нет
+ui-options-interaction-particles-tooltip =
+    Частицы в руках и инвентаре показываются только для действий вашего персонажа.
+ui-options-footprint-visibility = Следы:
+ui-options-footprint-visibility-all = Все
+ui-options-footprint-visibility-half = Половина
+ui-options-footprint-visibility-none = Нет
+ui-options-footprint-visibility-tooltip = Управляет количеством отображаемых следов и полос волочения.
+ui-options-show-stains = Пятна на одежде
+ui-options-trace = Следы пуль
+ui-options-trace-tooltip =
+    Если у вас просадки при стрельбе, отключите эту галочку:
+    тогда дым за летящей пулей не будет отображаться.
+ui-options-holes = Следы от пуль
+ui-options-holes-tooltip =
+    Если у вас просадки при стрельбе, отключите эту галочку:
+    тогда следы от пуль не будут отображаться.
+ui-options-sparks = Искры
+ui-options-sparks-tooltip =
+    Если у вас просадки при стрельбе, отключите эту галочку:
+    тогда искры при попадании пули не будут отображаться.
+ui-options-hitscan-prediction = Предсказывать свои выстрелы
+ui-options-hitscan-prediction-tooltip =
+    Рисует ваши пули сразу после выстрела, не дожидаясь сервера.
+    Сервер всё равно определяет, что было поражено.
+cp14-ui-options-postprocess = Добавочное освещение
+cp14-ui-options-postprocess-tooltip =
+    Включает косметические постэффекты, такие как добавочное освещение.
+    Не влияет на эффекты, важные для игры.

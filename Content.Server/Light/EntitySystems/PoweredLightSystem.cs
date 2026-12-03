@@ -27,6 +27,9 @@ using Robust.Shared.Audio.Systems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
 using Content.Shared.Power;
+using Content.Shared._Starlight.Light.Flicker;
+using Content.Shared._Starlight.Light.NightLighting;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.Light.EntitySystems
 {
@@ -71,6 +74,21 @@ namespace Content.Server.Light.EntitySystems
 
             SubscribeLocalEvent<PoweredLightComponent, PoweredLightDoAfterEvent>(OnDoAfter);
             SubscribeLocalEvent<PoweredLightComponent, EmpPulseEvent>(OnEmpPulse);
+
+            SubscribeLocalEvent<NightLightingDimmedComponent, ComponentStartup>(OnNightDimmedStartup);
+            SubscribeLocalEvent<NightLightingDimmedComponent, ComponentShutdown>(OnNightDimmedShutdown);
+        }
+
+        private void OnNightDimmedStartup(EntityUid uid, NightLightingDimmedComponent component, ComponentStartup args)
+        {
+            if (TryComp<PoweredLightComponent>(uid, out var light))
+                UpdateLight(uid, light);
+        }
+
+        private void OnNightDimmedShutdown(EntityUid uid, NightLightingDimmedComponent component, ComponentShutdown args)
+        {
+            if (TryComp<PoweredLightComponent>(uid, out var light))
+                UpdateLight(uid, light);
         }
 
         private void OnInit(EntityUid uid, PoweredLightComponent light, ComponentInit args)
@@ -280,7 +298,7 @@ namespace Content.Server.Light.EntitySystems
         }
         #endregion
 
-        private void UpdateLight(EntityUid uid,
+        public void UpdateLight(EntityUid uid,
             PoweredLightComponent? light = null,
             ApcPowerReceiverComponent? powerReceiver = null,
             AppearanceComponent? appearance = null)
@@ -301,12 +319,28 @@ namespace Content.Server.Light.EntitySystems
                 return;
             }
 
+            var dimmed = CompOrNull<NightLightingDimmedComponent>(uid);
+
             switch (lightBulb.State)
             {
                 case LightBulbState.Normal:
                     if (powerReceiver.Powered && light.On)
                     {
-                        SetLight(uid, true, lightBulb.Color, light, lightBulb.LightRadius, lightBulb.LightEnergy, lightBulb.LightSoftness);
+                        var color = lightBulb.Color;
+                        var radius = lightBulb.LightRadius;
+                        var energy = lightBulb.LightEnergy;
+                        if (dimmed != null)
+                        {
+                            color = new Color(
+                                Math.Clamp(color.R * dimmed.Tint.R, 0f, 1f),
+                                Math.Clamp(color.G * dimmed.Tint.G, 0f, 1f),
+                                Math.Clamp(color.B * dimmed.Tint.B, 0f, 1f),
+                                color.A);
+                            radius *= dimmed.RadiusMultiplier;
+                            energy *= dimmed.EnergyMultiplier;
+                        }
+
+                        SetLight(uid, true, color, light, radius, energy, lightBulb.LightSoftness);
                         _appearance.SetData(uid, PoweredLightVisuals.BulbState, PoweredLightState.On, appearance);
                         var time = _gameTiming.CurTime;
                         if (time > light.LastThunk + ThunkDelay)
@@ -331,7 +365,12 @@ namespace Content.Server.Light.EntitySystems
                     break;
             }
 
-            powerReceiver.Load = (light.On && lightBulb.State == LightBulbState.Normal) ? lightBulb.PowerUse : 0;
+            var powerUse = (light.On && lightBulb.State == LightBulbState.Normal) ? lightBulb.PowerUse : 0;
+            if (dimmed != null)
+                powerUse = (int) MathF.Ceiling(powerUse * dimmed.PowerMultiplier);
+            powerReceiver.Load = powerUse;
+
+            UpdateFlicker(uid, bulbUid, light.CurrentLit, lightBulb.State == LightBulbState.Broken);
         }
 
         /// <summary>
@@ -472,6 +511,36 @@ namespace Content.Server.Light.EntitySystems
         {
             if (TryDestroyBulb(uid, component))
                 args.Affected = true;
+        }
+
+        public void SetFlickerOverride(Entity<LightFlickerComponent?> ent, ProtoId<LightFlickerPrototype>? flicker)
+        {
+            if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.Override == flicker)
+                return;
+
+            ent.Comp.Override = flicker;
+            Dirty(ent);
+            UpdateLight(ent);
+        }
+
+        private void UpdateFlicker(EntityUid uid, EntityUid? bulb, bool lit, bool sparking)
+        {
+            if (!TryComp<LightFlickerComponent>(uid, out var flicker))
+                return;
+
+            TryComp<FlickeringBulbComponent>(bulb, out var flickering);
+
+            ProtoId<LightFlickerPrototype>? profile = null;
+            if (lit)
+                profile = flicker.Override ?? flickering?.Flicker;
+            else if (sparking)
+                profile = flickering?.BrokenFlicker;
+
+            if (flicker.Profile == profile)
+                return;
+
+            flicker.Profile = profile;
+            Dirty(uid, flicker);
         }
     }
 }
