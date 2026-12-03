@@ -2,14 +2,14 @@
   parent: MarkerBase
   id: SpawnPointEnclaveRemnantsSergeant
   name: spawn-point-enclave-remnants-sergeant
-  suffix: Spawner, Enclave Remnants Sergeant Ghost Role, Player Appearance
+  suffix: Spawner, Enclave
   components:
   - type: GhostTakeoverAvailable
   - type: GhostRole
     whitelisted: true
     name: ghost-role-information-enclave-sergeant
     description: ghost-role-information-enclave-sergeant-description
-    rules: ghost-role-information-enclave-rules
+    rules: ghost-role-information-enclave-remnants-rules
     requirements:
     - !type:CharacterSpeciesRequirement
       species:
@@ -19,25 +19,37 @@
     components:
     - type: GlobalAntagonist
       antagonistPrototype: globalAntagonistGhostRole
+  - type: Icon
+    sprite: _NukeWake/Markers/jobs/enclave/enclave_remnants_sergeant.rsi
+    state: icon
+  - type: Sprite
+    sprite: _NukeWake/Markers/jobs/enclave/enclave_remnants_sergeant.rsi
+    state: icon
 
 - type: entity
   parent: MarkerBase
-  id: SpawnPointEnclaveRemnantsPrivate
+  id: SpawnPointEnclaveRemnantsSolider
   name: spawn-point-enclave-remnants-solider
-  suffix: Spawner, Enclave Remnants Private Ghost Role, Player Appearance
+  suffix: Spawner, Enclave
   components:
   - type: GhostTakeoverAvailable
   - type: GhostRole
     whitelisted: true
-    name: ghost-role-information-enclave-private
-    description: ghost-role-information-enclave-private-description
-    rules: ghost-role-information-enclave-rules
+    name: ghost-role-information-enclave-solider
+    description: ghost-role-information-enclave-solider-description
+    rules: ghost-role-information-enclave-remnants-rules
     requirements:
     - !type:CharacterSpeciesRequirement
       species:
       - Human
   - type: CloningAppearance
-    startingGear: EnclaveRemnantsPrivateGear
+    startingGear: EnclaveRemnantsSoliderGear
     components:
     - type: GlobalAntagonist
       antagonistPrototype: globalAntagonistGhostRole
+  - type: Icon
+    sprite: _NukeWake/Markers/jobs/enclave/enclave_remnants_solider.rsi
+    state: icon
+  - type: Sprite
+    sprite: _NukeWake/Markers/jobs/enclave/enclave_remnants_solider.rsi
+    state: icon

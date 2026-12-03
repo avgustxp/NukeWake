@@ -1,7 +1,7 @@
 ghost-role-information-enclave-sergeant = Сержант Анклава
 ghost-role-information-enclave-private = Рядовой Анклава
 
-ghost-role-information-enclave-sergeant-description = Вы — сержант Остатков Анклава в Мохаве. Командовуйте рядовыми, поддерживайте дисциплину и обеспечьте безопасность базы. Следуйте директивам Анклава.
+ghost-role-information-enclave-sergeant-description = Вы — сержант Остатков Анклава в Мохаве. Командуйте рядовыми и обеспечьте безопасность базы. Следуйте директивам Анклава.
 
 ghost-role-information-enclave-private-description = Вы — рядовой Остатков Анклава в Мохаве. Беспрекословно подчиняйтесь приказам сержанта и попытайтесь сохранить достоинство армии США перед лицом дикой пустоши.
 

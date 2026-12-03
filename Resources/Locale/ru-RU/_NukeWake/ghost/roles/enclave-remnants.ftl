@@ -1,2 +1,2 @@
-ent-SpawnPointEnclaveRemnantsSergeant = Маркер спавна Сержанта Анклава
-ent-SpawnPointEnclaveRemnantsPrivate = Маркер спавна Рядового Анклава
+ent-SpawnPointEnclaveRemnantsSergeant = Маркер спавна Сержанта оставшихся Анклава
+ent-SpawnPointEnclaveRemnantsSolider = Маркер спавна Рядового оставшихся Анклава
