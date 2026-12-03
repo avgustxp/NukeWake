@@ -3,6 +3,7 @@ using Content.Server.CloningAppearance.Events;
 using Content.Server.GameTicking;
 using Content.Server.Mind;
 using Content.Server.Station.Systems;
+using Content.Server.Traits;
 using Content.Shared.Bed.Cryostorage;
 using Robust.Shared.Containers;
 using Robust.Shared.Player;
@@ -21,6 +22,7 @@ public sealed class CloningAppearanceSystem : EntitySystem
     [Dependency] private readonly EntityLookupSystem _entityLookupSystem = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private readonly TraitSystem _traits = default!;
 
     public override void Initialize()
     {
@@ -36,6 +38,8 @@ public sealed class CloningAppearanceSystem : EntitySystem
         if (profile == null) return;
 
         var mobUid = _spawning.SpawnPlayerMob(ev.Coords, null, profile, ev.StationUid);
+
+        _traits.ApplyProfileTraits(mobUid, profile, ev.Player.Name);
 
         var targetMind = _mindSystem.GetOrCreateMind(ev.Player.UserId);
 
