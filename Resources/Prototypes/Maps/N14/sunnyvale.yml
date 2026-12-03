@@ -28,9 +28,9 @@
             - Wastelander
           availableJobs:
             Wastelander: [ -1, -1 ]
-            # WastelandScavenger: [ 3, 5 ]
+            WastelandScavenger: [ 1, 1 ]
             WastelandReporter: [ 1, 2 ]
-            # WastelandMusician: [ 2, 3 ]
+            WastelandMusician: [ 1, 1 ]
             WastelandFarmer: [ 2, 3 ]
             WastelandChaplain: [ 1, 1 ]
             WastelandBartender: [ 1, 2 ]
@@ -48,13 +48,13 @@
             Townsperson: [ 5, 5 ]
             NCRLT: [ 1, 1 ]
             NCRRangerVeteran: [ 1, 1 ]
-            NCRRanger: [ 2, 3 ]
-            NCRSGT: [ 2, 3 ]
+            NCRRanger: [ 2, 4 ]
+            NCRSGT: [ 2, 2 ]
             NCRWS: [ 2, 2 ]
-            NCREngineer: [ 2, 2 ]
+            NCREngineer: [ 1, 1 ]
             NCRMedic: [ 1, 2 ]
-            NCRSoldier: [ 3, 6 ]
-            NCRCadet: [ 2, 5 ]
+            NCRSoldier: [ 3, 4 ]
+            NCRCadet: [ 2, 3 ]
             # Forge-Change-Start
             NCRMPinvestigator : [ 1, 1 ]
 #            CaravanLeader: [ 1, 1 ]
@@ -67,19 +67,22 @@
             # BoSWashingtonInitiate: [ 0, 2 ]
             BoSWestElderCommander: [ 1, 1 ]
             BoSWestPaladin: [ 1, 2 ]
-            BoSWestKnight: [ 2, 3 ]
-            BoSWestScribe: [ 1, 2 ]
-            BoSWestGunsmith: [ 2, 2 ]
+            BoSWestKnight: [ 2, 4 ]
+            BoSWestScribe: [ 1, 3 ]
+            BoSWestGunsmith: [ 2, 3 ]
             Followers: [ 2, 2 ]
             #Overseer: [ 1, 1 ]
             #VaultDoctor: [ 2, 2 ]
             #VaultDweller: [ 4, 4 ]
             #VaultEngineer: [ 1, 1 ]
             #VaultSecurity: [ 2, 2 ]
-            #CaesarLegionCenturion: [ 0, 1 ] # Corvax-Legion
-            #CaesarLegionVenator: [ 0, 1 ] # Corvax-Legion
-            #CaesarLegionDean: [ 0, 2 ] # Corvax-Legion
-            #CaesarLegionLegionnaireVeteran: [ 0, 3 ] # Corvax-Legion
-            #CaesarLegionLegionnaireWarrior: [ 0, 4 ] # Corvax-Legion
-            #CaesarLegionLegionnaireRecruit: [ 0, 6 ] # Corvax-Legion
+            CaesarLegionCenturion: [ 1, 1 ] # Corvax-Legion
+            CaesarLegionVenator: [ 1, 1 ] # Corvax-Legion
+            CaesarLegionRecruitDean: [ 1, 1 ] # Forge-Legion
+            CaesarLegionBellatorDean: [ 1, 1 ] # Forge-Legion
+            CaesarLegionVeteranDean: [ 1, 1 ] # Forge-Legion
+            CaesarLegionLegionnaireVeteran: [ 1, 5 ] # Corvax-Legion
+            CaesarLegionLegionnaireWarrior: [ 1, 6 ] # Corvax-Legion
+            CaesarLegionLegionnaireRecruit: [ 1, 7 ] # Corvax-Legion
+            CaesarLegionSlave: [ 3, 3 ]
             # Forge-Change-End
