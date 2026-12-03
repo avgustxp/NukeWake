@@ -1,0 +1,6 @@
+﻿<Control xmlns="https://spacestation14.io">
+    <BoxContainer Orientation="Horizontal">
+        <Label Name="NameLabel" HorizontalExpand="True" VAlign="Center" />
+        <OptionButton Name="Button" Access="Public" MinWidth="240" VerticalAlignment="Center" />
+    </BoxContainer>
+</Control>
