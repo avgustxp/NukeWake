@@ -102,6 +102,8 @@ public sealed partial class MappingScreen : InGameScreen
             EntityPlacementMode.AddItem(EntitySpawnWindow.InitOpts[i], i);
         }
 
+        ZLevelUp.Texture.TexturePath = "/Textures/Interface/Changelog/up_arrow.svg.192dpi.png";
+        ZLevelDown.Texture.TexturePath = "/Textures/Interface/VerbIcons/chevron-down-solid.svg.192dpi.png";
         AddZLevel.Texture.TexturePath = "/Textures/Interface/VerbIcons/plus.svg.192dpi.png";
         Pick.Texture.TexturePath = "/Textures/Interface/eyedropper.svg.png";
         PickDecal.Texture.TexturePath = "/Textures/Interface/VerbIcons/wand-magic-sparkles-solid.svg.192dpi.png";
@@ -268,6 +270,8 @@ public sealed partial class MappingScreen : InGameScreen
         Fill.Pressed = Fill == except;
         Grab.Pressed = Grab == except;
         Move.Pressed = Move == except;
+        ZLevelUp.Pressed = ZLevelUp == except;
+        ZLevelDown.Pressed = ZLevelDown == except;
         AddZLevel.Pressed = AddZLevel == except;
         Pick.Pressed = Pick == except;
         PickDecal.Pressed = PickDecal == except;

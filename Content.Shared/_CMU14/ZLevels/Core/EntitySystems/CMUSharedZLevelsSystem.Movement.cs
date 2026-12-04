@@ -42,6 +42,7 @@ public abstract partial class CMUSharedZLevelsSystem
 
     private EntityQuery<CMUZLevelHighGroundComponent> _highgroundQuery;
     private readonly HashSet<EntityUid> _moveSnapSuppressed = new();
+    private readonly List<EntityUid> _zMovementBuffer = new();
 
     private void InitMovement()
     {
@@ -130,9 +131,25 @@ public abstract partial class CMUSharedZLevelsSystem
     {
         using var profile = Prof.Group("CMU Z Movement");
 
+        // Buffer the matches first: processing an entity may remove components (e.g. CMUZFallingComponent) or move
+        // it to another map, which must not happen while the query enumerator is still active.
+        _zMovementBuffer.Clear();
         var query = EntityQueryEnumerator<CMUZPhysicsComponent, CMUZFallingComponent, TransformComponent, PhysicsComponent>();
-        while (query.MoveNext(out var uid, out var zPhys, out _, out var xform, out var physics))
+        while (query.MoveNext(out var uid, out _, out _, out _, out _))
         {
+            _zMovementBuffer.Add(uid);
+        }
+
+        foreach (var uid in _zMovementBuffer)
+        {
+            if (!TryComp<CMUZPhysicsComponent>(uid, out var zPhys) ||
+                !HasComp<CMUZFallingComponent>(uid) ||
+                !TryComp<TransformComponent>(uid, out var xform) ||
+                !TryComp<PhysicsComponent>(uid, out var physics))
+            {
+                continue;
+            }
+
             if (xform.ParentUid != xform.MapUid &&
                 xform.GridUid != xform.ParentUid)
             {
@@ -418,19 +435,34 @@ public abstract partial class CMUSharedZLevelsSystem
     /// A z-level map may either be a grid-map (MapGrid on the map entity itself)
     /// or a regular map with a separate grid child.
     /// </summary>
-    private bool TryGetZLevelGrid(EntityUid mapUid, EntityUid? preferredGridUid, out MapGridComponent grid)
+    [PublicAPI]
+    public bool TryGetZLevelGrid(EntityUid mapUid, EntityUid? preferredGridUid, out MapGridComponent grid)
+        => TryGetZLevelGrid(mapUid, preferredGridUid, out _, out grid);
+
+    /// <summary>
+    /// Resolves the grid entity and component that store tiles for a z-level map.
+    /// </summary>
+    [PublicAPI]
+    public bool TryGetZLevelGrid(
+        EntityUid mapUid,
+        EntityUid? preferredGridUid,
+        out EntityUid gridUid,
+        out MapGridComponent grid)
     {
+        gridUid = default;
         grid = default!;
 
         if (preferredGridUid is { } preferred &&
             _gridQuery.TryComp(preferred, out var preferredGrid))
         {
+            gridUid = preferred;
             grid = preferredGrid!;
             return true;
         }
 
         if (_gridQuery.TryComp(mapUid, out var mapGrid))
         {
+            gridUid = mapUid;
             grid = mapGrid!;
             return true;
         }
@@ -442,6 +474,7 @@ public abstract partial class CMUSharedZLevelsSystem
             {
                 if (_gridQuery.TryComp(child, out var childGrid))
                 {
+                    gridUid = child;
                     grid = childGrid!;
                     return true;
                 }

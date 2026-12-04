@@ -1,6 +1,7 @@
 using System.Numerics;
 using System.Collections.Generic;
 using Content.Client.Examine;
+using Content.Client.Mapping;
 using Content.Shared._CMU14.ZLevels;
 using Content.Client._CMU14.ZLevels.Core;
 using Content.Shared._CMU14.ZLevels.Core;
@@ -9,6 +10,7 @@ using Content.Shared._CMU14.ZLevels.Core.EntitySystems;
 using Content.Shared.Maps;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
+using Robust.Client.State;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Graphics;
@@ -29,6 +31,7 @@ public sealed partial class ScalingViewport
     [Dependency] private ProfManager _prof = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IOverlayManager _overlayManager = default!;
+    [Dependency] private IStateManager _stateManager = default!;
 
     private static readonly ProtoId<ShaderPrototype> StencilClearShader = "StencilClear";
     private static readonly ProtoId<ShaderPrototype> StencilMaskShader = "StencilMask";
@@ -242,7 +245,13 @@ public sealed partial class ScalingViewport
                         continue;
 
                     Angle rotation = fallbackEye.Rotation * -1;
-                    var offset = rotation.ToWorldVec() * CMUClientZLevelsSystem.ZLevelOffset * depth;
+                    // In the mapping editor levels must line up exactly so mappers can trace the floor below.
+                    // The usual vertical z-level offset would shift the upper tiles and leave black bands where
+                    // the offset lower-level pass does not cover the viewport.
+                    var visualOffset = _stateManager.CurrentState is MappingState
+                        ? 0f
+                        : CMUClientZLevelsSystem.ZLevelOffset;
+                    var offset = rotation.ToWorldVec() * visualOffset * depth;
                     var renderPosition = fallbackEye.Position.Position;
                     var fovPosition = renderPosition;
                     var eyeOffset = fallbackEye.Offset + offset;

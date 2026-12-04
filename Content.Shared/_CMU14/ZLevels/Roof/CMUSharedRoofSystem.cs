@@ -19,15 +19,9 @@ public abstract partial class CMUSharedRoofSystem : EntitySystem
     [Dependency] protected SharedMapSystem Map = default!;
     [Dependency] protected ITileDefinitionManager TilDefMan = default!;
 
-    protected EntityQuery<MapGridComponent> GridQuery;
-    protected EntityQuery<RoofComponent> RoofQuery;
-
     public override void Initialize()
     {
         base.Initialize();
-
-        GridQuery = GetEntityQuery<MapGridComponent>();
-        RoofQuery = GetEntityQuery<RoofComponent>();
 
         SubscribeLocalEvent<CMUZLevelMapComponent, TileChangedEvent>(OnTileChanged);
     }
@@ -37,10 +31,12 @@ public abstract partial class CMUSharedRoofSystem : EntitySystem
     /// </summary>
     private void OnTileChanged(Entity<CMUZLevelMapComponent> ent, ref TileChangedEvent args)
     {
-        if (!GridQuery.TryComp(ent, out var currentMapGrid))
+        if (!ZLevel.TryGetZLevelGrid(ent, null, out var currentGridUid, out var currentMapGrid))
             return;
-        if (!RoofQuery.TryComp(ent, out var currentRoof))
-            return;
+
+        // A newly created mapping level starts without a roof component on its child grid. Create it here so
+        // changes on that level can still update the roofs of the levels below.
+        var currentRoof = EnsureComp<RoofComponent>(currentGridUid);
 
         if (args.Changes.Length == 0)
             return;
@@ -48,7 +44,7 @@ public abstract partial class CMUSharedRoofSystem : EntitySystem
         Dictionary<Vector2i, bool> roofMap = new();
         foreach (var change in args.Changes)
         {
-            var roovedAbove = Roof.IsRooved((ent, currentMapGrid, currentRoof), change.GridIndices);
+            var roovedAbove = Roof.IsRooved((currentGridUid, currentMapGrid, currentRoof), change.GridIndices);
             var roovedTile = !CMUZLevelOpeningCache.IsOpeningTile(change.NewTile, TilDefMan);
             roofMap.Add(change.GridIndices, roovedAbove || roovedTile);
         }
@@ -60,15 +56,15 @@ public abstract partial class CMUSharedRoofSystem : EntitySystem
 
         foreach (var mapBelow in mapsBelow)
         {
-            if (!GridQuery.TryComp(mapBelow, out var mapGridBelow))
+            if (!ZLevel.TryGetZLevelGrid(mapBelow, null, out var gridBelowUid, out var mapGridBelow))
                 continue;
 
-            var roofBelow = EnsureComp<RoofComponent>(mapBelow);
+            var roofBelow = EnsureComp<RoofComponent>(gridBelowUid);
             var coveredByThisLevel = new List<Vector2i>();
 
             foreach (var (indices, rooved) in roofMap)
             {
-                Roof.SetRoof((mapBelow, mapGridBelow, roofBelow), indices, rooved);
+                Roof.SetRoof((gridBelowUid, mapGridBelow, roofBelow), indices, rooved);
 
                 if (Map.TryGetTile(mapGridBelow, indices, out var tile) && !tile.IsEmpty)
                     coveredByThisLevel.Add(indices);

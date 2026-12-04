@@ -42,12 +42,10 @@ public sealed partial class CMUZLevelsSystem
     private readonly List<int> _wantedProbeDepths = new();
     private readonly List<int> _probeDepthsToRemove = new();
     private readonly List<Vector2> _stairPreviewPositions = new(CMUZLevelViewerComponent.MaxStairPreviewPositions);
-    private EntityQuery<MapGridComponent> _viewGridQuery;
     private EntityQuery<CMUZLevelHighGroundComponent> _viewHighGroundQuery;
 
     private void InitView()
     {
-        _viewGridQuery = GetEntityQuery<MapGridComponent>();
         _viewHighGroundQuery = GetEntityQuery<CMUZLevelHighGroundComponent>();
 
         Subs.CVar(_config, CMUZLevelsCVars.Enabled, OnZLevelsEnabledChanged, true);
@@ -347,13 +345,13 @@ public sealed partial class CMUZLevelsSystem
         previewPositions.Clear();
 
         if (!TryMapUp(map, out _) ||
-            !_viewGridQuery.TryComp(map, out var grid))
+            !TryGetZLevelGrid(map, null, out var gridUid, out var grid))
         {
             return false;
         }
 
         var origin = new MapCoordinates(globalPos, viewerXform.MapID);
-        var centerTile = _map.WorldToTile(map, grid, globalPos);
+        var centerTile = _map.WorldToTile(gridUid, grid, globalPos);
         var tileRadius = Math.Max(1, (int) MathF.Ceiling(StairPreviewProbeRadius / grid.TileSize));
 
         for (var x = -tileRadius; x <= tileRadius; x++)
@@ -361,7 +359,7 @@ public sealed partial class CMUZLevelsSystem
             for (var y = -tileRadius; y <= tileRadius; y++)
             {
                 var tile = centerTile + new Vector2i(x, y);
-                var query = _map.GetAnchoredEntitiesEnumerator(map, grid, tile);
+                var query = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, tile);
                 while (query.MoveNext(out var uid))
                 {
                     if (uid is not { } highGroundUid ||
@@ -476,7 +474,7 @@ public sealed partial class CMUZLevelsSystem
 
     private bool HasZOpeningNear(EntityUid map, Vector2 globalPos)
     {
-        if (!TryComp<MapGridComponent>(map, out var grid))
+        if (!TryGetZLevelGrid(map, null, out var gridUid, out var grid))
             return true;
 
         var mapId = _transform.GetMapId(map);
@@ -484,10 +482,10 @@ public sealed partial class CMUZLevelsSystem
             return true;
 
         var mapCoordinates = new MapCoordinates(globalPos, mapId);
-        var center = _map.TileIndicesFor(map, grid, mapCoordinates);
+        var center = _map.TileIndicesFor(gridUid, grid, mapCoordinates);
         var start = center - new Vector2i(ZProbeOpeningTileRadius, ZProbeOpeningTileRadius);
         var end = center + new Vector2i(ZProbeOpeningTileRadius, ZProbeOpeningTileRadius);
-        var gridEnt = new Entity<MapGridComponent>(map, grid);
+        var gridEnt = new Entity<MapGridComponent>(gridUid, grid);
 
         return _zOpeningCache.HasOpeningInTileBounds(gridEnt, start, end, _map, TilDefMan);
     }

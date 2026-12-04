@@ -129,11 +129,7 @@ public sealed partial class CMUZLevelsSystem
         if (xform.MapUid is not { } mapUid)
             return false;
 
-        var gridUid = xform.GridUid is { } gridCandidate && HasComp<MapGridComponent>(gridCandidate)
-            ? gridCandidate
-            : mapUid;
-
-        if (!TryComp<MapGridComponent>(gridUid, out var grid))
+        if (!TryGetZLevelGrid(mapUid, xform.GridUid, out var gridUid, out var grid))
             return false;
 
         map = gridUid;

@@ -35,15 +35,15 @@ public sealed partial class CMURoofSystem : CMUSharedRoofSystem
             if (!ZLevel.TryGetMapAtDepth(network, depth, out var map))
                 continue;
 
-            if (!GridQuery.TryComp(map, out var mapGrid))
+            if (!ZLevel.TryGetZLevelGrid(map, null, out var gridUid, out var mapGrid))
                 continue;
 
-            var enumerator = Map.GetAllTilesEnumerator(map, mapGrid);
-            var roofComp = EnsureComp<RoofComponent>(map);
+            var enumerator = Map.GetAllTilesEnumerator(gridUid, mapGrid);
+            var roofComp = EnsureComp<RoofComponent>(gridUid);
 
             while (enumerator.MoveNext(out var tileRef))
             {
-                Roof.SetRoof((map, mapGrid, roofComp), tileRef.Value.GridIndices, _roofMap.Contains(tileRef.Value.GridIndices));
+                Roof.SetRoof((gridUid, mapGrid, roofComp), tileRef.Value.GridIndices, _roofMap.Contains(tileRef.Value.GridIndices));
 
                 if (!CMUZLevelOpeningCache.IsOpeningTile(tileRef.Value.Tile, TilDefMan))
                     _roofMap.Add(tileRef.Value.GridIndices);

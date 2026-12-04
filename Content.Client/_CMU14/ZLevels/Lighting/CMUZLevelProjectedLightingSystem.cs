@@ -382,6 +382,32 @@ public sealed partial class CMUZLevelProjectedLightingSystem : EntitySystem
             true);
     }
 
+    /// <summary>
+    /// A map with no tiles at all (or no grid) has no floor to block light, so every point on it is an opening.
+    /// The normal opening search relies on grid bounds and finds nothing for such maps, which leaves freshly
+    /// created upper z-levels dark. This detects that case so light can be projected straight through.
+    /// </summary>
+    private bool IsFullyOpenMap(EntityUid mapUid)
+    {
+        if (TryComp<MapGridComponent>(mapUid, out var mapGrid))
+            return mapGrid.ChunkCount == 0;
+
+        if (!_xformQuery.TryComp(mapUid, out var mapXform))
+            return true;
+
+        var children = mapXform.ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (TryComp<MapGridComponent>(child, out var childGrid) &&
+                childGrid.ChunkCount > 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private void CollectCandidates(
         List<SourceLight> sourceLights,
         Entity<CMUZLevelMapComponent> adjacentMap,
@@ -402,14 +428,24 @@ public sealed partial class CMUZLevelProjectedLightingSystem : EntitySystem
             return;
         }
 
+        var fullyOpen = IsFullyOpenMap(openingMap);
+
         foreach (var sourceLight in sourceLights)
         {
             _tempOpenings.Clear();
-            FindOpeningsNearPosition(
-                openingMapComp.MapId,
-                sourceLight.WorldPosition,
-                sourceLight.Radius,
-                _tempOpenings);
+            if (fullyOpen)
+            {
+                // Nothing above/below to block the light: it shines straight through at the source position.
+                _tempOpenings.Add((sourceLight.WorldPosition, 0f));
+            }
+            else
+            {
+                FindOpeningsNearPosition(
+                    openingMapComp.MapId,
+                    sourceLight.WorldPosition,
+                    sourceLight.Radius,
+                    _tempOpenings);
+            }
 
             if (_tempOpenings.Count == 0)
                 continue;
