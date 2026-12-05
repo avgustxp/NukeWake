@@ -15,10 +15,16 @@ public sealed partial class ExecutionComponent : Component
     public float DoAfterDuration = 5f;
 
     /// <summary>
+    /// How long the gun execution duration lasts.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float GunDoAfterDuration = 6f;
+
+    /// <summary>
     /// Arbitrarily chosen number to multiply damage by, used to deal reasonable amounts of damage to a victim of an execution.
     /// /// </summary>
     [DataField, AutoNetworkedField]
-    public float DamageMultiplier = 9f;
+    public float DamageMultiplier = 5f;
 
     /// <summary>
     /// Shown to the person performing the melee execution (attacker) upon starting a melee execution.
@@ -44,6 +50,18 @@ public sealed partial class ExecutionComponent : Component
     [DataField]
     public LocId CompleteExternalMeleeExecutionMessage = "execution-popup-melee-complete-external";
 
+    [DataField]
+    public LocId InternalGunExecutionMessage = "execution-popup-gun-initial-internal";
+
+    [DataField]
+    public LocId ExternalGunExecutionMessage = "execution-popup-gun-initial-external";
+
+    [DataField]
+    public LocId CompleteInternalGunExecutionMessage = "execution-popup-gun-complete-internal";
+
+    [DataField]
+    public LocId CompleteExternalGunExecutionMessage = "execution-popup-gun-complete-external";
+
     /// <summary>
     /// Shown to the person performing the self execution when starting one.
     /// </summary>
@@ -67,6 +85,18 @@ public sealed partial class ExecutionComponent : Component
     /// </summary>
     [DataField]
     public LocId CompleteExternalSelfExecutionMessage = "execution-popup-self-complete-external";
+
+    [DataField]
+    public LocId InternalSelfGunExecutionMessage = "execution-popup-self-gun-initial-internal";
+
+    [DataField]
+    public LocId ExternalSelfGunExecutionMessage = "execution-popup-self-gun-initial-external";
+
+    [DataField]
+    public LocId CompleteInternalSelfGunExecutionMessage = "execution-popup-self-gun-complete-internal";
+
+    [DataField]
+    public LocId CompleteExternalSelfGunExecutionMessage = "execution-popup-self-gun-complete-external";
 
     // Not networked because this is transient inside of a tick.
     /// <summary>

@@ -4,11 +4,15 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Audio;
+using Content.Shared.Chat;
 using Content.Shared.CombatMode;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Examine;
 using Content.Shared.Gravity;
+using Content.Shared.Interaction.Events;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Item;
@@ -51,6 +55,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     [Dependency] protected readonly IRobustRandom Random = default!;
     [Dependency] protected readonly ISharedAdminLogManager Logs = default!;
     [Dependency] protected readonly DamageableSystem Damageable = default!;
+    [Dependency] private readonly SharedSuicideSystem _suicide = default!;
     [Dependency] protected readonly ExamineSystemShared Examine = default!;
     [Dependency] private   readonly ItemSlotsSystem _slots = default!;
     [Dependency] private   readonly RechargeBasicEntityAmmoSystem _recharge = default!;
@@ -102,6 +107,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         SubscribeLocalEvent<GunComponent, CycleModeEvent>(OnCycleMode);
         SubscribeLocalEvent<GunComponent, HandSelectedEvent>(OnGunSelected);
         SubscribeLocalEvent<GunComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<GunComponent, SuicideByEnvironmentEvent>(OnSuicideByEnvironment);
     }
 
     private void OnMapInit(Entity<GunComponent> gun, ref MapInitEvent args)
@@ -126,6 +132,65 @@ public abstract partial class SharedGunSystem : EntitySystem
             component.NextFire = melee.NextAttack;
             Dirty(uid, component);
         }
+    }
+
+    private void OnSuicideByEnvironment(EntityUid uid, GunComponent component, SuicideByEnvironmentEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        if (!TryComp<DamageableComponent>(args.Victim, out var damageable))
+            return;
+
+        var coords = TransformSystem.GetMoverCoordinates(args.Victim);
+        var ammoEv = new TakeAmmoEvent(1, new List<(EntityUid? Entity, IShootable Shootable)>(), coords, args.Victim);
+        RaiseLocalEvent(uid, ammoEv);
+
+        var damage = new DamageSpecifier();
+        if (ammoEv.Ammo.Count > 0)
+        {
+            foreach (var (ent, shootable) in ammoEv.Ammo)
+            {
+                if (shootable is HitscanPrototype hitscan)
+                {
+                    if (hitscan.Damage != null)
+                        damage += hitscan.Damage;
+                    continue;
+                }
+
+                if (ent != null && TryComp<CartridgeAmmoComponent>(ent, out var cartridge))
+                {
+                    if (!cartridge.Spent && ProtoManager.TryIndex<EntityPrototype>(cartridge.Prototype, out var projectileProto) &&
+                        projectileProto.TryGetComponent(out ProjectileComponent? projectile, EntityManager.ComponentFactory))
+                    {
+                        damage += projectile.Damage;
+                    }
+
+                    SetCartridgeSpent(ent.Value, cartridge, true);
+                    if (cartridge.DeleteOnSpawn)
+                        QueueDel(ent.Value);
+                    else
+                        Dirty(ent.Value, cartridge);
+                    continue;
+                }
+
+                if (ent != null && TryComp<ProjectileComponent>(ent, out var proj))
+                {
+                    damage += proj.Damage;
+                    QueueDel(ent.Value);
+                }
+            }
+        }
+
+        if (damage.GetTotal() <= 0)
+            damage = new DamageSpecifier(ProtoManager.Index<DamageTypePrototype>("Piercing"), 20);
+
+        _suicide.ApplyLethalDamage((args.Victim, damageable), damage);
+        Audio.PlayPredicted(component.SoundGunshotModified ?? component.SoundGunshot, uid, args.Victim);
+        PopupSystem.PopupClient(Loc.GetString("gun-suicide"), args.Victim, args.Victim);
+        UpdateAmmoCount(uid);
+        Dirty(uid, component);
+        args.Handled = true;
     }
 
     private void OnShootRequest(RequestShootEvent msg, EntitySessionEventArgs args)

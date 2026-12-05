@@ -8,11 +8,8 @@ public sealed partial class GunSystem
     {
         base.SpinRevolver(revolverUid, component, user);
         var index = Random.Next(component.Capacity);
-
-        if (component.CurrentIndex == index)
-            return;
-
         component.CurrentIndex = index;
+        component.SpinSequence++;
         Dirty(revolverUid, component);
     }
 }

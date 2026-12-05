@@ -68,6 +68,7 @@ public partial class SharedGunSystem
             CurrentIndex = component.CurrentIndex,
             AmmoSlots = GetNetEntityList(component.AmmoSlots),
             Chambers = component.Chambers,
+            SpinSequence = component.SpinSequence,
         };
     }
 
@@ -77,8 +78,10 @@ public partial class SharedGunSystem
             return;
 
         var oldIndex = component.CurrentIndex;
+        var oldSpinSequence = component.SpinSequence;
         component.CurrentIndex = state.CurrentIndex;
         component.Chambers = new bool?[state.Chambers.Length];
+        component.SpinSequence = state.SpinSequence;
 
         // Need to copy across the state rather than the ref.
         for (var i = 0; i < component.AmmoSlots.Count; i++)
@@ -88,7 +91,7 @@ public partial class SharedGunSystem
         }
 
         // Handle spins
-        if (oldIndex != state.CurrentIndex)
+        if (oldIndex != state.CurrentIndex || oldSpinSequence != state.SpinSequence)
         {
             UpdateAmmoCount(uid, prediction: false);
         }
@@ -465,6 +468,7 @@ public partial class SharedGunSystem
         public int CurrentIndex;
         public List<NetEntity?> AmmoSlots = default!;
         public bool?[] Chambers = default!;
+        public int SpinSequence;
     }
 
     public sealed class RevolverSpinEvent : EntityEventArgs
