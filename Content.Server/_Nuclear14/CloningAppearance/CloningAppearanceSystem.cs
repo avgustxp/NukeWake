@@ -5,6 +5,7 @@ using Content.Server.Mind;
 using Content.Server.Station.Systems;
 using Content.Server.Traits;
 using Content.Shared.Bed.Cryostorage;
+using Content.Shared.Traits;
 using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -27,7 +28,6 @@ public sealed class CloningAppearanceSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
         SubscribeLocalEvent<CloningAppearanceComponent, PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<CloningAppearanceEvent>(OnPlayerSpawn);
     }
@@ -39,7 +39,13 @@ public sealed class CloningAppearanceSystem : EntitySystem
 
         var mobUid = _spawning.SpawnPlayerMob(ev.Coords, null, profile, ev.StationUid);
 
-        _traits.ApplyProfileTraits(mobUid, profile, ev.Player.Name);
+        foreach (var traitId in profile.TraitPreferences)
+        {
+            if (_prototypeManager.TryIndex<TraitPrototype>(traitId, out var traitPrototype))
+            {
+                _traits.AddTrait(mobUid, traitPrototype);
+            }
+        }
 
         var targetMind = _mindSystem.GetOrCreateMind(ev.Player.UserId);
 
@@ -58,13 +64,10 @@ public sealed class CloningAppearanceSystem : EntitySystem
         {
             if (!TryComp<CryostorageComponent>(nearbyEntity, out var cryostorageComponent))
                 continue;
-
             if (!_container.TryGetContainer(nearbyEntity, cryostorageComponent.ContainerId, out var container))
                 continue;
-
             if (!_container.CanInsert(mobUid, container, true))
                 continue;
-
             _container.Insert(mobUid, container);
             break;
         }
