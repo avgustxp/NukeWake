@@ -79,7 +79,7 @@ public sealed class CloningAppearanceSystem : EntitySystem
     {
         if (TerminatingOrDeleted(ent))
             return;
-
+            
         QueueLocalEvent(new CloningAppearanceEvent
         {
             Player = args.Player,

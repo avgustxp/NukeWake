@@ -1,0 +1,29 @@
+# Desert ground tiles made from the _NukeWake desert tile sprites.
+
+- type: tile
+  id: N14FloorDesertVariant1
+  name: tiles-n14-desert-floor-variant1
+  sprite: /Textures/_NukeWake/Tiles/Desert/deserttiles.rsi/variant1.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.30
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true
+
+- type: tile
+  id: N14FloorDesertVariant2
+  name: tiles-n14-desert-floor-variant2
+  sprite: /Textures/_NukeWake/Tiles/Desert/deserttiles.rsi/variant2.png
+  baseTurf: FloorWasteland
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepDirt
+  friction: 0.30
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+  weather: true
+  indestructible: true

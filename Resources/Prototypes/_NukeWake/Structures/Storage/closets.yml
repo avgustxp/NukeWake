@@ -15,6 +15,15 @@
     anchored: false
 
 - type: entity
+  id: N14ClosetBaseFreePlace1
+  abstract: true
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+
+- type: entity
   parent: N14ClosetBaseFreePlace
   id: N14ClosetAmmoBox
   name: ящик боеприпасов
