@@ -143,6 +143,18 @@ namespace Content.Shared.Chemistry.Reagent
         [DataField]
         public float PricePerUnit;
 
+        /// <summary>
+        /// Funky: If true, this reagent is absorbent and will be removed from stains instead of staining.
+        /// </summary>
+        [DataField]
+        public bool Absorbent = false;
+
+        /// <summary>
+        /// Funky: If true, this reagent can stain clothing.
+        /// </summary>
+        [DataField]
+        public bool Stains = false;
+
         [DataField]
         public SoundSpecifier FootstepSound = new SoundCollectionSpecifier("FootstepWater", AudioParams.Default.WithVolume(6));
 

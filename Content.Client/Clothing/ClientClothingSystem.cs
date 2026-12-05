@@ -174,10 +174,16 @@ public sealed class ClientClothingSystem : ClothingSystem
     {
         var item = GetEntity(args.Item);
 
-        if (!TryComp(item, out ClothingComponent? clothing) || clothing.InSlot == null)
+        if (!TryComp(item, out ClothingComponent? clothing))
             return;
 
-        RenderEquipment(uid, item, clothing.InSlot, component, null, clothing);
+        var slot = clothing.InSlot;
+        if (string.IsNullOrEmpty(slot))
+            slot = args.ContainerId;
+        if (string.IsNullOrEmpty(slot))
+            return;
+
+        RenderEquipment(uid, item, slot, component, null, clothing);
     }
 
     private void OnDidUnequip(EntityUid uid, SpriteComponent component, DidUnequipEvent args)

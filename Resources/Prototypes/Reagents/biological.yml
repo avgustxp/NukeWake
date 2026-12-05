@@ -1,5 +1,6 @@
 - type: reagent
   id: Blood
+  stains: true
   name: reagent-name-blood
   group: Biological
   desc: reagent-desc-blood
@@ -76,6 +77,7 @@
 - type: reagent
   parent: Blood
   id: InsectBlood
+  stains: true
   name: reagent-name-insect-blood
   group: Biological
   desc: reagent-desc-insect-blood
@@ -138,6 +140,7 @@
 - type: reagent
   parent: Blood
   id: CopperBlood
+  stains: true
   name: reagent-name-hemocyanin-blood
   group: Biological
   desc: reagent-desc-hemocyanin-blood
@@ -150,6 +153,7 @@
 - type: reagent
   parent: Blood
   id: AmmoniaBlood
+  stains: true
   name: reagent-name-ammonia-blood
   group: Biological
   desc: reagent-desc-ammonia-blood
@@ -161,6 +165,7 @@
 
 - type: reagent
   id: ZombieBlood
+  stains: true
   name: reagent-name-zombie-blood
   group: Biological
   desc: reagent-desc-zombie-blood
@@ -185,6 +190,7 @@
 
 - type: reagent
   id: Ichor
+  stains: true
   name: reagent-name-ichor
   group: Biological
   desc: reagent-desc-ichor

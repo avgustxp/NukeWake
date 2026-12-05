@@ -21,5 +21,11 @@ namespace Content.Shared.Fluids.Components
 
         [ViewVariables]
         public Entity<SolutionComponent>? Solution;
+
+        /// <summary>
+        /// Whether entities colliding with this puddle can receive clothing stains.
+        /// </summary>
+        [DataField]
+        public bool CausesStains = true;
     }
 }

@@ -20,6 +20,18 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 10
+      stain:
+        maxVol: 10
+  - type: Appearance
+  - type: Stainable
+    stainChance: 0.25
+    clothingVisuals:
+      head:
+      - sprite: _Funkystation/Effects/blood.rsi
+        state: helmetblood
+    iconVisuals:
+    - sprite: _Funkystation/Effects/blood.rsi
+      state: helmetbloodicon
   - type: Tag
     tags:
       - ClothMade
@@ -193,6 +205,21 @@
     slots:
     - Hair
     - FacialHair
+  - type: SolutionContainerManager
+    solutions:
+      stain:
+        maxVol: 10
+  - type: Stainable
+    stainChance: 0.25
+    clothingVisuals:
+      head:
+      - sprite: _Funkystation/Effects/blood.rsi
+        state: helmetblood
+    iconVisuals:
+    - sprite: _Funkystation/Effects/blood.rsi
+      state: helmetbloodicon
+  - type: StainBlocker
+    slots: [MASK]
 
 - type: entity
   abstract: true

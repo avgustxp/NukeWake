@@ -40,6 +40,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
 
         InitializeSpillable();
         InitializeEvaporation();
+        InitializeStarlightStains();
     }
 
     private void OnRefillableCanDrag(Entity<RefillableSolutionComponent> entity, ref CanDragEvent args)

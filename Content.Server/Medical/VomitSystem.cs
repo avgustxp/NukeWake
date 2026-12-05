@@ -5,6 +5,7 @@ using Content.Server.Fluids.EntitySystems;
 using Content.Server.Forensics;
 using Content.Server.Popups;
 using Content.Server.Stunnable;
+using Content.Shared._Funkystation.Fluids;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Nutrition.Components;
@@ -86,6 +87,9 @@ namespace Content.Server.Medical
                 // Makes a vomit solution the size of 90% of the chemicals removed from the chemstream
                 solution.AddReagent("Vomit", vomitAmount); // TODO: Dehardcode vomit prototype
             }
+
+            var stainEv = new SpilledOnEvent(uid, solution.Clone());
+            RaiseLocalEvent(uid, stainEv);
 
             if (_puddle.TrySpillAt(uid, solution, out var puddle, false))
             {

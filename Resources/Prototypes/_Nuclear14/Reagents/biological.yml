@@ -1,5 +1,6 @@
 - type: reagent
   id: WastelandBlood
+  stains: true
   name: reagent-name-wasteland-blood
   group: Biological
   desc: reagent-desc-wasteland-blood
@@ -56,6 +57,7 @@
 
 - type: reagent
   id: NightstalkerBlood
+  stains: true
   name: reagent-name-nightstalker-blood
   group: Biological
   desc: reagent-desc-nightstalker-blood

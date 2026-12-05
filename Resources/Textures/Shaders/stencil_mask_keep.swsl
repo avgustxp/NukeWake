@@ -1,0 +1,9 @@
+﻿void fragment() {
+    // Keep original clothing color, but only where alpha exists (so stencil holes remain outside sprite).
+    highp vec4 tex = zTexture(UV);
+    if (tex.a <= 0.0) {
+        discard;
+    }
+
+    COLOR = tex;
+}

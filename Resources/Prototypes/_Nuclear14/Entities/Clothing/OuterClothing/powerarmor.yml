@@ -4,6 +4,8 @@
   name: t-45 power armor
   description: An old suit of T-45 Power Armor. It's amazing these still exist.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: ToolRefinable
     qualityNeeded: Prying
     refineTime: 10

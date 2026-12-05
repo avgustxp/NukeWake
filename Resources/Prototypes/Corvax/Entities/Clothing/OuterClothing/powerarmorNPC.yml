@@ -5,6 +5,8 @@
   name: рейдерская силовая броня
   description: Устрашающая, прочная, шипастая. Всё, что нужно Рейдеру от комплекта силовой брони.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: ToolRefinable
     qualityNeeded: Prying
     refineTime: 10
@@ -46,33 +48,35 @@
   name: китайская силовая броня
   description: Модель Т-51, на обратной стороне виднеется потёртая надпись "made in chine".
   components:
-    - type: ToolRefinable
-      qualityNeeded: Prying
-      refineTime: 10
-      refineFuel: 0
-      refineResult:
-      - id: N14ComponentArmorPlateMK3
-    - type: Armor
-      modifiers:
-        coefficients:
-          Blunt: 0.5
-          Slash: 0.5
-          Piercing: 0.5
-          Heat: 0.5
-          Caustic: 0.75
-          Radiation: 0.65
-        flatReductions:
-          Blunt: 1
-          Slash: 1
-          Piercing: 1
-          Heat: 1
-          Caustic: 1
-          Radiation: 1
-    - type: ExplosionResistance
-      damageCoefficient: 0.6
-    - type: Reflect
-      reflectProb: 0.3
-    - type: Unremoveable
+  - type: Stainable
+    canBeStained: false
+  - type: ToolRefinable
+    qualityNeeded: Prying
+    refineTime: 10
+    refineFuel: 0
+    refineResult:
+    - id: N14ComponentArmorPlateMK3
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.5
+        Heat: 0.5
+        Caustic: 0.75
+        Radiation: 0.65
+      flatReductions:
+        Blunt: 1
+        Slash: 1
+        Piercing: 1
+        Heat: 1
+        Caustic: 1
+        Radiation: 1
+  - type: ExplosionResistance
+    damageCoefficient: 0.6
+  - type: Reflect
+    reflectProb: 0.3
+  - type: Unremoveable
 
 - type: entity
   parent: N14ClothingPowerSystemsBack
@@ -80,8 +84,10 @@
   categories: [ HideSpawnMenu ]
   name: ядерный блок
   components:
-    - type: Unremoveable
-    - type: ClothingSpeedModifier
-      walkModifier: 4.75 
-      sprintModifier: 4.75
-    
+  - type: Stainable
+    canBeStained: false
+  - type: Unremoveable
+  - type: ClothingSpeedModifier
+    walkModifier: 4.75 
+    sprintModifier: 4.75
+  

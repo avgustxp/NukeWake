@@ -5,6 +5,7 @@ using Content.Server.EntityEffects.Effects;
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Forensics;
 using Content.Server.Popups;
+using Content.Shared._Funkystation.Fluids;
 using Content.Shared.Alert;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -14,6 +15,7 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Drunk;
 using Content.Shared.FixedPoint;
 using Content.Shared.HealthExaminable;
+using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
@@ -44,6 +46,7 @@ public sealed class BloodstreamSystem : EntitySystem
     [Dependency] private readonly ForensicsSystem _forensicsSystem = default!;
     [Dependency] private readonly HungerSystem _hunger = default!;
     [Dependency] private readonly ThirstSystem _thirst = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
 
     public override void Initialize()
     {
@@ -391,6 +394,17 @@ public sealed class BloodstreamSystem : EntitySystem
                 tempSolution.AddSolution(temp, _prototypeManager);
             }
 
+            var stainEv = new SpilledOnEvent(uid, tempSolution);
+            RaiseLocalEvent(uid, stainEv);
+
+            foreach (var neighbor in _lookup.GetEntitiesInRange(Transform(uid).Coordinates, 1.5f))
+            {
+                if (neighbor == uid || !HasComp<InventoryComponent>(neighbor))
+                    continue;
+
+                RaiseLocalEvent(neighbor, new SpilledOnEvent(uid, tempSolution));
+            }
+
             if (_puddleSystem.TrySpillAt(uid, tempSolution, out var puddleUid, sound: false))
             {
                 _forensicsSystem.TransferDna(puddleUid, uid, canDnaBeCleaned: false);
@@ -455,6 +469,17 @@ public sealed class BloodstreamSystem : EntitySystem
             tempSol.MaxVolume += tempSolution.MaxVolume;
             tempSol.AddSolution(tempSolution, _prototypeManager);
             _solutionContainerSystem.RemoveAllSolution(component.TemporarySolution.Value);
+        }
+
+        var stainEv = new SpilledOnEvent(uid, tempSol);
+        RaiseLocalEvent(uid, stainEv);
+
+        foreach (var neighbor in _lookup.GetEntitiesInRange(Transform(uid).Coordinates, 1.5f))
+        {
+            if (neighbor == uid || !HasComp<InventoryComponent>(neighbor))
+                continue;
+
+            RaiseLocalEvent(neighbor, new SpilledOnEvent(uid, tempSol));
         }
 
         if (_puddleSystem.TrySpillAt(uid, tempSol, out var puddleUid))

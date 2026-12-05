@@ -5,6 +5,8 @@
   description: A pair of mechanical boots made from durable materials.
   categories: [ HideSpawnMenu ]
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Appearance
   - type: Sprite
     sprite: _Nuclear14/Clothing/Shoes/PowerBoots/basic.rsi

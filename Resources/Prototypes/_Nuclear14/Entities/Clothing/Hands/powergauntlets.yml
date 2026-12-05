@@ -5,6 +5,8 @@
   description: A pair of power suit gauntlets for rough work and battle.
   categories: [ HideSpawnMenu ]
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Appearance
   - type: Sprite
     sprite: _Nuclear14/Clothing/Hands/PowerGauntlets/basic.rsi
