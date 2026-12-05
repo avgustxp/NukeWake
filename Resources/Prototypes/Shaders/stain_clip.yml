@@ -1,0 +1,6 @@
+﻿- type: shader
+  id: StainClip
+  kind: source
+  path: "/Textures/Shaders/stain_clip.swsl"
+  params:
+    displacementSize: 127

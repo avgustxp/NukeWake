@@ -13,6 +13,20 @@
     force: true
     slots:
     - FacialHair
+  - type: SolutionContainerManager
+    solutions:
+      stain:
+        maxVol: 10
+  - type: Appearance
+  - type: Stainable
+    stainChance: 0.25
+    clothingVisuals:
+      mask:
+      - sprite: _Funkystation/Effects/blood.rsi
+        state: maskblood
+    iconVisuals:
+    - sprite: _Funkystation/Effects/blood.rsi
+      state: maskbloodicon
 
 - type: entity
   abstract: true
@@ -51,6 +65,8 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 10
+      stain:
+        maxVol: 10
   - type: Tag
     tags:
       - ClothMade

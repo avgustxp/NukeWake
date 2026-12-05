@@ -5,6 +5,8 @@
   name: рейдерская силовая броня
   description: Устрашающая, прочная, шипастая. Всё, что нужно Рейдеру от комплекта силовой брони.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: ToolRefinable
     qualityNeeded: Prying
     refineTime: 10
@@ -46,6 +48,8 @@
   name: китайская силовая броня
   description: Модель Т-51, на обратной стороне виднеется потёртая надпись "made in chine".
   components:
+  - type: Stainable
+    canBeStained: false
     - type: ToolRefinable
       qualityNeeded: Prying
       refineTime: 10
@@ -80,6 +84,8 @@
   categories: [ HideSpawnMenu ]
   name: ядерный блок
   components:
+  - type: Stainable
+    canBeStained: false
     - type: Unremoveable
     - type: ClothingSpeedModifier
       walkModifier: 4.75 

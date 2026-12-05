@@ -21,6 +21,22 @@
     interfaces:
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
+  - type: Appearance
+  - type: SolutionContainerManager
+    solutions:
+      stain:
+        maxVol: 10
+  - type: Stainable
+    stainChance: 0.25
+    clothingVisuals:
+      outerClothing:
+      - sprite: _Funkystation/Effects/blood.rsi
+        state: outerclothing
+    iconVisuals:
+    - sprite: _Funkystation/Effects/blood.rsi
+      state: outerclothing
+  - type: StainBlocker
+    slots: [INNERCLOTHING]
 
 #MARK: Plain Coats and Clothing
 - type: entity

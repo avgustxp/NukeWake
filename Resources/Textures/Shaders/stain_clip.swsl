@@ -1,0 +1,13 @@
+﻿uniform sampler2D displacementMap;
+uniform highp vec4 displacementUV;
+varying highp vec2 displacementUVOut;
+
+void vertex() {
+    displacementUVOut = mix(displacementUV.xy, displacementUV.zw, tCoord2);
+}
+
+void fragment() {
+    highp vec4 mask = texture2D(displacementMap, displacementUVOut);
+    COLOR = zTexture(UV);
+    COLOR.a *= mask.a;
+}

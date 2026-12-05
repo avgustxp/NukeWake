@@ -4,6 +4,8 @@
   name: китайская силовая броня
   description: Модель Т-51, на обратной стороне виднеется потёртая надпись ** Сделано в китае **
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/PowerArmor/t51china.rsi
   - type: Clothing
@@ -26,6 +28,8 @@
   name: t-51 NCR power armor
   description: A modified T-51 power armor suit used by the NCR. The servo drives have been removed to simplify maintenance, making it slower but more reliable in the field.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/PowerArmor/t51NCR.rsi
   - type: Clothing
@@ -46,6 +50,8 @@
   name: t-60 NCR power armor
   description: A simplified version of the T-60 power armor, adapted for the needs of the NCR. The removal of servo drives has reduced its mobility but increased its reliability and ease of repair.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/PowerArmor/t60NCR.rsi
   - type: Clothing
@@ -66,6 +72,8 @@
   name: x-01 NCR power armor
   description: A heavy X-01 power armor suit, modified for the needs of the NCR. The removal of servo drives has made it less mobile but retains a high level of protection and partial hermetic sealing.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/PowerArmor/advanced1NCR.rsi
   - type: Clothing
@@ -86,6 +94,8 @@
   name: X-02 tesla power armor
   description: A lightweight version of the APA with fewer protective coatings to facilitate repairs. The Tesla system provides electrical resistance.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/PowerArmor/advanced2Tesla.rsi
   - type: Clothing
@@ -107,6 +117,8 @@
   name: T-45 Sierra Power Armor
   description: A fully functional suit of power armor with servos. Rare and issued exclusively to veterans of the Republic Armed Forces. The left shoulder pad features a stuffed bear head. You may see it for the first and last time in your life.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/PowerArmor/T45Siera.rsi
   - type: Clothing
@@ -137,6 +149,8 @@
   name: T-51 West BoS Power Armor
   description: A fully functional suit of power armor with servos. Rare and issued exclusively to veterans of the Republic Armed Forces. The left shoulder pad features a stuffed bear head. You may see it for the first and last time in your life.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/PowerArmor/t51westbos.rsi
   - type: Clothing
@@ -154,6 +168,8 @@
   name: T-51 Elder Power Armor
   description: A fully functional suit of power armor with servos. Rare and issued exclusively to veterans of the Republic Armed Forces. The left shoulder pad features a stuffed bear head. You may see it for the first and last time in your life.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/PowerArmor/t51westboselder.rsi
   - type: Clothing
@@ -169,6 +185,8 @@
   parent: N14ClothingOuterPowerArmorMidwest
   id: N14ClothingOuterPowerArmorWBoSPowerArmor
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/PowerArmor/WBoSPowerArmor.rsi
   - type: Clothing
