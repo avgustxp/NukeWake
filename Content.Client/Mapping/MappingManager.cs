@@ -1,7 +1,8 @@
-﻿using System.IO;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 using Content.Shared.Decals;
 using Content.Shared.Mapping;
 using Content.Shared.Maps;
@@ -30,6 +31,7 @@ public sealed class MappingManager : IPostInjectInit
         _net.RegisterNetMessage<MappingMapDataMessage>(OnMapData);
         _net.RegisterNetMessage<MappingFavoritesDataMessage>(OnFavoritesData);
         _net.RegisterNetMessage<MappingFavoritesSaveMessage>();
+        _net.RegisterNetMessage<MappingFavoritesLoadMessage>();
     }
 
     private void OnSaveError(MappingSaveMapErrorMessage message)

@@ -13,9 +13,16 @@
     drawdepth: FloorTiles
   - type: Transform
     anchored: true
-  - type: Damageable
-    damageContainer: Inorganic
-    damageModifierSet: Metallic
+  - type: CMUZLevelHighGround
+    heightCurve:
+    - 1.05
+    - 1.05
+    - 0.575
+    - 0.1
+    stick: true
+    # Stairs must not force-reveal the level above while you simply stand
+    # on the lower floor near them. Use the explicit "look up" action instead.
+    previewUpLevel: false
   - type: Physics # Forge-add
     bodyType: Static
   - type: Tag # Forge-add
@@ -32,25 +39,6 @@
         layer:
         - WallLayer
         hard: false
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 500
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 50
-      behaviors:
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          SheetSteel1:
-            min: 2
-            max: 4
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
 
 - type: entity
   id: StairStage

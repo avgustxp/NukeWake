@@ -1,6 +1,5 @@
 {
     "omnisharp.analyzeOpenDocumentsOnly": true,
-    "dotnet.defaultSolution": "SpaceStation14.sln",
     "json.schemas": [
         {
             "fileMatch": [ "**/meta.json" ],
