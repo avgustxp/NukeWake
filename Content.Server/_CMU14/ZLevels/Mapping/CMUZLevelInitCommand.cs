@@ -1,10 +1,12 @@
 using Content.Server._CMU14.ZLevels.Core;
 using Content.Server.Administration;
+using Content.Shared._CMU14.ZLevels.Core.Components;
 using Content.Shared.Administration;
 using Robust.Server.GameObjects;
 using Robust.Shared.Console;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 
 namespace Content.Server._CMU14.ZLevels.Mapping;
 
@@ -67,15 +69,36 @@ public sealed partial class CMUZLevelInitCommand : LocalizedEntityCommands
 
         var mapUid = _mapSystem.GetMap(mapId);
 
-        // Initialize the map if not yet initialized
-        if (!_mapSystem.IsInitialized(mapId))
+        // Unfreeze the whole z-network when the target map belongs to one, so all levels become playable together.
+        var mapsToInit = new List<EntityUid> { mapUid };
+        if (EntityManager.TryGetComponent<CMUZLevelMapComponent>(mapUid, out var levelMap) &&
+            EntityManager.TryGetComponent<CMUZLevelsNetworkComponent>(levelMap.NetworkUid, out var network))
         {
-            _mapSystem.InitializeMap(mapId, unpause: false);
+            mapsToInit.Clear();
+            foreach (var (_, networkMap) in network.ZLevels)
+            {
+                if (networkMap is not { } networkMapUid)
+                    continue;
+
+                if (!EntityManager.EntityExists(networkMapUid))
+                    continue;
+
+                mapsToInit.Add(networkMapUid);
+            }
         }
 
-        // Unpause the map and all its entities
-        _mapSystem.SetPaused(mapId, false);
+        foreach (var map in mapsToInit)
+        {
+            var targetMapId = EntityManager.GetComponent<MapComponent>(map).MapId;
 
-        shell.WriteLine($"Map {mapId} initialized and unpaused.");
+            // Initialize the map if not yet initialized. Z-level maps are flagged to stay paused here.
+            if (!_mapSystem.IsInitialized(targetMapId))
+                _mapSystem.InitializeMap(targetMapId, unpause: false);
+
+            // Unpause the map and all its entities.
+            _mapSystem.SetPaused(targetMapId, false);
+        }
+
+        shell.WriteLine($"Initialized and unpaused {mapsToInit.Count} map(s).");
     }
 }

@@ -1,4 +1,5 @@
 using Content.Server._CMU14.ZLevels.Core;
+using Content.Server._CMU14.ZLevels.Weather;
 using Content.Shared._CMU14.ZLevels.Core;
 using Content.Shared._CMU14.ZLevels.Core.Components;
 using Content.Shared._CMU14.ZLevels.Roof;
@@ -11,6 +12,8 @@ public sealed partial class CMURoofSystem : CMUSharedRoofSystem
 {
     private readonly HashSet<Vector2i> _roofMap = new();
 
+    [Dependency] private CMUZLevelWeatherBlockerSystem _weatherBlockers = default!;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -21,6 +24,7 @@ public sealed partial class CMURoofSystem : CMUSharedRoofSystem
     private void OnNetworkUpdated(Entity<CMUZLevelsNetworkComponent> ent, ref CMUZLevelNetworkUpdatedEvent args)
     {
         RecalculateNetworkRoofs(ent);
+        _weatherBlockers.RebuildNetwork(ent);
     }
 
     public void RecalculateNetworkRoofs(Entity<CMUZLevelsNetworkComponent> network)

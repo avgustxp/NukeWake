@@ -1,6 +1,7 @@
 using Content.Server._CMU14.ZLevels.PVS;
 using Content.Shared._CMU14.ZLevels.Core.Components;
 using JetBrains.Annotations;
+using Robust.Shared.Map.Components;
 
 namespace Content.Server._CMU14.ZLevels.Core;
 
@@ -31,6 +32,14 @@ public sealed partial class CMUZLevelsSystem
         var levelMapComponent = EnsureComp<CMUZLevelMapComponent>(mapUid);
         levelMapComponent.Depth = depth;
         levelMapComponent.NetworkUid = network;
+
+        // Additional z-levels must never be auto-unpaused by a plain mapinit. Only znetwork-init may unfreeze
+        // them. The base map (depth 0) keeps normal map-init behaviour so round start still works.
+        if (depth != 0)
+        {
+            var mapComponent = EnsureComp<MapComponent>(mapUid);
+            mapComponent.KeepPausedOnInit = true;
+        }
 
         if (network.Comp.ZLevels.TryGetValue(depth + 1, out var aboveMapUid) &&
             aboveMapUid is { } aboveMap)

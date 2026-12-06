@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Shared._CMU14.ZLevels.Core.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
+using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Stunnable;
 using JetBrains.Annotations;
@@ -33,6 +34,7 @@ public abstract partial class CMUSharedZLevelsSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private InventorySystem _inventory = default!;
     [Dependency] protected ProfManager Prof = default!;
 
     private EntityQuery<MapComponent> _mapQuery;

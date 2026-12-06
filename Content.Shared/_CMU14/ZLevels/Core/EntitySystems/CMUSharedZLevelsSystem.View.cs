@@ -92,10 +92,10 @@ public abstract partial class CMUSharedZLevelsSystem
         if (!TryMapUp(currentMapUid.Value, out var mapAboveUid))
             return false;
 
-        if (!_gridQuery.TryComp(mapAboveUid.Value, out var mapAboveGrid))
+        if (!TryGetZLevelGrid(mapAboveUid.Value, null, out var mapAboveGridUid, out var mapAboveGrid))
             return false;
 
-        return !CMUZLevelOpeningCache.IsOpeningTile(mapAboveUid.Value, mapAboveGrid, _transform.GetWorldPosition(ent), _map, TilDefMan);
+        return !CMUZLevelOpeningCache.IsOpeningTile(mapAboveGridUid, mapAboveGrid, _transform.GetWorldPosition(ent), _map, TilDefMan);
     }
 
     public bool HasZLevelEye(CMUZLevelViewerComponent viewer, EntityUid targetMap)
@@ -116,7 +116,7 @@ public abstract partial class CMUSharedZLevelsSystem
     {
         openingPosition = default;
 
-        if (!_gridQuery.TryComp(map, out var grid))
+        if (!TryGetZLevelGrid(map, null, out _, out _))
         {
             openingPosition = position;
             return true;
@@ -153,11 +153,11 @@ public abstract partial class CMUSharedZLevelsSystem
             return false;
 
         var openingMap = offset < 0 ? sourceMap : targetMap;
-        if (!_gridQuery.TryComp(openingMap, out var grid))
+        if (!TryGetZLevelGrid(openingMap, null, out var gridUid, out var grid))
             return false;
 
         var sourceTile = preferOpeningAwayFromSource
-            ? _map.WorldToTile(openingMap, grid, from)
+            ? _map.WorldToTile(gridUid, grid, from)
             : default;
         var fallbackOpening = Vector2.Zero;
         var hasFallbackOpening = false;
@@ -169,13 +169,13 @@ public abstract partial class CMUSharedZLevelsSystem
 
         bool TryUseOpeningTile(Vector2i tile)
         {
-            if (_map.TryGetTileRef(openingMap, grid, tile, out var tileRef) &&
+            if (_map.TryGetTileRef(gridUid, grid, tile, out var tileRef) &&
                 !CMUZLevelOpeningCache.IsOpeningTile(tileRef.Tile, TilDefMan))
             {
                 return false;
             }
 
-            var openingCenter = _map.ToCenterCoordinates(openingMap, tile, grid).Position;
+            var openingCenter = _transform.ToMapCoordinates(_map.ToCenterCoordinates(gridUid, tile, grid)).Position;
             if (Vector2.DistanceSquared(from, openingCenter) > maxSourceDistanceSquared)
                 return false;
 
@@ -195,8 +195,8 @@ public abstract partial class CMUSharedZLevelsSystem
             return true;
         }
 
-        var localFrom = _map.WorldToLocal(openingMap, grid, from) / grid.TileSize;
-        var localTo = _map.WorldToLocal(openingMap, grid, to) / grid.TileSize;
+        var localFrom = _map.WorldToLocal(gridUid, grid, from) / grid.TileSize;
+        var localTo = _map.WorldToLocal(gridUid, grid, to) / grid.TileSize;
         var localDelta = localTo - localFrom;
         var currentTile = new Vector2i((int) MathF.Floor(localFrom.X), (int) MathF.Floor(localFrom.Y));
         var endTile = new Vector2i((int) MathF.Floor(localTo.X), (int) MathF.Floor(localTo.Y));
@@ -254,7 +254,7 @@ public abstract partial class CMUSharedZLevelsSystem
     /// </summary>
     public bool IsZShotPathOpen(EntityUid map, Vector2 from, Vector2 to)
     {
-        if (!_gridQuery.TryComp(map, out var grid))
+        if (!TryGetZLevelGrid(map, null, out var gridUid, out var grid))
             return false;
 
         var distance = Vector2.Distance(from, to);
@@ -264,7 +264,7 @@ public abstract partial class CMUSharedZLevelsSystem
         for (var i = 0; i <= steps; i++)
         {
             var position = Vector2.Lerp(from, to, i / (float) steps);
-            if (!CMUZLevelOpeningCache.IsOpeningTile(map, grid, position, _map, TilDefMan))
+            if (!CMUZLevelOpeningCache.IsOpeningTile(gridUid, grid, position, _map, TilDefMan))
                 return false;
         }
 

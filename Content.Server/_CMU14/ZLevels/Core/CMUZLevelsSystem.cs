@@ -125,8 +125,17 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
 
         foreach (var (map, mapDepth) in dict)
         {
-            if (mapDepth != 0)
-                _map.InitializeMap(Comp<MapComponent>(map).MapId);
+            if (mapDepth == 0)
+                continue;
+
+            // Initialize the level but do not let the generic map-init path unpause it. At round start the
+            // z-network is fully playable, so explicitly unpause the level here. Maps saved in a post-map-init
+            // state (e.g. mapping levels saved with znetwork-save) are already initialized and must be skipped.
+            var mapId = Comp<MapComponent>(map).MapId;
+            if (!_map.IsInitialized(mapId))
+                _map.InitializeMap(mapId, unpause: false);
+
+            _map.SetPaused(mapId, false);
         }
     }
 
