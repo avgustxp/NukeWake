@@ -14,7 +14,6 @@ using Robust.Shared.ContentPack;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
-using Robust.Shared.Map.Events;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -35,12 +34,6 @@ public sealed class CMUZLevelMapLoadSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<MapLoadCommandEvent>(OnMapLoadCommand);
-    }
-
-    private void OnMapLoadCommand(MapLoadCommandEvent ev)
-    {
-        TryLoadZNetworkForLoadedMap(ev.Map.Owner, ev.Path, ev.DeserializationOptions, ev.Offset, ev.Rotation);
     }
 
     /// <summary>
