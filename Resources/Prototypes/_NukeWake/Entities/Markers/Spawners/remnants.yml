@@ -6,7 +6,6 @@
   components:
   - type: GhostTakeoverAvailable
   - type: GhostRole
-    whitelisted: true
     name: ghost-role-information-enclave-sergeant
     description: ghost-role-information-enclave-remnants-sergeant-description
     rules: ghost-role-information-enclave-remnants-rules
@@ -16,9 +15,6 @@
       - Human
   - type: CloningAppearance
     startingGear: EnclaveRemnantsSergeantGear
-    components:
-    - type: GlobalAntagonist
-      antagonistPrototype: globalAntagonistGhostRole
   - type: Icon
     sprite: _NukeWake/Markers/jobs/enclave/enclave_remnants_sergeant.rsi
     state: icon
@@ -34,7 +30,6 @@
   components:
   - type: GhostTakeoverAvailable
   - type: GhostRole
-    whitelisted: true
     name: ghost-role-information-enclave-solider
     description: ghost-role-information-enclave-remnants-solider-description
     rules: ghost-role-information-enclave-remnants-rules
@@ -44,9 +39,6 @@
       - Human
   - type: CloningAppearance
     startingGear: EnclaveRemnantsSoliderGear
-    components:
-    - type: GlobalAntagonist
-      antagonistPrototype: globalAntagonistGhostRole
   - type: Icon
     sprite: _NukeWake/Markers/jobs/enclave/enclave_remnants_solider.rsi
     state: icon
