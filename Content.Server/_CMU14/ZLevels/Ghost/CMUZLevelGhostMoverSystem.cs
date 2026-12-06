@@ -1,3 +1,4 @@
+using Content.Server._CMU14.ZLevels.PVS;
 using Content.Shared._CMU14.ZLevels.Core.Components;
 using Content.Shared._CMU14.ZLevels.Core.EntitySystems;
 using Content.Shared._CMU14.ZLevels.Ghost;
@@ -27,6 +28,9 @@ public sealed partial class CMUZLevelGhostMoverSystem : EntitySystem
     {
         _actions.AddAction(ent, ref ent.Comp.ZLevelUpActionEntity, ent.Comp.UpActionProto);
         _actions.AddAction(ent, ref ent.Comp.ZLevelDownActionEntity, ent.Comp.DownActionProto);
+
+        // Prevent the ghost (and its inventory) from dropping out of PVS on empty upper z-level chunks.
+        EnsureComp<CMUPvsOverrideComponent>(ent);
     }
 
     private void OnRemove(Entity<CMUZLevelGhostMoverComponent> ent, ref ComponentRemove args)

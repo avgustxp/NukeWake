@@ -3,6 +3,7 @@ using Content.Server.Administration;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared._CMU14.ZLevels.Core.Components;
 using Content.Shared.Administration;
+using Content.Shared.Light.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Console;
 using Robust.Shared.GameObjects;
@@ -101,6 +102,24 @@ public sealed partial class CMUMappingAddZLevelCommand : LocalizedEntityCommands
             EntityManager.Dirty(newMap, newLight);
         }
 
+        // Keep day/night cycle in sync with the source map so upper z-levels don't stay at default daylight.
+        if (EntityManager.TryGetComponent<LightCycleComponent>(mapUid, out var sourceCycle))
+        {
+            var cycle = EntityManager.EnsureComponent<LightCycleComponent>(newMap);
+            cycle.OriginalColor = sourceCycle.OriginalColor;
+            cycle.Duration = sourceCycle.Duration;
+            cycle.Offset = sourceCycle.Offset;
+            cycle.Enabled = sourceCycle.Enabled;
+            cycle.InitialOffset = sourceCycle.InitialOffset;
+            cycle.MinLightLevel = sourceCycle.MinLightLevel;
+            cycle.MaxLightLevel = sourceCycle.MaxLightLevel;
+            cycle.ClipLight = sourceCycle.ClipLight;
+            cycle.ClipLevel = sourceCycle.ClipLevel;
+            cycle.MinLevel = sourceCycle.MinLevel;
+            cycle.MaxLevel = sourceCycle.MaxLevel;
+            EntityManager.Dirty(newMap, cycle);
+        }
+
         // Store the tiles on a child grid instead of on the map entity itself. Real maps (box.yml and friends)
         // work the same way: the map root stays at the origin while its grid carries a non-zero world transform.
         var newGrid = _mapManager.CreateGridEntity(newMapId);
@@ -117,10 +136,7 @@ public sealed partial class CMUMappingAddZLevelCommand : LocalizedEntityCommands
             return;
         }
 
-        // Initialize the map so its grid gets MapInit-driven components and physics setup.
-        // Left paused so it can be saved. Use znetwork-init to unfreeze later.
-        _map.InitializeMap(newMapId, unpause: false);
-
+        // Left uninitialized and paused so it can be saved. Use znetwork-init to initialize and unfreeze later.
         _atmosphere.InheritAtmosphere(mapUid, newMap);
 
         shell.WriteLine($"Created empty z-level {depth} ({newMap}) above {EntityManager.ToPrettyString(mapUid)}.");

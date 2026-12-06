@@ -94,13 +94,30 @@ public abstract partial class CMUSharedZLevelsSystem
 
     private void OnFallDamage(Entity<DamageableComponent> ent, ref CMUZLevelHitEvent args)
     {
-        var knockdownTime = MathF.Min(args.ImpactPower * 0.25f, 5f);
-        _stun.TryKnockdown(ent.Owner, TimeSpan.FromSeconds(knockdownTime), true);
+        if (!IsWearingPowerArmor(ent.Owner))
+        {
+            var knockdownTime = MathF.Min(args.ImpactPower * 0.25f, 5f);
+            _stun.TryKnockdown(ent.Owner, TimeSpan.FromSeconds(knockdownTime), true);
+        }
 
         var damageType = _proto.Index<DamageTypePrototype>("Blunt");
         var damageAmount = MathF.Pow(args.ImpactPower, 2);
 
         _damage.TryChangeDamage(ent.Owner, new DamageSpecifier(damageType, damageAmount));
+    }
+
+    private bool IsWearingPowerArmor(EntityUid uid)
+    {
+        if (!_inventory.TryGetContainerSlotEnumerator(uid, out var slots))
+            return false;
+
+        while (slots.NextItem(out var item))
+        {
+            if (MetaData(item).EntityPrototype?.ID.Contains("PowerArmor", StringComparison.OrdinalIgnoreCase) == true)
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
