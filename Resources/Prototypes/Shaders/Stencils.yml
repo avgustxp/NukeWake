@@ -24,6 +24,13 @@
     op: Keep
     func: NotEqual
 
+# Forge-Change-Start
+
+- type: shader
+  id: WeatherDraw
+  kind: source
+  path: "/Textures/Shaders/weather_draw.swsl"
+# Forge-Change-End
 # Draws if the texture in the stencil buffer is equal to white.
 - type: shader
   id: StencilEqualDraw

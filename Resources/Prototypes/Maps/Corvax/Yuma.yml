@@ -11,6 +11,14 @@
 
 - type: gameMap
   id: Yuma
+  # Forge-Change-Start
+  weatherWeights:
+    Hail: 0
+    SnowfallLight: 0
+    SnowfallMedium: 0
+    SnowfallHeavy: 0
+    SnowfallHeavyExtreme: 0
+  # Forge-Change-End
   mapName: 'Юма'
   mapPath: /Maps/Corvax/Yuma.yml
   minPlayers: 0
@@ -59,7 +67,9 @@
           VaultSecurity: [ 2, 2 ]
           CaesarLegionCenturion: [ 1, 1 ] # Corvax-Legion
           CaesarLegionVenator: [ 1, 1 ] # Corvax-Legion
-          CaesarLegionDean: [ 2, 2 ] # Corvax-Legion
+          CaesarLegionRecruitDean: [ 1, 1 ] # Corvax-Legion
+          CaesarLegionBellatorDean: [ 1, 1 ] # Corvax-Legion
+          CaesarLegionVeteranDean: [ 1, 1 ] # Corvax-Legion
           CaesarLegionLegionnaireVeteran: [ 3, 3 ] # Corvax-Legion
           CaesarLegionLegionnaireWarrior: [ 4, 4 ] # Corvax-Legion
           CaesarLegionLegionnaireRecruit: [ 6, 6 ] # Corvax-Legion

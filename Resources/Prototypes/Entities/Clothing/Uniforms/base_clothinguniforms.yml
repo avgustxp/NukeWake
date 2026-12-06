@@ -29,6 +29,18 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 30
+      stain:
+        maxVol: 10
+  - type: Appearance
+  - type: Stainable
+    stainChance: 0.4
+    clothingVisuals:
+      jumpsuit:
+      - sprite: _Funkystation/Effects/blood.rsi
+        state: uniformblood
+    iconVisuals:
+    - sprite: _Funkystation/Effects/blood.rsi
+      state: uniformbloodicon
   - type: Tag
     tags:
     - ClothMade

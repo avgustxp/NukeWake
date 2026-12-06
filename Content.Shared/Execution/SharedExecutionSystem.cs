@@ -1,20 +1,22 @@
-using Content.Shared.ActionBlocker;
+﻿using Content.Shared.ActionBlocker;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
-using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
+using Content.Shared.IdentityManagement;
+using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
-using Content.Shared.Interaction.Events;
-using Content.Shared.Mind;
-using Content.Shared.Tag;
 using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Events;
+using Content.Shared.Weapons.Ranged.Systems;
+using Content.Shared.Interaction.Events;
 using Robust.Shared.Player;
 using Robust.Shared.Audio.Systems;
 
@@ -26,18 +28,15 @@ namespace Content.Shared.Execution;
 public sealed class SharedExecutionSystem : EntitySystem
 {
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private readonly SharedGunSystem _gun = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedSuicideSystem _suicide = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly SharedExecutionSystem _execution = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -48,11 +47,17 @@ public sealed class SharedExecutionSystem : EntitySystem
         SubscribeLocalEvent<ExecutionComponent, GetMeleeDamageEvent>(OnGetMeleeDamage);
         SubscribeLocalEvent<ExecutionComponent, SuicideByEnvironmentEvent>(OnSuicideByEnvironment);
         SubscribeLocalEvent<ExecutionComponent, ExecutionDoAfterEvent>(OnExecutionDoAfter);
+
+        SubscribeLocalEvent<GunComponent, GetVerbsEvent<UtilityVerb>>(OnGetGunExecutionVerbs);
     }
 
     private void OnGetInteractionsVerbs(EntityUid uid, ExecutionComponent comp, GetVerbsEvent<UtilityVerb> args)
     {
         if (args.Hands == null || args.Using == null || !args.CanAccess || !args.CanInteract)
+            return;
+
+        // Gun execution is handled by the GunComponent verb handler.
+        if (HasComp<GunComponent>(uid))
             return;
 
         var attacker = args.User;
@@ -66,8 +71,31 @@ public sealed class SharedExecutionSystem : EntitySystem
         {
             Act = () => TryStartExecutionDoAfter(weapon, victim, attacker, comp),
             Impact = LogImpact.High,
-            Text = Loc.GetString("execution-verb-name"),
-            Message = Loc.GetString("execution-verb-message"),
+            Text = Loc.GetString(attacker == victim ? "suicide-verb-name" : "execution-verb-name"),
+            Message = Loc.GetString(attacker == victim ? "suicide-verb-message" : "execution-verb-message"),
+        };
+
+        args.Verbs.Add(verb);
+    }
+
+    private void OnGetGunExecutionVerbs(EntityUid uid, GunComponent comp, GetVerbsEvent<UtilityVerb> args)
+    {
+        if (args.Hands == null || args.Using == null || !args.CanAccess || !args.CanInteract)
+            return;
+
+        var attacker = args.User;
+        var weapon = args.Using.Value;
+        var victim = args.Target;
+
+        if (!CanBeExecutedWithGun(weapon, victim, attacker))
+            return;
+
+        UtilityVerb verb = new()
+        {
+            Act = () => TryStartGunExecutionDoAfter(weapon, victim, attacker),
+            Impact = LogImpact.High,
+            Text = Loc.GetString(attacker == victim ? "gun-suicide-verb-name" : "execution-verb-name"),
+            Message = Loc.GetString(attacker == victim ? "gun-suicide-verb-message" : "execution-verb-message"),
         };
 
         args.Verbs.Add(verb);
@@ -127,6 +155,59 @@ public sealed class SharedExecutionSystem : EntitySystem
         return true;
     }
 
+    public bool CanBeExecutedWithGun(EntityUid weapon, EntityUid victim, EntityUid user)
+    {
+        if (!CanBeExecuted(victim, user, weapon))
+            return false;
+
+        if (!TryComp<GunComponent>(weapon, out var gun) || !_gun.CanShoot(gun))
+            return false;
+
+        if (_appearance.TryGetData(weapon, AmmoVisuals.BoltClosed, out bool boltClosed) && !boltClosed)
+            return false;
+
+        return true;
+    }
+
+    private void TryStartGunExecutionDoAfter(EntityUid weapon, EntityUid victim, EntityUid attacker)
+    {
+        if (!CanBeExecutedWithGun(weapon, victim, attacker))
+            return;
+
+        if (!TryComp<GunComponent>(weapon, out var gun))
+            return;
+
+        var shotAttempted = new AttemptShootEvent(attacker, null);
+        RaiseLocalEvent(weapon, ref shotAttempted);
+        if (shotAttempted.Cancelled)
+        {
+            if (shotAttempted.Message != null)
+                _popup.PopupClient(shotAttempted.Message, weapon, attacker);
+            return;
+        }
+
+        var comp = CompOrNull<ExecutionComponent>(weapon);
+        var part = Loc.GetString($"body-part-{(TryComp<TargetingComponent>(attacker, out var targeting) ? targeting.Target : TargetBodyPart.Head)}");
+        var internalMsg = attacker == victim
+            ? comp?.InternalSelfGunExecutionMessage ?? "execution-popup-self-gun-initial-internal"
+            : comp?.InternalGunExecutionMessage ?? "execution-popup-gun-initial-internal";
+        var externalMsg = attacker == victim
+            ? comp?.ExternalSelfGunExecutionMessage ?? "execution-popup-self-gun-initial-external"
+            : comp?.ExternalGunExecutionMessage ?? "execution-popup-gun-initial-external";
+
+        ShowExecutionInternalPopup(internalMsg, attacker, victim, weapon, part: part);
+        ShowExecutionExternalPopup(externalMsg, attacker, victim, weapon, part);
+
+        var doAfter = new DoAfterArgs(EntityManager, attacker, comp?.GunDoAfterDuration ?? 6f, new ExecutionDoAfterEvent(), weapon, target: victim, used: weapon)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
+        };
+
+        _doAfter.TryStartDoAfter(doAfter);
+    }
+
     private void OnGetMeleeDamage(Entity<ExecutionComponent> entity, ref GetMeleeDamageEvent args)
     {
         if (!TryComp<MeleeWeaponComponent>(entity, out var melee) || !entity.Comp.Executing)
@@ -139,6 +220,13 @@ public sealed class SharedExecutionSystem : EntitySystem
 
     private void OnSuicideByEnvironment(Entity<ExecutionComponent> entity, ref SuicideByEnvironmentEvent args)
     {
+        if (args.Handled)
+            return;
+
+        // Guns should use their own suicide behaviour (shooting) rather than melee execution.
+        if (HasComp<GunComponent>(entity))
+            return;
+
         if (!TryComp<MeleeWeaponComponent>(entity, out var melee))
             return;
 
@@ -155,12 +243,13 @@ public sealed class SharedExecutionSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void ShowExecutionInternalPopup(string locString, EntityUid attacker, EntityUid victim, EntityUid weapon, bool predict = true)
+    private void ShowExecutionInternalPopup(string locString, EntityUid attacker, EntityUid victim, EntityUid weapon, bool predict = true, string? part = null)
     {
+        part ??= Loc.GetString("body-part-Head");
         if (predict)
         {
             _popup.PopupClient(
-               Loc.GetString(locString, ("attacker", attacker), ("victim", victim), ("weapon", weapon)),
+               Loc.GetString(locString, ("attacker", attacker), ("victim", victim), ("weapon", weapon), ("part", part)),
                attacker,
                attacker,
                PopupType.MediumCaution
@@ -169,7 +258,7 @@ public sealed class SharedExecutionSystem : EntitySystem
         else
         {
             _popup.PopupEntity(
-               Loc.GetString(locString, ("attacker", attacker), ("victim", victim), ("weapon", weapon)),
+               Loc.GetString(locString, ("attacker", attacker), ("victim", victim), ("weapon", weapon), ("part", part)),
                attacker,
                attacker,
                PopupType.MediumCaution
@@ -177,10 +266,11 @@ public sealed class SharedExecutionSystem : EntitySystem
         }
     }
 
-    private void ShowExecutionExternalPopup(string locString, EntityUid attacker, EntityUid victim, EntityUid weapon)
+    private void ShowExecutionExternalPopup(string locString, EntityUid attacker, EntityUid victim, EntityUid weapon, string? part = null)
     {
+        part ??= Loc.GetString("body-part-Head");
         _popup.PopupEntity(
-            Loc.GetString(locString, ("attacker", attacker), ("victim", victim), ("weapon", weapon)),
+            Loc.GetString(locString, ("attacker", attacker), ("victim", victim), ("weapon", weapon), ("part", part)),
             attacker,
             Filter.PvsExcept(attacker),
             true,
@@ -193,6 +283,10 @@ public sealed class SharedExecutionSystem : EntitySystem
         if (args.Handled || args.Cancelled || args.Used == null || args.Target == null)
             return;
 
+        // Gun executions are handled by the server gun execution system.
+        if (HasComp<GunComponent>(entity))
+            return;
+
         if (!TryComp<MeleeWeaponComponent>(entity, out var meleeWeaponComp))
             return;
 
@@ -200,7 +294,7 @@ public sealed class SharedExecutionSystem : EntitySystem
         var victim = args.Target.Value;
         var weapon = args.Used.Value;
 
-        if (!_execution.CanBeExecuted(victim, attacker, weapon))
+        if (!CanBeExecuted(victim, attacker, weapon))
             return;
 
         // This is needed so the melee system does not stop it.
@@ -228,8 +322,8 @@ public sealed class SharedExecutionSystem : EntitySystem
 
         if (attacker != victim)
         {
-            _execution.ShowExecutionInternalPopup(internalMsg, attacker, victim, entity);
-            _execution.ShowExecutionExternalPopup(externalMsg, attacker, victim, entity);
+            ShowExecutionInternalPopup(internalMsg, attacker, victim, entity);
+            ShowExecutionExternalPopup(externalMsg, attacker, victim, entity);
         }
     }
 }

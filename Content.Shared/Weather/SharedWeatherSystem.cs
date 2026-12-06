@@ -14,12 +14,12 @@ namespace Content.Shared.Weather;
 public abstract class SharedWeatherSystem : EntitySystem
 {
     [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly IMapManager MapManager = default!;
+    /// Forge-Change
+    [Dependency] protected readonly SharedMapSystem MapManager = default!;
     [Dependency] protected readonly IPrototypeManager ProtoMan = default!;
     [Dependency] private readonly ITileDefinitionManager _tileDefManager = default!;
     [Dependency] private readonly MetaDataSystem _metadata = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly SharedRoofSystem _roof = default!;
     [Dependency] private readonly CMUSharedZLevelsSystem _zLevel = default!;
 
@@ -58,7 +58,8 @@ public abstract class SharedWeatherSystem : EntitySystem
         if (!tileDef.Weather)
             return false;
 
-        var anchoredEntities = _mapSystem.GetAnchoredEntitiesEnumerator(uid, grid, tileRef.GridIndices);
+        /// Forge-Change
+        var anchoredEntities = MapManager.GetAnchoredEntitiesEnumerator(uid, grid, tileRef.GridIndices);
 
         while (anchoredEntities.MoveNext(out var ent))
         {
@@ -160,7 +161,8 @@ public abstract class SharedWeatherSystem : EntitySystem
     /// </summary>
     public void SetWeather(MapId mapId, WeatherPrototype? proto, TimeSpan? endTime)
     {
-        if (!_mapSystem.TryGetMap(mapId, out var mapUid))
+        /// Forge-Change
+        if (!MapManager.TryGetMap(mapId, out var mapUid))
             return;
 
         var weatherComp = EnsureComp<WeatherComponent>(mapUid.Value);
@@ -224,6 +226,13 @@ public abstract class SharedWeatherSystem : EntitySystem
 
         _audio.Stop(data.Stream);
         data.Stream = null;
+
+        foreach (var extra in data.ExtraStreams)
+        {
+            _audio.Stop(extra);
+        }
+        data.ExtraStreams.Clear();
+
         component.Weather.Remove(proto);
         Dirty(uid, component);
     }

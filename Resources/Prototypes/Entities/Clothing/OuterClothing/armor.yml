@@ -31,6 +31,15 @@
         - ItemMask
         restitution: 0.3
         friction: 0.2
+  - type: Stainable
+    stainChance: 0.25
+    clothingVisuals:
+      outerClothing:
+      - sprite: _Funkystation/Effects/blood.rsi
+        state: armorblood
+    iconVisuals:
+    - sprite: _Funkystation/Effects/blood.rsi
+      state: armorbloodicon
 
 #Alternate / slim basic armor vest
 - type: entity

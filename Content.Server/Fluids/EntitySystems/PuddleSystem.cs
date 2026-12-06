@@ -20,6 +20,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Maps;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
+using Content.Shared._Funkystation.Fluids;
 using Content.Shared.Popups;
 using Content.Shared.Slippery;
 using Content.Shared.StepTrigger.Components;
@@ -308,6 +309,8 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
         // Take 15% of the puddle solution
         var splitSol = _solutionContainerSystem.SplitSolution(entity.Comp.Solution.Value, solution.Volume * 0.15f);
+        var stainEv = new SpilledOnEvent(entity.Owner, splitSol.Clone());
+        RaiseLocalEvent(args.Slipped, stainEv);
         _reactive.DoEntityReaction(args.Slipped, splitSol, ReactionMethod.Touch);
     }
 

@@ -1,18 +1,12 @@
-weather-announcement = Погода меняется.
-weather-ashfall = Надвигается пеплопад.
-weather-ashfall-light = Надвигается лёгкий пеплопад.
-weather-ashfall-heavy = Надвигается сильный пеплопад.
-weather-default = Погода проясняется.
-weather-fallout = Надвигаются радиоактивные осадки.
-weather-hail = Надвигается град.
-weather-rain = Надвигается дождь.
-weather-sandstorm = Надвигается песчаная буря.
-weather-sandstorm-heavy = Надвигается сильная песчаная буря.
-weather-snowfall-light = Надвигается лёгкий снегопад.
-weather-snowfall-medium = Надвигается снегопад.
-weather-snowfall-heavy = Надвигается сильный снегопад.
-weather-storm = Надвигается шторм.
-weather-sandstorm-extreme = Надвигается экстремальная песчаная буря.
-weather-snowfall-extreme = Надвигается экстремальный снегопад.
-weather-radioactive-particles = Надвигаются радиоактивные осадки. [color=red]Внимание найдите укрытие![/color]
-weather-radioactive-rain = Надвигается радиоактивный дождь. [color=red]Внимание найдите укрытие![/color]
+﻿weather-announcement = РјРµС‚РµРѕСЃР»СѓР¶Р±С‹
+weather-default = РџРѕРіРѕРґР° РїСЂРѕСЏСЃРЅСЏРµС‚СЃСЏ.
+weather-hail = РќР°РґРІРёРіР°РµС‚СЃСЏ РіСЂР°Рґ.
+weather-rain = РќР°РґРІРёРіР°РµС‚СЃСЏ РґРѕР¶РґСЊ.
+weather-snowfall-light = РќР°РґРІРёРіР°РµС‚СЃСЏ Р»С‘РіРєРёР№ СЃРЅРµРіРѕРїР°Рґ.
+weather-snowfall-medium = РќР°РґРІРёРіР°РµС‚СЃСЏ СЃРЅРµРіРѕРїР°Рґ.
+weather-snowfall-heavy = РќР°РґРІРёРіР°РµС‚СЃСЏ СЃРёР»СЊРЅС‹Р№ СЃРЅРµРіРѕРїР°Рґ.
+weather-storm = РќР°РґРІРёРіР°РµС‚СЃСЏ С€С‚РѕСЂРј.
+weather-snowfall-extreme = РќР°РґРІРёРіР°РµС‚СЃСЏ СЌРєСЃС‚СЂРµРјР°Р»СЊРЅС‹Р№ СЃРЅРµРіРѕРїР°Рґ.
+weather-radioactive-particles = РќР°РґРІРёРіР°СЋС‚СЃСЏ СЂР°РґРёРѕР°РєС‚РёРІРЅС‹Рµ РѕСЃР°РґРєРё. Р’РЅРёРјР°РЅРёРµ! РќРµРјРµРґР»РµРЅРЅРѕ РЅР°Р№РґРёС‚Рµ СѓРєСЂС‹С‚РёРµ!
+weather-radioactive-rain = РќР°РґРІРёРіР°РµС‚СЃСЏ СЂР°РґРёРѕР°РєС‚РёРІРЅС‹Р№ РґРѕР¶РґСЊ. Р’РЅРёРјР°РЅРёРµ! РќРµРјРµРґР»РµРЅРЅРѕ РЅР°Р№РґРёС‚Рµ СѓРєСЂС‹С‚РёРµ!
+weather-fog = РќР°РґРІРёРіР°РµС‚СЃСЏ С‚СѓРјР°РЅ.

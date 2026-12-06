@@ -5,6 +5,8 @@
   name: рейдерский силовой шлем
   description: Мистер мангал здесь.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/t45raider.rsi
@@ -17,4 +19,6 @@
   name: китайский силовой шлем
   description: О боже...
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Unremoveable

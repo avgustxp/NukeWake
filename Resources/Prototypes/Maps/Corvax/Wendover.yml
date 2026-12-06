@@ -11,6 +11,14 @@
 
 - type: gameMap
   id: Wendover
+  # Forge-Change-Start
+  weatherWeights:
+    Hail: 0
+    SnowfallLight: 0
+    SnowfallMedium: 0
+    SnowfallHeavy: 0
+    SnowfallHeavyExtreme: 0
+  # Forge-Change-End
   mapName: 'Уэндовер'
   mapPath: /Maps/Corvax/Wendover.yml
   minPlayers: 0
@@ -28,9 +36,9 @@
         - Wastelander
         availableJobs:
           Wastelander: [ -1, -1 ]
-          # WastelandScavenger: [ 3, 5 ]
+          # WastelandScavenger: [ 3, 2 ]
           WastelandReporter: [ 1, 2 ]
-          # WastelandMusician: [ 2, 3 ]
+          WastelandMusician: [ 2, 3 ]
           WastelandFarmer: [ 2, 3 ]
           WastelandChaplain: [ 1, 1 ]
           WastelandBartender: [ 1, 2 ]
@@ -65,23 +73,24 @@
           # BoSWashingtonScribe: [ 2, 0 ]
           # BoSWashingtonKnight: [ 2, 2 ]
           # BoSWashingtonInitiate: [ 0, 2 ]
-          BoSMidPaladinCommander: [ 1, 1 ]
-          BoSMidPaladin: [ 1, 2 ]
-          BoSMidKnight: [ 2, 3 ]
-          BoSMidScribe: [ 1, 2 ]
-          BoSMidSquire: [ 2, 2 ]
-          BoSMidSerf: [ 3, 3 ]
+          BoSWestElderCommander: [ 1, 1 ]
+          BoSWestPaladin: [ 1, 1 ]
+          BoSWestKnight: [ 3, 3 ]
+          BoSWestScribe: [ 1, 2 ]
+          BoSWestGunsmith: [ 2, 2 ]
           Overseer: [ 1, 1 ]
           VaultDoctor: [ 2, 2 ]
-          VaultDweller: [ 4, 4 ]
+          VaultDweller: [ 6, 6 ]
           VaultEngineer: [ 1, 1 ]
-          VaultSecurity: [ 2, 2 ]
+          VaultSecurity: [ 3, 3 ]
           CaesarLegionCenturion: [ 1, 1 ] # Forge-Legion
           CaesarLegionVenator: [ 1, 1 ] # Forge-Legion
-          CaesarLegionDean: [ 2, 2 ] # Forge-Legion
+          CaesarLegionRecruitDean: [ 1, 1 ] # Forge-Legion
+          CaesarLegionBellatorDean: [ 1, 1 ] # Forge-Legion
+          CaesarLegionVeteranDean: [ 1, 1 ] # Forge-Legion
           CaesarLegionLegionnaireVeteran: [ 3, 3 ] # Forge-Legion
           CaesarLegionLegionnaireWarrior: [ 5, 5 ] # Forge-Legion
           CaesarLegionLegionnaireRecruit: [ 6, 6 ] # Forge-Legion
           CaesarLegionSlave: [ 3, 3 ] # Forge-Legion
           # Raider: [3,3]
-          Followers: [ 2, 2 ]
+          Followers: [ 3, 3 ]

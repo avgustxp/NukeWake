@@ -4,6 +4,8 @@
   name: шлем китайской силовой брони
   description: Шлем силовой брони модели Т-51, раскрашена в цвета ком. партии.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/t51сhina.rsi
@@ -14,6 +16,8 @@
   name: t-51 NCR power armor helmet
   description: A rugged helmet used by the NCR with their modified T-51 power armor. Designed for durability and reliability in the field.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/t51NCR.rsi
@@ -24,6 +28,8 @@
   name: t-60 NCR power armor helmet
   description: A standard-issue helmet used by the NCR with their T-60 power armor. Provides solid protection and comfort for long deployments.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/t60NCR.rsi
@@ -34,6 +40,8 @@
   name: x-01 NCR power armor helmet
   description: A high-tech helmet used by the NCR with their advanced X-01 power armor. Offers superior protection and advanced features for elite troops.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/x01NCR.rsi
@@ -44,6 +52,8 @@
   name: X-02 tesla power armor helmet
   description: The Enclave Mark II Powered Combat Armor helmet.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/x02Tesla.rsi
@@ -54,6 +64,8 @@
   name: T45 Sierra power armor helmet
   description: The legendary T-45 Sierra power armor helmet. A symbol of the pre-war era, this rare piece combines classic protection with upgraded electronics for frontline combat superiority.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/T45Siera.rsi
@@ -64,6 +76,8 @@
   name: T45 West BoS power armor helmet
   description: The legendary T-45 Sierra power armor helmet. A symbol of the pre-war era, this rare piece combines classic protection with upgraded electronics for frontline combat superiority.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/t45westbos.rsi
@@ -74,6 +88,8 @@
   name: T51 Elder power armor helmet
   description: The legendary T-45 Sierra power armor helmet. A symbol of the pre-war era, this rare piece combines classic protection with upgraded electronics for frontline combat superiority.
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/t51westboselder.rsi
@@ -82,6 +98,8 @@
   parent: N14ClothingHeadHelmetPowerArmorT51
   id: N14ClothingHeadHelmetPowerArmorWBoSHelmet
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/wboshelmet.rsi
@@ -92,6 +110,8 @@
   name: рейдерский шлем силовой брони
   description: Самодельный шлем силовой брони, интересно, а он вообще защищает?
   components:
+  - type: Stainable
+    canBeStained: false
   - type: Sprite
     netsync: false
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/t45raider.rsi

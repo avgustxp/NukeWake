@@ -1,4 +1,4 @@
-using Content.Server.Administration;
+﻿using Content.Server.Administration;
 using Content.Server.GameTicking;
 using Content.Server.Maps;
 using Content.Shared.Administration;
@@ -172,6 +172,11 @@ public sealed class WeatherSystem : SharedWeatherSystem
             curr += proto.Chance;
         }
         return null;
+    }
+
+    public bool CanSeeThroughWeather(EntityUid owner, EntityUid target)
+    {
+        return true;
     }
 
     private CompletionResult WeatherCompletion(IConsoleShell shell, string[] args)

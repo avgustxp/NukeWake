@@ -22,6 +22,19 @@ public sealed partial class WeatherPrototype : IPrototype
     public SoundSpecifier? Sound;
 
     /// <summary>
+    /// Additional ambient sounds that are played on top of <see cref="Sound"/>.
+    /// Each entry is a separate looping stream, so they can be layered.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField("sounds")]
+    public List<SoundSpecifier> Sounds = new();
+
+    /// <summary>
+    /// Optional lightning strikes spawned while this weather is running.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField("lightning")]
+    public WeatherLightningSettings? Lightning;
+
+    /// <summary>
     /// Weather temperature applied to floors.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), DataField("temperature")]
@@ -71,4 +84,63 @@ public sealed partial class WeatherPrototype : IPrototype
     [ViewVariables(VVAccess.ReadWrite), DataField]
     public int Chance = 1;
 
+    /// Forge-Change-Start
+    /// <summary>
+    /// Radius around the viewer where the weather overlay should be masked out.
+    /// Used for dense weather that limits long-range sight without obscuring
+    /// the immediate area.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField("visibilityClearRadius")]
+    public float VisibilityClearRadius;
+
+    /// <summary>
+    /// Width of the visual transition at the edge of <see cref="VisibilityClearRadius"/>.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField("visibilityClearBuffer")]
+    public float VisibilityClearBuffer = 1f;
+
+    /// Forge-Change-End
+}
+
+/// <summary>
+/// Describes random lightning strikes during weather.
+/// </summary>
+[DataDefinition]
+public sealed partial class WeatherLightningSettings
+{
+    /// <summary>
+    /// Minimum time in seconds between two strike attempts.
+    /// </summary>
+    [DataField]
+    public float MinInterval = 25f;
+
+    /// <summary>
+    /// Maximum time in seconds between two strike attempts.
+    /// </summary>
+    [DataField]
+    public float MaxInterval = 65f;
+
+    /// <summary>
+    /// Chance that a strike attempt actually spawns lightning.
+    /// </summary>
+    [DataField]
+    public float Chance = 0.5f;
+
+    /// <summary>
+    /// Maximum distance in tiles from a random player where the strike can land.
+    /// </summary>
+    [DataField]
+    public float Radius = 10f;
+
+    /// <summary>
+    /// How high above the strike point the bolt starts, in tiles.
+    /// </summary>
+    [DataField]
+    public float Height = 8f;
+
+    /// <summary>
+    /// Entity prototype used for the lightning beam.
+    /// </summary>
+    [DataField]
+    public EntProtoId Prototype = "N14WeatherLightning";
 }

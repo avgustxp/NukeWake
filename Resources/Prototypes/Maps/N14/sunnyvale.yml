@@ -1,6 +1,14 @@
-- type: gameMap
+﻿- type: gameMap
   id: Sunnyvale
-  mapName: 'Саннивейл'
+  # Forge-Change-Start
+  weatherWeights:
+    Hail: 0
+    SnowfallLight: 0
+    SnowfallMedium: 0
+    SnowfallHeavy: 0
+    SnowfallHeavyExtreme: 0
+  # Forge-Change-End
+  mapName: 'РЎР°РЅРЅРёРІРµР№Р»'
   mapPath: /Maps/Corvax/CorvaxSunnyvaleSurface.yml # Forge-Change
   minPlayers: 0
   stations:
@@ -8,7 +16,7 @@
       stationProto: FalloutStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Саннивейл'
+          mapNameTemplate: 'РЎР°РЅРЅРёРІРµР№Р»'
         - type: CP14StationAdditionalMap
           mapPaths:
           - /Maps/Corvax/CorvaxSunnyvaleUnderground.yml # Forge-Change
