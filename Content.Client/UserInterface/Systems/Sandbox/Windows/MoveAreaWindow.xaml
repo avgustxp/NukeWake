@@ -1,0 +1,25 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               Title="{Loc sandbox-window-move-area-title}"
+               MinSize="440 210">
+    <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="12">
+        <BoxContainer Orientation="Vertical" SeparationOverride="4">
+            <Label Name="StatusLabel" Access="Public" StyleClasses="LabelHeading" Text="{Loc sandbox-window-move-area-status-idle}" />
+            <Label Text="{Loc sandbox-window-move-area-hint-mouse}" Modulate="#CFCFCF" />
+        </BoxContainer>
+
+        <PanelContainer StyleClasses="AngleRect" MinSize="0 2" />
+
+        <BoxContainer Orientation="Vertical" SeparationOverride="6">
+            <Label Text="{Loc sandbox-window-move-area-offset-title}" StyleClasses="LabelHeading" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Label Text="{Loc sandbox-window-move-area-offset-x}" MinWidth="95" />
+                <LineEdit Name="OffsetXEdit" Access="Public" Text="0" MinWidth="70" HorizontalExpand="True" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Label Text="{Loc sandbox-window-move-area-offset-y}" MinWidth="95" />
+                <LineEdit Name="OffsetYEdit" Access="Public" Text="0" MinWidth="70" HorizontalExpand="True" />
+            </BoxContainer>
+            <Button Name="ApplyOffsetButton" Access="Public" Text="{Loc sandbox-window-move-area-apply}" MinHeight="34" />
+        </BoxContainer>
+    </BoxContainer>
+</DefaultWindow>
