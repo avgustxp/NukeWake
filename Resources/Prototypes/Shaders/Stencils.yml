@@ -23,7 +23,6 @@
     ref: 1
     op: Keep
     func: NotEqual
-
 # Forge-Change-Start
 
 - type: shader

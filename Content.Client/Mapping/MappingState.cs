@@ -7,7 +7,6 @@ using Content.Client.Maps;
 using Content.Client.SubFloor;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Gameplay;
-using Content.Client.UserInterface.Systems.Viewport;
 using Content.Client.Verbs;
 using Content.Shared.Administration;
 using Content.Shared.Decals;
@@ -88,7 +87,6 @@ public sealed class MappingState : GameplayStateBase
     private (Control, MappingPrototypeList)? _scrollTo;
     private bool _tileErase;
     private int _decalIndex;
-    private Vector2i _mappingViewportPixelSize;
 
     private MappingScreen Screen => (MappingScreen) UserInterfaceManager.ActiveScreen!;
     private MainViewport Viewport => UserInterfaceManager.ActiveScreen!.GetWidget<MainViewport>()!;
@@ -134,9 +132,6 @@ public sealed class MappingState : GameplayStateBase
         Screen.Decals.GetPrototypeData += OnGetData;
         Screen.Decals.SelectionChanged += OnSelected;
 
-        Screen.ZLevelUp.OnPressed += OnZLevelUpPressed;
-        Screen.ZLevelDown.OnPressed += OnZLevelDownPressed;
-        Screen.AddZLevel.OnPressed += OnAddZLevelPressed;
         Screen.Pick.OnPressed += OnPickPressed;
         Screen.PickDecal.OnPressed += OnPickDecalPressed;
         Screen.EntityReplaceButton.OnToggled += OnEntityReplacePressed;
@@ -188,9 +183,6 @@ public sealed class MappingState : GameplayStateBase
         Screen.Decals.GetPrototypeData -= OnGetData;
         Screen.Decals.SelectionChanged -= OnSelected;
 
-        Screen.ZLevelUp.OnPressed -= OnZLevelUpPressed;
-        Screen.ZLevelDown.OnPressed -= OnZLevelDownPressed;
-        Screen.AddZLevel.OnPressed -= OnAddZLevelPressed;
         Screen.Pick.OnPressed -= OnPickPressed;
         Screen.PickDecal.OnPressed -= OnPickDecalPressed;
         Screen.EntityReplaceButton.OnToggled -= OnEntityReplacePressed;
@@ -908,31 +900,6 @@ public sealed class MappingState : GameplayStateBase
     #endregion
 
     #region Mapping Actions
-    private void OnZLevelUpPressed(ButtonEventArgs args)
-    {
-        _consoleHost.ExecuteCommand("znetwork-move-level up");
-    }
-
-    private void OnZLevelDownPressed(ButtonEventArgs args)
-    {
-        _consoleHost.ExecuteCommand("znetwork-move-level down");
-    }
-
-    private void OnAddZLevelPressed(ButtonEventArgs args)
-    {
-        if (Screen.MoveGrid.Pressed && _gridDrag.Enabled)
-            _consoleHost.ExecuteCommand("griddrag");
-
-        if (_placement.Eraser)
-            _placement.ToggleEraser();
-
-        Deselect();
-        Screen.UnPressActionsExcept(new Control());
-        Meta.State = CursorState.None;
-
-        _consoleHost.ExecuteCommand("znetwork-add-above");
-    }
-
     private void OnPickPressed(ButtonEventArgs args)
     {
         if (args.Button.Pressed)
@@ -1399,43 +1366,8 @@ public sealed class MappingState : GameplayStateBase
         return (texture, new Box2Rotated(box, decal.Angle + xform.LocalRotation, box.BottomLeft));
     }
 
-    /// <summary>
-    /// Makes the mapping viewport fill the editor instead of being letterboxed by the regular
-    /// fixed-aspect game viewport. The left tool panel narrows the available area, which otherwise
-    /// leaves black bars above and below the map.
-    /// </summary>
-    private void UpdateMappingViewport()
-    {
-        var scaling = Viewport.Viewport;
-        var pixelSize = scaling.PixelSize;
-        if (pixelSize.X <= 0 || pixelSize.Y <= 0)
-            return;
-
-        if (pixelSize != _mappingViewportPixelSize)
-        {
-            _mappingViewportPixelSize = pixelSize;
-
-            // Keep the usual vertical world span, but derive the width from the actual control aspect.
-            // The left/right tool panels narrow the viewport, so the default fixed-aspect size would
-            // leave black bars above and below the map.
-            var height = Math.Max(1, ViewportUIController.ViewportSize.Y);
-            var width = Math.Max(1, (int) MathF.Round(height * (float) pixelSize.X / pixelSize.Y));
-            var size = new Vector2i(width, height);
-
-            if (scaling.ViewportSize != size)
-                scaling.ViewportSize = size;
-        }
-
-        // Stretch the rendered viewport over the full control size so rounding cannot leave a
-        // one-pixel letterbox around the map.
-        if (scaling.FixedStretchSize != pixelSize)
-            scaling.FixedStretchSize = pixelSize;
-    }
-
     public override void FrameUpdate(FrameEventArgs e)
     {
-        UpdateMappingViewport();
-
         if (!Screen.EraseTileButton.Pressed && _tileErase)
         {
             _placement.Clear();

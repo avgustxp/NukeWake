@@ -1,5 +1,4 @@
 using System.Linq;
-using Content.Shared._CMU14.ZLevels.Core.EntitySystems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Body.Systems;
 using Content.Shared.Database;
@@ -26,7 +25,6 @@ namespace Content.Shared.Throwing
         [Dependency] private readonly SharedPhysicsSystem _physics = default!;
         [Dependency] private readonly SharedGravitySystem _gravity = default!;
         [Dependency] private readonly SharedBodySystem _body = default!;
-        [Dependency] private readonly CMUSharedZLevelsSystem _zLevels = default!;
 
         private const string ThrowingFixture = "throw-fixture";
 
@@ -128,14 +126,6 @@ namespace Content.Shared.Throwing
                 _adminLogger.Add(LogType.Landed, LogImpact.Low, $"{ToPrettyString(uid):entity} thrown by {ToPrettyString(thrownItem.Thrower.Value):thrower} landed.");
 
             _broadphase.RegenerateContacts(uid, physics);
-
-            // Don't call LandEvent if there is no ground below (z-levels).
-            if (_zLevels.DistanceToGround(uid, out _) > 0)
-            {
-                _zLevels.WakeZPhysics(uid);
-                return;
-            }
-
             var landEvent = new LandEvent(thrownItem.Thrower, playSound);
             RaiseLocalEvent(uid, ref landEvent);
         }

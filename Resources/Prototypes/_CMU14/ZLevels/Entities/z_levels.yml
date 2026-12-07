@@ -1,7 +1,0 @@
-- type: entity
-  id: CMUZLevelEye
-  save: false
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Transform
-    gridTraversal: false
