@@ -1,0 +1,24 @@
+- type: soundCollection
+  id: STMaleWarcry
+  files:
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_5.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_6.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_7.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_15.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_16.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_17.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_19.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_24.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_26.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_27.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_29.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_male_rare_4.ogg
+
+- type: soundCollection
+  id: STFemaleWarcry
+  files:
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_female_1.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_female_2.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_female_10.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_female_11.ogg
+    - /Audio/_Stories/Voice/Human/Warcry/warcry_female_20.ogg
