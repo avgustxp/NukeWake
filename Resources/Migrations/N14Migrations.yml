@@ -359,3 +359,15 @@ SponsorGhostGuardian: null
 SponsorGhostMauler: null
 SponsorGhostRobast: null
 SponsorGhostSeraphim: null
+
+# Z-level stairs: existing maps used the functional stair prototypes purely as decoration before
+# z-levels were introduced. Convert them to the decorative variants on load; new functional stairs
+# can be placed from the mapping menu (they are no longer breakable).
+Stairs: StairDecorative
+StairStage: StairStageDecorative
+StairWhite: StairWhiteDecorative
+StairStageWhite: StairStageWhiteDecorative
+StairDark: StairDarkDecorative
+StairStageDark: StairStageDarkDecorative
+StairWood: StairWoodDecorative
+StairStageWood: StairStageWoodDecorative

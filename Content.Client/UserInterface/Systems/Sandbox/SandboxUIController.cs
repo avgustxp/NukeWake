@@ -41,10 +41,8 @@ public sealed class SandboxUIController : UIController, IOnStateChanged<Gameplay
     [UISystemDependency] private readonly MarkerSystem _marker = default!;
     [UISystemDependency] private readonly SandboxSystem _sandbox = default!;
     [UISystemDependency] private readonly SubFloorHideSystem _subfloorHide = default!;
-    [UISystemDependency] private readonly MoveAreaSystem _moveArea = default!;
 
     private SandboxWindow? _window;
-    private MoveAreaWindow? _moveAreaWindow;
 
     // TODO hud refactor cache
     private EntitySpawningUIController EntitySpawningController => UIManager.GetUIController<EntitySpawningUIController>();
@@ -152,66 +150,6 @@ public sealed class SandboxUIController : UIController, IOnStateChanged<Gameplay
         _window.ShowMarkersButton.OnPressed += _ => _sandbox.ShowMarkers();
         _window.ShowBbButton.OnPressed += _ => _sandbox.ShowBb();
         _window.MachineLinkingButton.OnPressed += _ => _sandbox.MachineLinking();
-        _window.MoveAreaButton.OnPressed += _ => ToggleMoveArea();
-    }
-
-    private void EnsureMoveAreaWindow()
-    {
-        if (_moveAreaWindow is { Disposed: false })
-            return;
-
-        _moveAreaWindow = UIManager.CreateWindow<MoveAreaWindow>();
-        _moveAreaWindow.OnApplyOffsetPressed += () =>
-        {
-            if (!_moveAreaWindow.TryGetOffset(out var x, out var y))
-            {
-                _moveAreaWindow.SetStatus(Loc.GetString("sandbox-window-move-area-offset-invalid"));
-                return;
-            }
-
-            _moveArea.ExecuteOffset(x, y);
-            UpdateMoveAreaWindow();
-        };
-        _moveAreaWindow.OnClose += () =>
-        {
-            _moveArea.SetActive(false);
-            if (_window != null)
-                _window.MoveAreaButton.Pressed = false;
-        };
-
-        _moveArea.StateChanged += () =>
-        {
-            UpdateMoveAreaWindow();
-            if (_window != null)
-                _window.MoveAreaButton.Pressed = _moveArea.Active;
-        };
-    }
-
-    private void UpdateMoveAreaWindow()
-    {
-        if (_moveAreaWindow is not { Disposed: false })
-            return;
-
-        _moveAreaWindow.SetStatus(_moveArea.GetStatusText());
-    }
-
-    private void ToggleMoveArea()
-    {
-        EnsureMoveAreaWindow();
-        if (_moveAreaWindow == null)
-            return;
-
-        if (_moveArea.Active)
-        {
-            _moveArea.SetActive(false);
-            _moveAreaWindow.Close();
-        }
-        else
-        {
-            _moveArea.SetActive(true);
-            _moveAreaWindow.OpenCentered();
-            UpdateMoveAreaWindow();
-        }
     }
 
     private void CheckSandboxVisibility()
@@ -224,18 +162,10 @@ public sealed class SandboxUIController : UIController, IOnStateChanged<Gameplay
 
     public void OnStateExited(GameplayState state)
     {
-        _moveArea.SetActive(false);
-
         if (_window != null)
         {
             _window.Dispose();
             _window = null;
-        }
-
-        if (_moveAreaWindow != null)
-        {
-            _moveAreaWindow.Dispose();
-            _moveAreaWindow = null;
         }
 
         CommandBinds.Unregister<SandboxSystem>();
@@ -263,8 +193,6 @@ public sealed class SandboxUIController : UIController, IOnStateChanged<Gameplay
     private void CloseAll()
     {
         _window?.Close();
-        _moveArea.SetActive(false);
-        _moveAreaWindow?.Close();
         EntitySpawningController.CloseWindow();
         TileSpawningController.CloseWindow();
     }

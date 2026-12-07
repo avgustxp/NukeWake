@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._CMU14.ZLevels.Mapping;
 using Content.Server.Administration;
 using Content.Server.GameTicking;
 using Content.Shared.Administration;
@@ -10,6 +11,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Console;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Utility;
 
 namespace Content.Server.Mapping
@@ -98,7 +100,32 @@ namespace Content.Server.Mapping
                         ForceMapId = mapId,
                         DeserializationOptions = new DeserializationOptions { StoreYamlUids = true }
                     };
-                    _entities.System<MapLoaderSystem>().TryLoadGeneric(new ResPath(args[1]), out _, loadOptions);
+
+                    var path = new ResPath(args[1]);
+                    if (_entities.System<MapLoaderSystem>().TryLoadGeneric(path, out var result, loadOptions) &&
+                        result.Maps.Count == 1)
+                    {
+                        var loaded = result.Maps.Single().Owner;
+                        // If this map was saved as part of a z-network, load the sibling levels too.
+                        _entities.System<CMUZLevelMapLoadSystem>().TryLoadZNetworkForLoadedMap(
+                            loaded,
+                            path,
+                            loadOptions.DeserializationOptions);
+
+                        // Pause every map in the z-network so mapping stays consistent.
+                        if (_entities.TryGetComponent<Content.Shared._CMU14.ZLevels.Core.Components.CMUZLevelMapComponent>(loaded, out var zMap) &&
+                            zMap.NetworkUid is { } networkUid &&
+                            _entities.TryGetComponent<Content.Shared._CMU14.ZLevels.Core.Components.CMUZLevelsNetworkComponent>(networkUid, out var network))
+                        {
+                            foreach (var (_, levelMapUid) in network.ZLevels)
+                            {
+                                if (levelMapUid == null || !_entities.TryGetComponent<MapComponent>(levelMapUid.Value, out var mapComp))
+                                    continue;
+
+                                _map.SetMapPaused(mapComp.MapId, true);
+                            }
+                        }
+                    }
                 }
 
                 // was the map actually created or did it fail somehow?
