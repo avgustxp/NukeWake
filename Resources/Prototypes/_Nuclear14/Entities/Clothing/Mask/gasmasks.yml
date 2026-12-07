@@ -156,6 +156,7 @@
   - type: EyeProtection
   - type: Sprite
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangergasmask.rsi
+    scale: 1.3, 1.3
   - type: Clothing
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangergasmask.rsi
 
@@ -171,6 +172,7 @@
   - type: EyeProtection
   - type: Sprite
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangeroldgasmask.rsi
+    scale: 1.3, 1.3
   - type: Clothing
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangeroldgasmask.rsi
 
@@ -186,6 +188,7 @@
   - type: EyeProtection
   - type: Sprite
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerdesertgasmask.rsi
+    scale: 1.3, 1.3
   - type: Clothing
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerdesertgasmask.rsi
   - type: Armor
@@ -207,6 +210,7 @@
   - type: EyeProtection
   - type: Sprite
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerweatheredgasmask.rsi
+    scale: 1.3, 1.3
   - type: Clothing
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerweatheredgasmask.rsi
   - type: Armor
@@ -229,6 +233,7 @@
   - type: EyeProtection
   - type: Sprite
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerpricegasmask.rsi
+    scale: 1.3, 1.3
   - type: Clothing
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerpricegasmask.rsi
   - type: Armor
@@ -250,6 +255,7 @@
   - type: EyeProtection
   - type: Sprite
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerbrokengasmask.rsi
+    scale: 1.3, 1.3
   - type: Clothing
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerbrokengasmask.rsi
   - type: Armor
@@ -276,6 +282,7 @@
   - type: EyeProtection
   - type: Sprite
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerelitegasmask.rsi
+    scale: 1.3, 1.3
   - type: Clothing
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerelitegasmask.rsi
   - type: Armor
@@ -298,6 +305,7 @@
   - type: EyeProtection
   - type: Sprite
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangermodifgasmask.rsi
+    scale: 1.3, 1.3
   - type: Clothing
     sprite: _Nuclear14/Clothing/Mask/Gasmask/rangermodifgasmask.rsi
   - type: Armor
@@ -307,3 +315,82 @@
         Slash: 0.95
         Piercing: 0.95
         Heat: 0.95
+
+#MARK: Ranger alternate sprites
+
+- type: entity
+  parent: ClothingMaskGasRanger
+  id: ClothingMaskGasRangerV2
+  name: ranger gas mask v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangergasmaskv2.rsi
+    scale: 1.3, 1.3
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangergasmaskv2.rsi
+
+- type: entity
+  parent: ClothingMaskGasRangerOld
+  id: ClothingMaskGasRangerOldV2
+  name: old ranger gas mask v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangeroldgasmaskv2.rsi
+    scale: 1.3, 1.3
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangeroldgasmaskv2.rsi
+
+- type: entity
+  parent: ClothingMaskGasRangerDesert
+  id: ClothingMaskGasRangerDesertV2
+  name: desert ranger gas mask v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerdesertgasmaskv2.rsi
+    scale: 1.3, 1.3
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerdesertgasmaskv2.rsi
+
+- type: entity
+  parent: ClothingMaskGasRangerWeathered
+  id: ClothingMaskGasRangerWeatheredV2
+  name: weathered ranger gas mask v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerweatheredgasmaskv2.rsi
+    scale: 1.3, 1.3
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerweatheredgasmaskv2.rsi
+
+- type: entity
+  parent: ClothingMaskGasRangerPrice
+  id: ClothingMaskGasRangerPriceV2
+  name: spider ranger gas mask v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerpricegasmaskv2.rsi
+    scale: 1.3, 1.3
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerpricegasmaskv2.rsi
+
+- type: entity
+  parent: ClothingMaskGasRangerElite
+  id: ClothingMaskGasRangerEliteV2
+  name: elite ranger gas mask v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerelitegasmaskv2.rsi
+    scale: 1.3, 1.3
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangerelitegasmaskv2.rsi
+
+- type: entity
+  parent: ClothingMaskGasRangerModif
+  id: ClothingMaskGasRangerModifV2
+  name: modified ranger gas mask v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangermodifgasmaskv2.rsi
+    scale: 1.3, 1.3
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Mask/Gasmask/rangermodifgasmaskv2.rsi

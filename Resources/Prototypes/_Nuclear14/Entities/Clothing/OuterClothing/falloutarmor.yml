@@ -1289,6 +1289,68 @@
   - type: ExplosionResistance
     damageCoefficient: 0.7
 
+#MARK: Ranger alternate sprites
+
+- type: entity
+  parent: N14ClothingOuterRangerCombatDesert
+  id: N14ClothingOuterRangerCombatDesertV2
+  name: desert ranger combat armor v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerdesertcombatv2.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerdesertcombatv2.rsi
+
+- type: entity
+  parent: N14ClothingOuterRangerElite
+  id: N14ClothingOuterRangerEliteV2
+  name: elite ranger combat armor v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerelitev2.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerelitev2.rsi
+
+- type: entity
+  parent: N14ClothingOuterRangerFox
+  id: N14ClothingOuterRangerFoxV2
+  name: fox ranger combat armor v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerfoxv2.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerfoxv2.rsi
+
+- type: entity
+  parent: N14ClothingOuterRangerCombat
+  id: N14ClothingOuterRangerCombatV2
+  name: ncr ranger combat armor v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangercombatv2.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangercombatv2.rsi
+
+- type: entity
+  parent: N14ClothingOuterRangerPrice
+  id: N14ClothingOuterRangerPriceV2
+  name: spider ranger combat armor v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerspiderv2.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerspiderv2.rsi
+
+- type: entity
+  parent: N14ClothingOuterRangerWeathered
+  id: N14ClothingOuterRangerWeatheredV2
+  name: weathered ranger combat armor v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerweatheredv2.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/OuterClothing/Armor/falloutrangerweatheredv2.rsi
+
 #MARK: washington BoS
 
 - type: entity

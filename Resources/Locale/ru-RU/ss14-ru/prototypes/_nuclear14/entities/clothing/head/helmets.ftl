@@ -1,7 +1,7 @@
 ent-ClothingHeadHatLightBase = { ent-ClothingHeadBase }
     .desc = { ent-ClothingHeadBase.desc }
 
-# Обитатели пустоши 
+# Обитатели пустоши
 ent-N14ClothingHeadHatBaseHelmetMetal = металлический шлем
     .desc = Простой металлический шлем, способный защитить голову от лёгких ударов.
 ent-N14ClothingHeadHatBaseHelmetMK2 = металлический шлем Mk.2
@@ -33,7 +33,7 @@ ent-N14ClothingHeadHatPrewarMilitaryHelmet = военный шлем
 ent-N14ClothingHeadHatHelmetChineseStealthSuitHelmet = шлем китайской стелс брони
     .desc = Шлем, используемый для полной работы китайской стелс брони.
 
-# Среднезападное Браство Стали (СЗБС) 
+# Среднезападное Браство Стали (СЗБС)
 ent-N14ClothingHeadHatBrotherhoodHelmet = шлем Братства Стали
     .desc = Этот шлем – символ Братства Стали, знак того, что его владелец готов защищать знания прошлого.
 ent-N14ClothingHeadHatBrotherhoodHelmetKnight = шлем рыцаря Братства Стали
@@ -55,7 +55,7 @@ ent-N14ClothingHeadHatBrotherhoodHelmetMK3 = шлем Братства Стал�
 ent-N14ClothingHeadHatBrotherhoodMidwestHelmetRecon = разведывательный шлем Среднезападного Братства
     .desc = Шлем, изготовленный Братством Среднего Запада, разработанный как для защиты, так и для скрытных операций.
 
-# Анклав 
+# Анклав
 ent-N14ClothingHeadHatEnclaveHelmet = шлем Анклава
     .desc = Холодная сталь и высокие технологии - этот шлем символизирует силу Анклава.
 ent-N14ClothingHeadHatEnclaveHelmetHood = шлем с капюшоном Анклава
@@ -63,7 +63,7 @@ ent-N14ClothingHeadHatEnclaveHelmetHood = шлем с капюшоном Анк�
 ent-N14ClothingHeadHatEnclaveHelmetMarine = шлем пехоты Анклава
     .desc = Шлем элитного бойца Анклава, готового выполнить любой приказ.
 
-# Новая Калифорнийская Республика (НКР) 
+# Новая Калифорнийская Республика (НКР)
 ent-N14ClothingHeadHatNCRHelmetMetal =  Шлем НКР металлический
     .desc = Простой шлем, защищающий головы бойцов, отстаивающих идеалы НКР.
 ent-N14ClothingHeadHatNCRHelmetMetalSnow = Шлем НКР металлический зимний
@@ -84,6 +84,8 @@ ent-N14ClothingHeadHatRangerHelmet = боевой рейнджерский шл�
     .desc = Шлем рейнджера, охраняющего закон и порядок в самых отдалённых уголках Пустоши.
 ent-N14ClothingHeadHatRangerHelmetOld = старый боевой шлем рейнджера
     .desc = Старый боевой шлем, видавший виды еще до войны. Похоже, его сняли с какого-то бедолаги, не пережившего ядерный апокалипсис.
+ent-N14ClothingHeadHatRangerHelmetOldV2 = старый боевой шлем рейнджера улучшенный
+    .desc = { ent-N14ClothingHeadHatRangerHelmetOld.desc }
 ent-N14ClothingHeadHatRangerHelmetDesert = боевой шлем пустынного рейнджера
     .desc = Шлем морпехов США, доставшийся в наследство от легендарных Пустынных Рейнджеров. Настоящая реликвия, закаленная песком и временем.
 ent-N14ClothingHeadHatRangerHelmetPrice = боевой шлем рейнджера "Паук"
@@ -111,7 +113,7 @@ ent-N14ClothingHeadHatNCRCombatHelmet = боевой шлем НКР
 ent-N14ClothingHeadHatNCRCombatHelmetSnow = боевой шлем НКР зимний
     .desc = { ent-N14ClothingHeadHatNCRCombatHelmet.desc }
 
-# Племя 
+# Племя
 ent-N14ClothingHeadHatTribalPowerhelm = тяжёлый шлем старейшины
     .desc = Реликвия прошлого, переданная вам.
 ent-N14ClothingHeadHatEdlerSkullhelm = Шлем из черепа старейшины
@@ -119,7 +121,7 @@ ent-N14ClothingHeadHatEdlerSkullhelm = Шлем из черепа старейш
 ent-N14ClothingHeadHatEldersDamagedSkullHelm = Поврежденный шлем из черепа старейшины
     .desc = Череп могучего зверя, что был повреждён в бою, при этом остающийся все ещё хорошим трофеем.
 
-# Легион Цезаря 
+# Легион Цезаря
 ent-N14ClothingHeadHatDeanPrimeHelmet = Галея
     .desc = Защитный шлем с поперечным гребнем.
 ent-N14ClothingHeadHatDeanRecruitHelmet = { ent-N14ClothingHeadHatDeanPrimeHelmet }
@@ -127,7 +129,7 @@ ent-N14ClothingHeadHatDeanRecruitHelmet = { ent-N14ClothingHeadHatDeanPrimeHelme
 ent-N14ClothingHeadHatDeanVeteranHelmet = { ent-N14ClothingHeadHatDeanPrimeHelmet }
     .desc = { ent-N14ClothingHeadHatDeanPrimeHelmet.desc }
 
-# Горожане 
+# Горожане
 ent-N14ClothingHeadTownGuardBrodie = Шлем Броди
     .desc = Металлический шлем, обеспечивающий некоторую защиту для стражи города.
 ent-N14ClothingHeadTownGuardBrodieCover = { ent-N14ClothingHeadTownGuardBrodie }
@@ -135,17 +137,17 @@ ent-N14ClothingHeadTownGuardBrodieCover = { ent-N14ClothingHeadTownGuardBrodie }
 ent-N14ClothingHeadTownGuardBrodieVisor = { ent-N14ClothingHeadTownGuardBrodie }
     .desc = Металлический шлем, обеспечивающий некоторую защиту для стражи города. Оснащён визором для защиты глаз от прямых повреждений.
 
-# Западное Братство Стали (ЗБС) 
+# Западное Братство Стали (ЗБС)
 ent-N14ClothingHeadHatBrotherHelmet = Шлем западного Братства
     .desc = Стандартный шлем. Удобный и эффективный для всех кроме оруженосцев.
 ent-N14ClothingHeadHatBrotherCapralHelmet = Шлем капрала западного Братства
     .desc = Укрепленный шлем выдаваемый самым выдающимся членам Западного Братства Стали.
 
-# Жители убежища 
+# Жители убежища
 ent-N14ClothingHeadHatVaultRiot = противоударный шлем
     .desc = Надёжная защита для головы, незаменимая в ближнем бою.
 
-# Спонсорские 
+# Спонсорские
 ent-N14ClothingHeadHelmetLegionPaladinKiller = Шлем "Убийца Паладинов"
     .desc =
     Этот взгляд… он остаётся с тобой.

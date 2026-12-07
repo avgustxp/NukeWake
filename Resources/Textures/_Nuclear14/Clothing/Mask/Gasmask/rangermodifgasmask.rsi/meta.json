@@ -1,93 +1,21 @@
 {
   "version": 1,
-  "license": "CC-BY-NC-SA-3.0",
-  "copyright": "made by BluHNT for N14",
+  "license": "All Rights Reserved",
+  "copyright": "seo_of_cucumber(discord)",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
-    { 
-      "name": "icon",
-      "delays": [
-        [
-          10,
-          0.2,
-          0.4,
-          0.4,
-          0.5,
-          0.1,
-          0.3,
-          1.5,
-          1.5
-        ]
-      ]
+    {
+      "name": "icon"
     },
     {
-      "name": "icon_on",
-      "delays": [
-        [
-          10,
-          0.2,
-          0.4,
-          0.4,
-          0.5,
-          0.1,
-          0.3,
-          1.5,
-          1.5
-        ]
-      ]
+      "name": "icon_on"
     },
     {
       "name": "equipped-MASK",
-      "directions": 4,
-      "delays": [
-        [
-          10,
-          0.2,
-          0.4,
-          0.4,
-          0.5,
-          0.1,
-          0.3,
-          1.5,
-          3
-        ],
-        [
-          10,
-          0.2,
-          0.4,
-          0.4,
-          0.5,
-          0.1,
-          0.3,
-          1.5,
-          3
-        ],
-        [
-          10,
-          0.2,
-          0.4,
-          0.4,
-          0.5,
-          0.1,
-          0.3,
-          1.5,
-          3
-        ],
-        [
-          10,
-          0.2,
-          0.4,
-          0.4,
-          0.5,
-          0.1,
-          0.3,
-          1.5,
-          3
-        ]
-      ]
+      "directions": 4
     },
     {
       "name": "inhand-left",
