@@ -1,7 +1,6 @@
 using System.Numerics;
 using Content.Client.Animations;
 using Content.Client.Gameplay;
-using Content.Client._CMU14.ZLevels.Core;
 using Content.Client.Items;
 using Content.Client.Weapons.Ranged.Components;
 using Content.Shared.Camera;
@@ -39,7 +38,6 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private readonly InputSystem _inputSystem = default!;
     [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
     [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly CMUZLevelAimSystem _zAim = default!;
 
     [ValidatePrototypeId<EntityPrototype>]
     public const string HitscanProto = "HitscanEffect";
@@ -193,12 +191,8 @@ public sealed partial class GunSystem : SharedGunSystem
         // Define target coordinates relative to gun entity, so that network latency on moving grids doesn't fuck up the target location.
         var coordinates = TransformSystem.ToCoordinates(entity, mousePos);
 
-        // CMU14: aiming through an opening at another z-level must not keep a target
-        // from this level; the projectile is adjusted to the level below by the server.
-        var crossZ = _zAim.TryGetCrossZAim(entity, mousePos, out _);
-
         NetEntity? target = null;
-        if (!crossZ && _state.CurrentState is GameplayStateBase screen)
+        if (_state.CurrentState is GameplayStateBase screen)
             target = GetNetEntity(screen.GetClickedEntity(mousePos));
 
         Log.Debug($"Sending shoot request tick {Timing.CurTick} / {Timing.CurTime}");
