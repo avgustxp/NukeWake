@@ -573,6 +573,16 @@
     tags:
     - HidesHair
 
+- type: entity
+  parent: N14ClothingHeadHatRangerHelmetOld
+  id: N14ClothingHeadHatRangerHelmetOldV2
+  name: old ranger combat helmet v2
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Head/FalloutHelmets/rangerhelmetoldv2.rsi
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Head/FalloutHelmets/rangerhelmetoldv2.rsi
+
 # midwest BoS
 - type: entity
   parent: N14ClothingHeadHatBaseHelmetMetal

@@ -32,6 +32,7 @@
   - type: EyeProtection
   - type: Sprite
     sprite: Corvax/Clothing/Mask/ranger_dust_mask.rsi
+    scale: 1.3, 1.3
   - type: Clothing
     sprite: Corvax/Clothing/Mask/ranger_dust_mask.rsi
   - type: Armor

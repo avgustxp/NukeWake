@@ -1,4 +1,4 @@
-# Обитатели пустоши 
+# Обитатели пустоши
 ent-ClothingMaskGasCombat = боевая дыхательная маска
     .desc = Надежная защита органов дыхания в условиях применения боевых отравляющих веществ.
 ent-ClothingMaskGasFire = противопожарная маска
@@ -12,7 +12,7 @@ ent-N14ClothingMaskGasZealotGasMask = противогаз фанатика
 ent-N14ClothingMaskBreather = дыхательная маска
     .desc = Маска, использовавшаяся для строительных работ до войны, теперь она лишь слабо защищает владельца от газов.
 
-# Новая Калифорнийская Республика (НКР) 
+# Новая Калифорнийская Республика (НКР)
 ent-ClothingMaskGasRanger = противогаз рейнджера
     .desc = Последнее слово в технологии довоенных военных противогазов, с дополнительной защитой.
 ent-ClothingMaskGasRangerOld = старый противогаз рейнджера
@@ -29,7 +29,21 @@ ent-ClothingMaskGasRangerElite = элитный штурмовой против�
     .desc = Старый противогаз, найденный в Разломе, переделанный для рейнджеров высокого ранга. Видно, что он побывал в переделках, но все еще может защитить от опасностей Пустоши.
 ent-ClothingMaskGasRangerModif = модифицированный противогаз рейнджера
     .desc = Эта утолщённая маска — верный спутник рейнджеров, которые не боятся идти в самую гущу опасностей Пустоши. Усилена для защиты от токсичных ветров и радиоактивной пыли, она — символ стойкости и выживания.
+ent-ClothingMaskGasRangerV2 = противогаз рейнджера улучшенный
+    .desc = { ent-ClothingMaskGasRanger.desc }
+ent-ClothingMaskGasRangerOldV2 = старый противогаз рейнджера улучшенный
+    .desc = { ent-ClothingMaskGasRangerOld.desc }
+ent-ClothingMaskGasRangerDesertV2 = противогаз пустынного рейнджера улучшенный
+    .desc = { ent-ClothingMaskGasRangerDesert.desc }
+ent-ClothingMaskGasRangerWeatheredV2 = потрёпанный противогаз рейнджера улучшенный
+    .desc = { ent-ClothingMaskGasRangerWeathered.desc }
+ent-ClothingMaskGasRangerPriceV2 = противогаз рейнджера "Паук" улучшенный
+    .desc = { ent-ClothingMaskGasRangerPrice.desc }
+ent-ClothingMaskGasRangerEliteV2 = элитный штурмовой противогаз улучшенный
+    .desc = { ent-ClothingMaskGasRangerElite.desc }
+ent-ClothingMaskGasRangerModifV2 = модифицированный противогаз рейнджера улучшенный
+    .desc = { ent-ClothingMaskGasRangerModif.desc }
 
-# Западное Братство Стали (ЗБС) 
+# Западное Братство Стали (ЗБС)
 ent-ClothingMaskGasBrootherWestern = противогаз Западного Братства
     .desc = Специализированный противогаз с усиленной баллистической защитой — его маска и фильтрующий блок оснащены вставками из полимерно-керамического композита, способного остановить осколки и некоторые пули. Однако такая защита делает конструкцию жёсткой и хрупкой: при сильном ударе или контакте с острыми предметами: композит трескается, снижая герметичность.
