@@ -1,0 +1,15 @@
+ent-N14RuinGenerator = Генератор руин (N14)
+    .suffix = Руины
+    .desc = Маркер, который при спавне генерирует разрушенное здание из набора N14-сущностей.
+ent-N14RuinGeneratorSmall = Генератор руин (малый, N14)
+    .suffix = Руины, малый
+    .desc = { ent-N14RuinGenerator.desc }
+ent-N14RuinGeneratorWood = Генератор руин (деревянный, N14)
+    .suffix = Руины, дерево
+    .desc = Маркер, который при спавне генерирует разрушенное деревянное здание из набора N14-сущностей.
+ent-N14RuinGeneratorWoodSmall = Генератор руин (деревянный малый, N14)
+    .suffix = Руины, дерево, малый
+    .desc = { ent-N14RuinGeneratorWood.desc }
+ent-N14FloraGenerator = Генератор флоры (N14)
+    .suffix = Флора
+    .desc = Маркер, который при спавне генерирует деревья, камни и природные декали.

@@ -461,7 +461,7 @@
     materialComposition:
       Scrap: 100
   - type: Stack
-    count: 30
+    count: 1
     stackType: N14Scrap
     baseLayer: base
     layerStates:
@@ -499,7 +499,7 @@
     materialComposition:
       ScrapElectronic: 100
   - type: Stack
-    count: 30
+    count: 1
     stackType: N14ScrapElectronic
     baseLayer: base
     layerStates:
@@ -537,7 +537,7 @@
     materialComposition:
       ScrapSteel: 100
   - type: Stack
-    count: 30
+    count: 1
     stackType: N14ScrapSteel
     baseLayer: base
     layerStates:
@@ -575,7 +575,7 @@
     materialComposition:
       ScrapGold: 100
   - type: Stack
-    count: 30
+    count: 1
     stackType: N14ScrapGold
     baseLayer: base
   - type: Sprite
@@ -607,7 +607,7 @@
     materialComposition:
       ScrapCopper: 100
   - type: Stack
-    count: 30
+    count: 1
     stackType: N14ScrapCopper
     baseLayer: base
   - type: Sprite
@@ -639,7 +639,7 @@
     materialComposition:
       ScrapBrass: 100
   - type: Stack
-    count: 30
+    count: 1
     stackType: N14ScrapBrass
     baseLayer: base
   - type: Sprite
@@ -671,7 +671,7 @@
     materialComposition:
       ScrapLead: 100
   - type: Stack
-    count: 30
+    count: 1
     stackType: N14ScrapLead
     baseLayer: base
   - type: Sprite

@@ -1,0 +1,15 @@
+ent-N14RuinGenerator = N14 ruin generator
+    .suffix = Ruins
+    .desc = A marker that generates a ruined building from a set of N14 entities when spawned.
+ent-N14RuinGeneratorSmall = N14 ruin generator (small)
+    .suffix = Ruins, small
+    .desc = { ent-N14RuinGenerator.desc }
+ent-N14RuinGeneratorWood = N14 ruin generator (wood)
+    .suffix = Ruins, wood
+    .desc = A marker that generates a ruined wooden building from a set of N14 entities when spawned.
+ent-N14RuinGeneratorWoodSmall = N14 ruin generator (wood, small)
+    .suffix = Ruins, wood, small
+    .desc = { ent-N14RuinGeneratorWood.desc }
+ent-N14FloraGenerator = N14 flora generator
+    .suffix = Flora
+    .desc = A marker that generates trees, rocks, and natural decals when spawned.
