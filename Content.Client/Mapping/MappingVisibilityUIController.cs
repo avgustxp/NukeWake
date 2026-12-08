@@ -6,6 +6,7 @@ using Content.Shared.Doors.Components;
 using Content.Shared.Tag;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controls;
+using Robust.Client.Debugging;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Prototypes;
@@ -67,6 +68,16 @@ public sealed class MappingVisibilityUIController : UIController
         _window.Markers.OnPressed += args =>
         {
             _entitySystemManager.GetEntitySystem<MarkerSystem>().MarkersVisible = args.Button.Pressed;
+        };
+
+        var debugPhysics = _entitySystemManager.GetEntitySystem<DebugPhysicsSystem>();
+        _window.Bb.Pressed = (debugPhysics.Flags & PhysicsDebugFlags.Shapes) != 0;
+        _window.Bb.OnPressed += args =>
+        {
+            if (args.Button.Pressed)
+                debugPhysics.Flags |= PhysicsDebugFlags.Shapes;
+            else
+                debugPhysics.Flags &= ~PhysicsDebugFlags.Shapes;
         };
 
         _window.Walls.Pressed = true;

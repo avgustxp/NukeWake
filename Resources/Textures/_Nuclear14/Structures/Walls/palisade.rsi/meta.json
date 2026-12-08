@@ -1,0 +1,28 @@
+{
+    "version": 1,
+    "license": "All Rights Reserved",
+    "copyright": "seo_of_cucumber(discord)",
+    "size": {
+        "x": 48,
+        "y": 48
+    },
+    "states": [
+        { "name": "full" },
+        { "name": "palisade0" },
+        { "name": "palisade1" },
+        { "name": "palisade2" },
+        { "name": "palisade3" },
+        { "name": "palisade4" },
+        { "name": "palisade5" },
+        { "name": "palisade6" },
+        { "name": "palisade7" },
+        { "name": "palisade8" },
+        { "name": "palisade9" },
+        { "name": "palisade10" },
+        { "name": "palisade11" },
+        { "name": "palisade12" },
+        { "name": "palisade13" },
+        { "name": "palisade14" },
+        { "name": "palisade15" }
+    ]
+}

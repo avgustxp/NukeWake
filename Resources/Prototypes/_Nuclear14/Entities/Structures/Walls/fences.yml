@@ -59,3 +59,44 @@
   - type: InteractionVerbs
     allowedVerbs:
     - Rattle
+
+- type: entity
+  parent: N14BaseFence
+  id: N14WallFencePalisade
+  name: wooden palisade
+  description: A rough fence made from sharpened wooden logs.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/palisade.rsi
+    layers:
+    - state: palisade0
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/palisade.rsi
+  - type: IconSmooth
+    key: palisade
+    base: palisade
+    mode: CardinalFlags
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.45,-0.5,0.4,0.3"
+        density: 75
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

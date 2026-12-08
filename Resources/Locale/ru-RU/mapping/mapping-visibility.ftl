@@ -4,6 +4,7 @@ mapping-visibility-fov = FOV
 mapping-visibility-shadows = Тени
 mapping-visibility-entities = Объекты
 mapping-visibility-markers = Маркеры
+mapping-visibility-bb = Показать ВВ
 mapping-visibility-walls = Стены
 mapping-visibility-airlocks = Шлюзы
 mapping-visibility-decals = Декали

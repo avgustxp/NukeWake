@@ -46,6 +46,9 @@ ent-N14CrateSunsetBrownLarge = Sunset Sarsaparilla crate
 ent-N14CrateYellowLarge = large yellow crate
     .desc = A large yellow crate.
 
+ent-N14DecorGarbageContainer = garbage container
+    .desc = A rusty metal container for pre-war waste.
+
 ent-N14SignPoseidonEnergi = Poseidon Energy sign
     .desc = A neon Poseidon Energy sign.
 

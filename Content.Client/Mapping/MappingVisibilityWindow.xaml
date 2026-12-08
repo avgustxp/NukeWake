@@ -10,6 +10,7 @@
         <mapping:MappingVisibilityButton Name="Shadows" Text="{Loc 'mapping-visibility-shadows'}" Access="Public"/>
         <mapping:MappingVisibilityGroupButton Name="Entities" Text="{Loc 'mapping-visibility-entities'}" Access="Public"/>
         <mapping:MappingVisibilityButton Name="Markers" Text="{Loc 'mapping-visibility-markers'}" Access="Public"/>
+        <mapping:MappingVisibilityButton Name="Bb" Text="{Loc 'mapping-visibility-bb'}" Access="Public"/>
         <mapping:MappingVisibilityButton Name="Walls" Text="{Loc 'mapping-visibility-walls'}" Access="Public"/>
         <mapping:MappingVisibilityButton Name="Airlocks" Text="{Loc 'mapping-visibility-airlocks'}" Access="Public"/>
         <mapping:MappingVisibilityGroupButton Name="Decals" Text="{Loc 'mapping-visibility-decals'}" Access="Public"/>
