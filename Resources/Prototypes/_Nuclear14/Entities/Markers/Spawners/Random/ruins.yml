@@ -1,0 +1,201 @@
+- type: entity
+  name: N14 Ruin Generator
+  id: N14RuinGenerator
+  parent: MarkerBase
+  suffix: ruins
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: _Nuclear14/Markers/environment.rsi
+      state: base-blue
+      shader: unshaded
+  - type: N14RuinGenerator
+    minWidth: 4
+    maxWidth: 8
+    minHeight: 4
+    maxHeight: 8
+    wallChance: 0.78
+    gapChance: 0.35
+    debrisChance: 0.18
+    gapDebrisChance: 0.25
+    wallPrototypes:
+    - N14WallBrickSlanted
+    - N14WallBrickAltSlanted
+    - N14WallConcreteSlanted
+    - N14WallWoodSlanted
+    - N14WallScrapSlanted
+    - N14WallScrapBlueSlanted
+    - N14WallSidingSlanted
+    - N14WallReinfMetalRustSlanted
+
+    floorTiles:
+    - FloorRubble
+    - FloorMetalTunnelRusty
+    debrisPrototypes:
+    # Обломки / руинные структуры
+    - N14WallRebar
+    - N14Scrap
+    - N14ScrapSteel
+    - N14ScrapBrass
+    - N14ScrapElectronic
+    - N14JunkPile1
+    - N14JunkPile2
+    - N14JunkPile3
+    - N14JunkPile4
+    - N14JunkPile5
+    - N14JunkPile6
+    - N14JunkPile7
+    - N14JunkPile8
+    - N14JunkPile9
+    - N14JunkPile10
+    - N14JunkPile11
+    - N14JunkPile12
+    - N14JunkPile1Refilling1
+    - N14JunkPile1Refilling2
+    - N14JunkPile1Refilling3
+    - N14JunkPile1Refilling4
+    - N14JunkPile1Refilling5
+    - N14JunkPile1Refilling6
+    - N14JunkPile1Refilling7
+    - N14JunkPile1Refilling8
+    - N14JunkPile1Refilling9
+    - N14JunkPile1Refilling10
+    - N14JunkPile1Refilling11
+    - N14JunkPile1Refilling12
+    - N14BarricadeMetal
+    - N14BarricadeMetalGreen
+    - N14BarricadeSandbagSingle
+    - N14BarricadeTanktrapRusty
+    - N14BarricadeRazorwire
+    # Ящики
+    - N14CrateBreakWood
+    - N14CrateBreakPlain
+    - N14CrateFootlocker
+    - N14CrateArmy
+    - N14CrateEnclave
+    - N14CrateWooden
+    - N14CrateAluminium
+    # Металлические/картонные коробки и старые продукты (не еда/вода)
+    - N14JunkLunchbox
+    - N14JunkAbraxoCleaner
+    - N14JunkDuctTape
+    - N14JunkWonderglue
+    - N14JunkTurpentine
+    - N14JunkTincan
+    - N14JunkToaster
+    - N14JunkCoffeepot
+    # Декор: картон/стекло/старые продукты (энтити-пропы)
+    - N14DecorFloorCardboard
+    - N14DecorFloorBrickrubble
+    - N14DecorFloorScrapwood
+    - N14DecorFloorGlass1
+    - N14DecorFloorGlass2
+    - N14DecorFloorGlass3
+    - N14DecorFloorGlass4
+    - N14DecorFloorGlass5
+    - N14DecorFloorGlass6
+    - N14DecorFloorFood1
+    - N14DecorFloorFood2
+    - N14DecorFloorFood3
+    - N14DecorFloorFood4
+    - N14DecorFloorFood5
+    - N14DecorFloorFood6
+
+- type: entity
+  name: N14 Ruin Generator (Small)
+  id: N14RuinGeneratorSmall
+  parent: N14RuinGenerator
+  suffix: ruins, small
+  components:
+  - type: N14RuinGenerator
+    minWidth: 3
+    maxWidth: 5
+    minHeight: 3
+    maxHeight: 5
+    wallChance: 0.72
+    gapChance: 0.40
+    debrisChance: 0.15
+
+- type: entity
+  name: N14 Ruin Generator (Wood)
+  id: N14RuinGeneratorWood
+  parent: N14RuinGenerator
+  suffix: ruins, wood
+  components:
+  - type: N14RuinGenerator
+    minWidth: 4
+    maxWidth: 8
+    minHeight: 4
+    maxHeight: 8
+    wallChance: 0.75
+    gapChance: 0.38
+    debrisChance: 0.18
+    gapDebrisChance: 0.25
+    wallPrototypes:
+    - N14WallWoodSlanted
+    - N14WallWoodAltSlanted
+    - N14WallWoodHalf
+    - N14WallWoodLog
+    - WoodenSupportWall
+    - WoodenSupportWallBroken
+    - WoodenSupportBeam
+    - WoodenSupport
+    floorTiles:
+    - FloorWoodOakBroken
+    - FloorWoodHouseBroken
+    - FloorWoodBurntBroken
+    debrisPrototypes:
+    # Деревянные обломки / мусор
+    - N14DecorFloorScrapwood
+    - N14DecorFloorScrapwood
+    - N14DecorFloorScrapwood
+    - N14DecorFloorScrapwood
+    - N14DecorFloorBoard1
+    - N14DecorFloorBoard2
+    - N14DecorFloorBoard3
+    - N14DecorFloorBoard4
+    - N14DecorFloorBoard5
+    - N14DecorFloorBoard6
+    - N14DecorFloorBoard7
+    - N14DecorFloorBoard8
+    - N14DecorFloorBoard9
+    - N14DecorFloorBoard10
+    - N14DecorFloorBoard11
+    - N14DecorFloorBoard12
+    - N14DecorFloorBoard13
+    - N14DecorFloorBoard14
+    - N14DecorFloorBoard15
+    - N14DecorFloorBoard16
+    - N14WallRebar
+    - N14Scrap
+    - N14ScrapSteel
+    - N14JunkPile1
+    - N14JunkPile2
+    - N14JunkPile3
+    - N14JunkPile4
+    - N14CrateBreakWood
+    - N14CrateWooden
+    - N14BarricadeSandbagSingle
+    - N14DecorFloorCardboard
+    - N14DecorFloorGlass1
+    - N14DecorFloorGlass2
+    - N14DecorFloorGlass3
+    - N14DecorFloorFood1
+    - N14DecorFloorFood2
+    - N14DecorFloorFood3
+
+- type: entity
+  name: N14 Ruin Generator (Wood Small)
+  id: N14RuinGeneratorWoodSmall
+  parent: N14RuinGeneratorWood
+  suffix: ruins, wood, small
+  components:
+  - type: N14RuinGenerator
+    minWidth: 3
+    maxWidth: 5
+    minHeight: 3
+    maxHeight: 5
+    wallChance: 0.70
+    gapChance: 0.42
+    debrisChance: 0.14

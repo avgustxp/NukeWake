@@ -193,16 +193,18 @@ public sealed partial class MappingScreen : InGameScreen
 
     public void SelectDecal(Decal decal)
     {
-        if (!_decalAuto)
-            return;
-
         _id = decal.Id;
         _decalCleanable = decal.Cleanable;
 
         if (decal.Color is { } color)
+        {
             DecalColor = color;
+            _decalEnableColor = true;
+        }
         else
+        {
             _decalEnableColor = false;
+        }
 
         DecalColorPicker.Color = DecalColor;
         DecalEnableCleanable.Pressed = _decalCleanable;

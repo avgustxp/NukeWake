@@ -1,0 +1,50 @@
+- type: entity
+  name: N14 Flora Generator
+  id: N14FloraGenerator
+  parent: MarkerBase
+  suffix: flora
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: _Nuclear14/Markers/environment.rsi
+      state: base-blue
+      shader: unshaded
+  - type: N14FloraSpawner
+    minTrees: 1
+    maxTrees: 4
+    minRocks: 1
+    maxRocks: 2
+    minScatterDecals: 6
+    maxScatterDecals: 12
+    minGrassClusters: 2
+    maxGrassClusters: 4
+    minGrassPerCluster: 3
+    maxGrassPerCluster: 7
+    radius: 7.0
+    treePrototypes:
+    - N14FloraTreeDead2
+    - N14FloraDesertTree3
+    - N14FloraDesertTree2
+    - N14FloraDesertTree4
+    - N14FloraTreeDead1
+    - N14FloraDesertTree1
+    - N14FloraDesertCactus
+    rockPrototypes:
+    - FloraRockSolid02
+    - FloraRockSolid02
+    - FloraRockSolid02
+    - FloraRockSolid03
+    clusterDecals:
+    - ForgeDesertGrass1
+    - ForgeDesertGrass2
+    - ForgeDesertGrass3
+    - ForgeDesertGrass4
+    - ForgeDesertGrass5
+    decals:
+    - ForgeKaktus1
+    - ForgeKaktus2
+    - ForgeKaktus3
+    includeAllFloraDecals: true
+    includeDroughtDecals: true
+    droughtExclude: [18, 27, 28]
