@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "User-provided explosion sprite imported for N14",
+  "size": {
+    "x": 184,
+    "y": 184
+  },
+  "states": [
+    {
+      "name": "explosion",
+      "directions": 1,
+      "delays": [
+        [
+          0.12,
+          0.12,
+          0.14,
+          0.16,
+          2.0
+        ]
+      ],
+      "loop": false
+    }
+  ]
+}

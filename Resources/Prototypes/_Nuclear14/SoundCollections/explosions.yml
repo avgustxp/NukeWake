@@ -1,0 +1,9 @@
+- type: soundCollection
+  id: N14Explosion
+  files:
+  - /Audio/_Nuclear14/Effects/Explosions/fx_nellis_explo_01.wav
+  - /Audio/_Nuclear14/Effects/Explosions/fx_nellis_explo_02.wav
+  - /Audio/_Nuclear14/Effects/Explosions/fx_nellis_explo_03.wav
+  - /Audio/Effects/explosion1.ogg
+  - /Audio/Effects/explosion2.ogg
+  - /Audio/Effects/explosion3.ogg
