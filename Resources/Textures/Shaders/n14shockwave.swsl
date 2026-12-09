@@ -1,0 +1,33 @@
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp vec2 renderScale;
+uniform highp float maxDistance;
+uniform lowp int count;
+
+uniform highp float[5] radius;
+uniform highp float[5] width;
+uniform highp float[5] amplitude;
+uniform highp vec2[5] position;
+
+void fragment() {
+    highp vec2 finalCoords = FRAGCOORD.xy;
+
+    for (int i = 0; i < 5 && i < count; i++) {
+        highp vec2 delta = FRAGCOORD.xy - position[i];
+        highp float dist = length(delta / renderScale);
+        if (dist <= 0.001 || dist >= maxDistance)
+            continue;
+
+        highp float diff = abs(dist - radius[i]);
+        highp float ring = 1.0 - smoothstep(0.0, width[i], diff);
+        if (ring <= 0.0)
+            continue;
+
+        // Fade near max distance.
+        ring *= (1.0 - pow(dist / maxDistance, 2.0));
+
+        highp vec2 dir = delta / dist;
+        finalCoords += dir * ring * amplitude[i];
+    }
+
+    COLOR = zTextureSpec(SCREEN_TEXTURE, finalCoords * SCREEN_PIXEL_SIZE);
+}

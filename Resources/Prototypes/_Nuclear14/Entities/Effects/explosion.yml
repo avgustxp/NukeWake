@@ -1,0 +1,124 @@
+- type: entity
+  id: N14EffectExplosionShockwave
+  name: explosion
+  components:
+  - type: TimedDespawn
+    lifetime: 1.2
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - map: ["shockwave"]
+      sprite: _Nuclear14/Effects/n14Shockwave.rsi
+      state: shockwave
+      scale: 0.35, 0.35
+    - map: ["explosion"]
+      sprite: _Nuclear14/Effects/n14Explosion.rsi
+      state: explosion
+      offset: 0, 0.1
+  - type: N14ScaleGrow
+    startScale: 0.25
+    endScale: 1.0
+    duration: 0.9
+  - type: PointLight
+    enabled: true
+    color: "#FF8A2A"
+    radius: 12.0
+    energy: 12.0
+    netsync: false
+  - type: EmitSoundOnSpawn
+    sound:
+      collection: N14Explosion
+      params:
+        volume: 2
+        maxDistance: 40
+  - type: N14SpawnCameraShake
+    range: 20
+    strength: 60
+  - type: N14SpawnOnStartup
+    minCount: 2
+    maxCount: 5
+    guaranteedPrototypes:
+    - N14ExplosionShockwaveDistortion
+    prototypes:
+    - N14ExplosionDebrisFood2
+    - N14ExplosionDebrisFood5
+    - N14ExplosionDebrisFood6
+
+- type: entity
+  abstract: true
+  id: N14ExplosionDebrisFoodBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    drawdepth: Effects
+    noRot: true
+  - type: Physics
+    bodyType: Dynamic
+    linearDamping: 0.1
+    angularDamping: 0.1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 5
+        layer:
+        - ItemMask
+        mask:
+        - Impassable
+  - type: N14FlyingDebris
+    minSpeed: 14
+    maxSpeed: 24
+    minAngularVelocity: -10
+    maxAngularVelocity: 10
+    lifetime: 2.8
+    fadeDuration: 1.2
+  - type: TimedDespawn
+    lifetime: 2.9
+
+- type: entity
+  parent: N14ExplosionDebrisFoodBase
+  categories: [ HideSpawnMenu ]
+  id: N14ExplosionDebrisFood2
+  name: debris
+  components:
+  - type: Sprite
+    state: foodstuff_2
+
+- type: entity
+  parent: N14ExplosionDebrisFoodBase
+  categories: [ HideSpawnMenu ]
+  id: N14ExplosionDebrisFood5
+  name: debris
+  components:
+  - type: Sprite
+    state: foodstuff_5
+
+- type: entity
+  parent: N14ExplosionDebrisFoodBase
+  categories: [ HideSpawnMenu ]
+  id: N14ExplosionDebrisFood6
+  name: debris
+  components:
+  - type: Sprite
+    state: foodstuff_6
+
+
+- type: entity
+  id: N14ExplosionShockwaveDistortion
+  name: shockwave
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: N14ShockWave
+    duration: 2.4
+    startRadius: 0.2
+    endRadius: 10.0
+    width: 1.2
+    startAmplitude: 0
+    peakAmplitude: 22
+    endAmplitude: 0
+  - type: TimedDespawn
+    lifetime: 2.5

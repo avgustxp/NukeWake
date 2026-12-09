@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared.Explosion;
+using Content.Shared._Nuclear14.Effects;
 using Content.Shared.Explosion.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameStates;
@@ -38,29 +39,46 @@ public sealed partial class ExplosionSystem : EntitySystem
     /// </summary>
     private EntityUid CreateExplosionVisualEntity(MapCoordinates epicenter, string prototype, Matrix3x2 spaceMatrix, ExplosionSpaceTileFlood? spaceData, IEnumerable<ExplosionGridTileFlood> gridData, List<float> iterationIntensity)
     {
-        var explosionEntity = Spawn(null, MapCoordinates.Nullspace);
-        var comp = AddComp<ExplosionVisualsComponent>(explosionEntity);
+        // TEST: spawn custom N14 explosion effect (damage is handled by explosion system separately).
+        var totalTiles = 0;
+        if (spaceData != null)
+        {
+            foreach (var list in spaceData.TileLists.Values)
+            {
+                if (list != null)
+                    totalTiles += list.Count;
+            }
+        }
 
         foreach (var grid in gridData)
         {
-            comp.Tiles.Add(grid.Grid.Owner, grid.TileLists);
+            foreach (var list in grid.TileLists.Values)
+            {
+                if (list != null)
+                    totalTiles += list.Count;
+            }
         }
 
-        comp.SpaceTiles = spaceData?.TileLists;
-        comp.Epicenter = epicenter;
-        comp.ExplosionType = prototype;
-        comp.Intensity = iterationIntensity;
-        comp.SpaceMatrix = spaceMatrix;
-        comp.SpaceTileSize = spaceData?.TileSize ?? DefaultTileSize;
-        Dirty(explosionEntity, comp);
+        var scale = Math.Clamp(MathF.Sqrt(Math.Max(1, totalTiles)) / 6f, 0.6f, 5f);
+        var effect = Spawn("N14EffectExplosionShockwave", epicenter);
 
-        // Light, sound & visuals may extend well beyond normal PVS range. In principle, this should probably still be
-        // restricted to something like the same map, but whatever.
-        _pvsSys.AddGlobalOverride(explosionEntity);
+        if (TryComp<N14ScaleGrowComponent>(effect, out var grow))
+        {
+            grow.StartScale = 0.25f * scale;
+            grow.EndScale = 1.0f * scale;
+            Dirty(effect, grow);
+        }
 
-        var appearance = AddComp<AppearanceComponent>(explosionEntity);
-        _appearance.SetData(explosionEntity, ExplosionAppearanceData.Progress, 1, appearance);
+        if (TryComp<N14ShockWaveComponent>(effect, out var wave))
+        {
+            wave.EndRadius = 7f * scale;
+            wave.Width = 0.9f * scale;
+            wave.PeakAmplitude = 18f * scale;
+            Dirty(effect, wave);
+        }
 
+        // Keep a dummy entity for explosion lifetime tracking, but skip vanilla explosion visuals.
+        var explosionEntity = Spawn(null, MapCoordinates.Nullspace);
         return explosionEntity;
     }
 }
