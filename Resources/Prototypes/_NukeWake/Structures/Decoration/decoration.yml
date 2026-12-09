@@ -187,6 +187,39 @@
   - type: Sprite
     sprite: _NukeWake/Structures/Decoration/largeyellowcrate.rsi
 
+# Garbage container. Sprite is 64x64 with 4 directions, so the fixture uses the
+# wider eastern/western footprint; it rotates together with the entity.
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorGarbageContainer
+  name: garbage container
+  description: A rusty metal container for pre-war waste.
+  components:
+  - type: Sprite
+    sprite: _NukeWake/Structures/Decoration/garbage.rsi
+    state: base
+    drawdepth: Objects
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.78,-0.5,0.75,0.38"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Damageable
+    damageModifierSet: Metallic
+    damageContainer: Inorganic
+
 # Floor signs, built like StreetFurnitureBillboardRedrocket1worn. The
 # collision box sits at the bottom of the sprite and uses the wall layer.
 - type: entity

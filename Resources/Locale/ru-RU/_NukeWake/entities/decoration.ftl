@@ -46,6 +46,9 @@ ent-N14CrateSunsetBrownLarge = ящик «Сансет Саспариллы»
 ent-N14CrateYellowLarge = большой жёлтый ящик
     .desc = Большой жёлтый ящик.
 
+ent-N14DecorGarbageContainer = мусорный контейнер
+    .desc = Ржавый металлический контейнер для довоенного мусора.
+
 ent-N14SignPoseidonEnergi = вывеска Poseidon Energy
     .desc = Неоновая вывеска Poseidon Energy.
 

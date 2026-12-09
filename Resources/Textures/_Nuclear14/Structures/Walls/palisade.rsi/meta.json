@@ -1,0 +1,28 @@
+{
+    "version": 1,
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from mojave-sun-13 at https://github.com/Mojave-Sun/mojave-sun-13/blob/fff561d5e2ae8af913a835327a849eebbe5ce3e0/mojave/icons/obstacles/tallobstacles.dmi",
+    "size": {
+        "x": 48,
+        "y": 48
+    },
+    "states": [
+        { "name": "full" },
+        { "name": "palisade0" },
+        { "name": "palisade1" },
+        { "name": "palisade2" },
+        { "name": "palisade3" },
+        { "name": "palisade4" },
+        { "name": "palisade5" },
+        { "name": "palisade6" },
+        { "name": "palisade7" },
+        { "name": "palisade8" },
+        { "name": "palisade9" },
+        { "name": "palisade10" },
+        { "name": "palisade11" },
+        { "name": "palisade12" },
+        { "name": "palisade13" },
+        { "name": "palisade14" },
+        { "name": "palisade15" }
+    ]
+}

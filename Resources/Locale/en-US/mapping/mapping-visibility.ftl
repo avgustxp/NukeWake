@@ -4,6 +4,7 @@ mapping-visibility-fov = Fov
 mapping-visibility-shadows = Shadows
 mapping-visibility-entities = Entities
 mapping-visibility-markers = Markers
+mapping-visibility-bb = Show BB
 mapping-visibility-walls = Walls
 mapping-visibility-airlocks = Airlocks
 mapping-visibility-decals = Decals
