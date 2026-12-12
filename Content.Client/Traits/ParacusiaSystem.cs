@@ -7,6 +7,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 using Content.Shared.Traits.Assorted.Components;
+using Content.Shared.Stealth.Components;
 
 namespace Content.Client.Traits;
 
@@ -51,6 +52,15 @@ public sealed class ParacusiaSystem : SharedParacusiaSystem
     {
         if (!TryComp<ParacusiaComponent>(uid, out var paracusia))
             return;
+
+        // While cloaked (e.g. by a stealth boy) the Shadow must not hear whispers.
+        if (TryComp<StealthComponent>(uid, out var stealth) && stealth.Enabled)
+        {
+            paracusia.Stream = _audio.Stop(paracusia.Stream);
+            paracusia.NextIncidentTime = _timing.CurTime +
+                TimeSpan.FromSeconds(paracusia.MaxTimeBetweenIncidents);
+            return;
+        }
 
         if (_timing.CurTime <= paracusia.NextIncidentTime)
             return;

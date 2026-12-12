@@ -92,7 +92,7 @@
       0: Alive
       100: Critical
       150: Dead
-#  - type: FeralGhoulify # Forge-Change
+  - type: FeralGhoulify # Forge-Change
   # - type: Special
 
 - type: entity

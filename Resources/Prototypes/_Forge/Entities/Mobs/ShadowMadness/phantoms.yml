@@ -1,0 +1,54 @@
+# Client-side hallucination sprites for the Shadow race.
+# They are spawned locally by ShadowMadnessSystem and never exist on the server.
+
+- type: entity
+  id: ShadowPhantomRaider
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - sprite: _Nuclear14/Mobs/RaidersSimpleMob/Raiders.rsi
+      state: raider_melee
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ShadowPhantomRaiderRanged
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - sprite: _Nuclear14/Mobs/RaidersSimpleMob/Raiders.rsi
+      state: raider_ranged
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ShadowPhantomPsycho
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - sprite: _Nuclear14/Mobs/RaidersSimpleMob/RaiderPsycho.rsi
+      state: raider_melee
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+# Empty sprite shell used for phantom items. The actual item appearance is
+# copied onto it at runtime, so no server-only components are ever created.
+- type: entity
+  id: ShadowPhantomItem
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+  - type: Tag
+    tags:
+    - HideContextMenu

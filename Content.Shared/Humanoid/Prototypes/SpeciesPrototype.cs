@@ -185,6 +185,35 @@ public sealed partial class SpeciesPrototype : IPrototype
     /// </summary>
     [DataField]
     public float AverageWidth = 40f;
+
+    /// <summary>
+    ///     Maximum number of players that may spawn as this species per round.
+    ///     Null means there is no fixed limit.
+    /// </summary>
+    [DataField]
+    public int? MaxPlayers { get; private set; }
+
+    /// <summary>
+    ///     Allows a dynamic player limit for this species: one slot per this many players
+    ///     that are not part of an excluded species. The limit is rounded down.
+    ///     Null means no dynamic limit.
+    /// </summary>
+    [DataField]
+    public int? PlayersPerSlot { get; private set; }
+
+    /// <summary>
+    ///     Whether players of this species are excluded from the population count used
+    ///     by other species' <see cref="PlayersPerSlot"/> limits.
+    /// </summary>
+    [DataField]
+    public bool ExcludeFromPopulationCount { get; private set; }
+
+    /// <summary>
+    ///     Whether this species must be unlocked per player before it can be picked in the
+    ///     character editor. Locked species are still listed, but cannot be selected.
+    /// </summary>
+    [DataField]
+    public bool RequiresUnlock { get; private set; }
 }
 
 public enum SpeciesNaming : byte

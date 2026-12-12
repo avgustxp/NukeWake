@@ -1,0 +1,11 @@
+- type: soundCollection
+  id: ShadowMadnessWhispers
+  files:
+  - /Audio/_Forge/ShadowMadness/whisper.ogg
+
+- type: soundCollection
+  id: ShadowMadnessVoice
+  files:
+  - /Audio/_Forge/ShadowMadness/voice_1.ogg
+  - /Audio/_Forge/ShadowMadness/voice_2.ogg
+  - /Audio/_Forge/ShadowMadness/voice_3.ogg

@@ -1,0 +1,9 @@
+species-unlock-chat = Вы разблокировали расу «{$species}»!
+species-unlock-generic = Раса разблокирована.
+species-unlock-already = Вы уже разблокировали эту расу.
+species-locked-fallback = Вы не разблокировали выбранную расу, поэтому появились человеком.
+humanoid-profile-editor-species-locked = {$name} (закрыто)
+humanoid-profile-editor-species-no-slots = Свободных слотов для расы «{$species}» больше нет. Пока слот не освободится, выбрать профессию нельзя.
+fev-virus-name = вирус ВРЭ
+fev-virus-desc = Запечатанный флакон вируса принудительной эволюции. Использование навсегда открывает расу супермутанта.
+n14-stealth-boy-no-cell = В стелс-бое нет источника питания.

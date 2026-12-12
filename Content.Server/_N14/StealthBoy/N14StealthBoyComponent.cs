@@ -1,3 +1,4 @@
+using Robust.Shared.Audio;
 using Robust.Shared.GameObjects;
 using Robust.Shared.ViewVariables;
 
@@ -7,10 +8,16 @@ namespace Content.Server._N14.StealthBoy;
 public sealed partial class N14StealthBoyComponent : Component
 {
     [DataField]
-    public TimeSpan Duration = TimeSpan.FromSeconds(240);
+    public TimeSpan Duration = TimeSpan.FromSeconds(120);
 
     [DataField]
     public float Visibility = 0.1f;
+
+    /// <summary>
+    ///     Sound played to the wearer when the device is switched on.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? ActivateSound;
 
     [ViewVariables]
     public EntityUid? Wearer;
@@ -21,7 +28,19 @@ public sealed partial class N14StealthBoyComponent : Component
     [ViewVariables]
     public bool AddedStealth;
 
-    // НОВОЕ: Ссылка на игрока, который активировал устройство
     [ViewVariables]
     public EntityUid? User;
+
+    /// <summary>
+    ///     Charge drained from the installed power cell every second.
+    ///     Set on activation so the whole cell is consumed over <see cref="Duration"/>.
+    /// </summary>
+    [ViewVariables]
+    public float DrainPerSecond;
+
+    /// <summary>
+    ///     Unflushed cloaked time used for the Shadow species unlock.
+    /// </summary>
+    [ViewVariables]
+    public float PendingStealthTime;
 }
