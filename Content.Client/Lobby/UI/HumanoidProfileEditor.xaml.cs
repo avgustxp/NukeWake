@@ -6,6 +6,7 @@ using Content.Client.Guidebook;
 using Content.Client.Humanoid;
 using Content.Client.Message;
 using Content.Client.Sprite; // Forge-Change
+using Content.Client._Forge.Species; // Forge-Change
 using Content.Client.Players.PlayTimeTracking;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Guidebook;
@@ -67,6 +68,8 @@ namespace Content.Client.Lobby.UI
         private readonly IRobustRandom _random;
         private readonly SponsorManager _sponsorMan; // Forge-Change
         private readonly ClientGameTicker _gameTicker;
+        private readonly SpeciesStateSystem _speciesState; // Forge-Change
+        private readonly Content.Client._RMC14.Roles.Ranks.RankSystem _rankSystem; // Forge-Change
 
         private FlavorText.FlavorText? _flavorText;
         private BoxContainer _ccustomspecienamecontainerEdit => CCustomSpecieName;
@@ -147,8 +150,11 @@ namespace Content.Client.Lobby.UI
             _characterRequirementsSystem = _entManager.System<CharacterRequirementsSystem>();
             _controller = UserInterfaceManager.GetUIController<LobbyUIController>();
             _gameTicker = _entManager.System<ClientGameTicker>();
+            _speciesState = _entManager.System<SpeciesStateSystem>(); // Forge-Change
+            _speciesState.Updated += OnSpeciesStateUpdated; // Forge-Change
             _gameTicker.JobRestrictionsUpdated += RefreshJobs;
-            _entManager.System<Content.Client._RMC14.Roles.Ranks.RankSystem>().PreferencesUpdated += RefreshJobs; // #Forge-Change
+            _rankSystem = _entManager.System<Content.Client._RMC14.Roles.Ranks.RankSystem>(); // Forge-Change
+            _rankSystem.PreferencesUpdated += RefreshJobs; // #Forge-Change
 
             // Forge-Change-Start
             ExportImageButton.OnPressed += args =>
@@ -282,8 +288,17 @@ namespace Content.Client.Lobby.UI
 
             SpeciesButton.OnItemSelected += args =>
             {
+                var selected = _species[args.Id];
+                if (selected.RequiresUnlock && !_speciesState.IsUnlocked(selected.ID))
+                {
+                    // Keep the previous selection; locked species must not become active.
+                    var current = _species.FindIndex(x => x.ID == Profile?.Species);
+                    SpeciesButton.SelectId(Math.Max(0, current));
+                    return;
+                }
+
                 SpeciesButton.SelectId(args.Id);
-                SetSpecies(_species[args.Id].ID);
+                SetSpecies(selected.ID);
                 UpdateHairPickers();
                 OnSkinColorOnValueChanged();
                 UpdateCustomSpecieNameEdit();
@@ -680,18 +695,48 @@ namespace Content.Client.Lobby.UI
 
             _species.AddRange(_prototypeManager.EnumeratePrototypes<SpeciesPrototype>().Where(o => o.RoundStart));
             var speciesIds = _species.Select(o => o.ID).ToList();
+            var currentSpecies = Profile?.Species;
 
             for (var i = 0; i < _species.Count; i++)
             {
-                SpeciesButton.AddItem(Loc.GetString(_species[i].Name), i);
+                var species = _species[i];
+                var locked = species.RequiresUnlock && !_speciesState.IsUnlocked(species.ID); // Forge-Change
+                var name = Loc.GetString(species.Name);
 
-                if (Profile?.Species.Equals(_species[i].ID) == true)
+                if (locked)
+                    name = Loc.GetString("humanoid-profile-editor-species-locked", ("name", name));
+
+                SpeciesButton.AddItem(name, i);
+                SpeciesButton.SetItemDisabled(i, locked); // Forge-Change
+
+                if (currentSpecies == species.ID)
                     SpeciesButton.SelectId(i);
             }
 
-            // If our species isn't available, reset it to default
-            if (Profile != null && !speciesIds.Contains(Profile.Species))
-                SetSpecies(SharedHumanoidAppearanceSystem.DefaultSpecies);
+            // If our species isn't available (or is still locked), reset it to default
+            if (Profile == null)
+                return;
+
+            var currentIndex = speciesIds.IndexOf(currentSpecies!);
+            if (currentIndex < 0 ||
+                (_species[currentIndex].RequiresUnlock && !_speciesState.IsUnlocked(currentSpecies!)))
+            {
+                var fallback = SharedHumanoidAppearanceSystem.DefaultSpecies;
+                SetSpecies(fallback);
+
+                var fallbackIndex = speciesIds.IndexOf(fallback);
+                if (fallbackIndex >= 0)
+                    SpeciesButton.SelectId(fallbackIndex);
+            }
+        }
+
+        /// <summary>
+        ///     Keeps the lock state and population warnings in sync with the server.
+        /// </summary>
+        private void OnSpeciesStateUpdated()
+        {
+            RefreshSpecies();
+            RefreshJobs();
         }
 
         public void RefreshAntags()
@@ -772,7 +817,9 @@ namespace Content.Client.Lobby.UI
         /// <remarks>This is expensive so not recommended to run if you have a slider</remarks>
         private void ReloadPreview()
         {
-            _entManager.DeleteEntity(PreviewDummy);
+            if (_entManager.EntityExists(PreviewDummy) && !_entManager.IsQueuedForDeletion(PreviewDummy))
+                _entManager.DeleteEntity(PreviewDummy);
+
             PreviewDummy = EntityUid.Invalid;
 
             if (Profile == null || !_prototypeManager.HasIndex<SpeciesPrototype>(Profile.Species))
@@ -893,6 +940,26 @@ namespace Content.Client.Lobby.UI
             return _gameTicker.RestrictedJobs == null || _gameTicker.RestrictedJobs.Contains(job.ID);
         }
 
+        /// <summary>
+        ///     Returns a warning when the currently selected species has no free population
+        ///     slots left, otherwise null.
+        /// </summary>
+        private string? GetSpeciesSlotWarning()
+        {
+            if (Profile == null ||
+                !_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species))
+            {
+                return null;
+            }
+
+            var remaining = _speciesState.GetRemainingSlots(Profile.Species);
+            if (remaining is null or > 0)
+                return null;
+
+            return Loc.GetString("humanoid-profile-editor-species-no-slots",
+                ("species", Loc.GetString(species.Name)));
+        }
+
         public void RefreshJobs()
         {
             JobList.DisposeAllChildren();
@@ -900,6 +967,11 @@ namespace Content.Client.Lobby.UI
             _jobPriorities.Clear();
             _rankSelectors.Clear(); // #Forge-Change
             var firstCategory = true;
+
+            // Forge-Change: a species with no free population slots cannot pick a profession.
+            var slotWarning = GetSpeciesSlotWarning();
+            JobWarningLabel.Visible = slotWarning != null;
+            JobWarningLabel.Text = slotWarning ?? string.Empty;
 
             // Get all displayed departments
             var departments = new List<DepartmentPrototype>();
@@ -980,6 +1052,8 @@ namespace Content.Client.Lobby.UI
 
                     if (!_requirements.CheckJobWhitelist(job, out var reason))
                         selector.LockRequirements(reason);
+                    else if (slotWarning != null)
+                        selector.LockRequirements(FormattedMessage.FromUnformatted(slotWarning));
                     else if (!_characterRequirementsSystem.CheckRequirementsValid(
                          job.Requirements ?? new(),
                          job,
@@ -998,6 +1072,9 @@ namespace Content.Client.Lobby.UI
 
                     selector.OnSelected += selectedPrio =>
                     {
+                        if (slotWarning != null)
+                            return;
+
                         var selectedJobPrio = (JobPriority) selectedPrio;
                         Profile = Profile?.WithJobPriority(job.ID, selectedJobPrio);
 
@@ -1311,12 +1388,15 @@ namespace Content.Client.Lobby.UI
             if (!disposing)
                 return;
 
-            _entManager.DeleteEntity(PreviewDummy);
+            if (_entManager.EntityExists(PreviewDummy) && !_entManager.IsQueuedForDeletion(PreviewDummy))
+                _entManager.DeleteEntity(PreviewDummy);
+
             PreviewDummy = EntityUid.Invalid;
 
             _cfgManager.UnsubValueChanged(CCVars.GameLoadoutsEnabled, LoadoutsChanged);
             _gameTicker.JobRestrictionsUpdated -= RefreshJobs;
-            _entManager.System<Content.Client._RMC14.Roles.Ranks.RankSystem>().PreferencesUpdated -= RefreshJobs; // #Forge-Change
+            _rankSystem.PreferencesUpdated -= RefreshJobs; // #Forge-Change
+            _speciesState.Updated -= OnSpeciesStateUpdated; // Forge-Change
         }
 
         private void SetAge(int newAge)

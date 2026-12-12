@@ -113,6 +113,7 @@ tiles-techmaint2-floor = steel maintenance floor
 tiles-wood2 = wood pattern floor
 tiles-desert-floor = desert floor
 tiles-low-desert-floor = low desert floor
+tiles-n14-desert-grass-floor = desert grass floor
 tiles-grass-planet-floor = grass planet floor
 tiles-basalt-floor = basalt floor
 tiles-snow-floor = snow floor

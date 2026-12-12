@@ -1,0 +1,1 @@
+species-limit-fallback = The population limit for your selected species has been reached, so you spawned as a human instead.

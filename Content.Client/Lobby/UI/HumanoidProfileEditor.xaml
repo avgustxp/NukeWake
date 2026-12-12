@@ -152,12 +152,16 @@
             </BoxContainer>
             <BoxContainer Name="Jobs" HorizontalExpand="True">
                 <!-- Jobs -->
-                <ScrollContainer HorizontalExpand="True" HScrollEnabled="True" VerticalExpand="True" VScrollEnabled="True">
-                    <BoxContainer HorizontalExpand="True" Orientation="Vertical">
-                        <OptionButton Name="PreferenceUnavailableButton" StyleClasses="OpenBoth" />
-                        <BoxContainer Name="JobList" Orientation="Vertical" />
-                    </BoxContainer>
-                </ScrollContainer>
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                    <RichTextLabel Name="JobWarningLabel" Visible="False" Margin="5 5 5 0"
+                                   HorizontalExpand="True" />
+                    <ScrollContainer HorizontalExpand="True" HScrollEnabled="True" VerticalExpand="True" VScrollEnabled="True">
+                        <BoxContainer HorizontalExpand="True" Orientation="Vertical">
+                            <OptionButton Name="PreferenceUnavailableButton" StyleClasses="OpenBoth" />
+                            <BoxContainer Name="JobList" Orientation="Vertical" />
+                        </BoxContainer>
+                    </ScrollContainer>
+                </BoxContainer>
                 </BoxContainer>
             <BoxContainer Name="Antags" HorizontalExpand="True" Orientation="Vertical" Margin="10">
                 <!-- Antags -->

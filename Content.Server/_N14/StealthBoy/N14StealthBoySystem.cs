@@ -1,10 +1,16 @@
+using Content.Server._Forge.Species;
+using Content.Server.Popups;
+using Content.Server.PowerCell;
 using Content.Shared.Examine;
+using Content.Shared.Humanoid;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Server._N14.StealthBoy;
@@ -15,6 +21,10 @@ public sealed class N14StealthBoySystem : EntitySystem
     [Dependency] private readonly ItemToggleSystem _toggle = default!;
     [Dependency] private readonly SharedStealthSystem _stealth = default!;
     [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
+    [Dependency] private readonly PowerCellSystem _powerCell = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private readonly SpeciesUnlockSystem _unlocks = default!;
 
     public override void Initialize()
     {
@@ -48,6 +58,17 @@ public sealed class N14StealthBoySystem : EntitySystem
             return;
         }
 
+        if (!_powerCell.TryGetBatteryFromSlot(ent.Owner, out _, out var battery) ||
+            battery.CurrentCharge <= 0f)
+        {
+            _popup.PopupEntity(Loc.GetString("n14-stealth-boy-no-cell"), ent.Owner, user);
+            _toggle.TryDeactivate(ent.Owner);
+            return;
+        }
+
+        // The entire remaining cell charge is drained evenly over the runtime.
+        ent.Comp.DrainPerSecond = battery.CurrentCharge / (float) ent.Comp.Duration.TotalSeconds;
+
         ent.Comp.AddedStealth = !HasComp<StealthComponent>(user);
         var stealth = EnsureComp<StealthComponent>(user);
         _stealth.SetEnabled(user, true, stealth);
@@ -56,6 +77,9 @@ public sealed class N14StealthBoySystem : EntitySystem
         ent.Comp.Wearer = user;
         ent.Comp.User = user;
         ent.Comp.EndTime = _timing.CurTime + ent.Comp.Duration;
+
+        if (ent.Comp.ActivateSound is { } sound)
+            _audio.PlayPvs(sound, user);
     }
 
     // Проверяет, является ли игрок родителем предмета (или родителем родителя для рюкзаков)
@@ -116,20 +140,67 @@ public sealed class N14StealthBoySystem : EntitySystem
                 continue;
             }
 
+            if (!toggle.Activated)
+                continue;
+
             // Если устройство активировано, но его выкинули из инвентаря - выключаем
-            if (toggle.Activated && stealthBoy.User is { } user)
+            if (stealthBoy.User is not { } user)
+                continue;
+
+            if (!Exists(user) || !IsItemInUserPossession(user, uid))
             {
-                if (!Exists(user) || !IsItemInUserPossession(user, uid))
-                {
-                    _toggle.TryDeactivate((uid, toggle));
-                    ClearStealth((uid, stealthBoy));
-                }
+                _toggle.TryDeactivate((uid, toggle));
+                ClearStealth((uid, stealthBoy));
+                continue;
             }
+
+            // Drain the installed cell; an empty or removed cell switches the device off.
+            if (stealthBoy.DrainPerSecond > 0f &&
+                !_powerCell.TryUseCharge(uid, stealthBoy.DrainPerSecond * frameTime))
+            {
+                _toggle.TryDeactivate((uid, toggle));
+                ClearStealth((uid, stealthBoy));
+                continue;
+            }
+
+            TrackShadowUnlock((uid, stealthBoy), user, frameTime);
         }
+    }
+
+    /// <summary>
+    ///     Accumulates cloaked time for Supermutants and reports it to the unlock system once per second.
+    /// </summary>
+    private void TrackShadowUnlock(Entity<N14StealthBoyComponent> ent, EntityUid user, float frameTime)
+    {
+        if (!TryComp<HumanoidAppearanceComponent>(user, out var appearance) ||
+            appearance.Species.Id != "Supermutant")
+        {
+            return;
+        }
+
+        if (!TryComp<ActorComponent>(user, out var actor) || actor.PlayerSession == null)
+            return;
+
+        ent.Comp.PendingStealthTime += frameTime;
+        if (ent.Comp.PendingStealthTime < 1f)
+            return;
+
+        _unlocks.AddStealthTime(actor.PlayerSession.UserId, ent.Comp.PendingStealthTime);
+        ent.Comp.PendingStealthTime = 0f;
     }
 
     private void ClearStealth(Entity<N14StealthBoyComponent> ent)
     {
+        // Flush any leftover cloaked time so short activations still count.
+        if (ent.Comp.PendingStealthTime > 0f && ent.Comp.User is { } pendingUser)
+        {
+            if (TryComp<ActorComponent>(pendingUser, out var pendingActor) &&
+                pendingActor.PlayerSession != null)
+            {
+                _unlocks.AddStealthTime(pendingActor.PlayerSession.UserId, ent.Comp.PendingStealthTime);
+            }
+        }
+
         var wearer = ent.Comp.Wearer;
         var addedStealth = ent.Comp.AddedStealth;
 
@@ -137,6 +208,8 @@ public sealed class N14StealthBoySystem : EntitySystem
         ent.Comp.User = null;
         ent.Comp.EndTime = null;
         ent.Comp.AddedStealth = false;
+        ent.Comp.DrainPerSecond = 0f;
+        ent.Comp.PendingStealthTime = 0f;
 
         if (wearer is not { } target || !Exists(target) || TerminatingOrDeleted(target))
             return;

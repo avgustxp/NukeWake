@@ -1,0 +1,10 @@
+# Forge-Change
+- type: entity
+  save: false
+  name: тень
+  parent: BaseMobShadow
+  id: MobShadow
+  components:
+    - type: NpcFactionMember
+      factions:
+      - Wastelander

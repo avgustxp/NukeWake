@@ -4,7 +4,7 @@
   parent: BaseItem
   id: N14StealthBoy
   name: stealth boy
-  description: A pre-war personal cloaking device. Activate it to disappear for four minutes.
+  description: A pre-war personal cloaking device. It needs a power cell and drains it over two minutes.
   components:
   - type: Sprite
     sprite: _NukeWake/Objects/Tools/stealthboy.rsi
@@ -21,10 +21,20 @@
         enum.ToggleVisuals.Layer:
           True: { state: icon-activated }
           False: { state: icon }
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        whitelist:
+          components:
+          - PowerCell
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
   - type: ItemToggle
     predictable: false
   - type: UseDelay
     delay: 1
   - type: N14StealthBoy
-    duration: 240
+    duration: 120
     visibility: 0.1
+    activateSound: /Audio/_Forge/Items/StealthBoy/stealthboy_activate.wav
