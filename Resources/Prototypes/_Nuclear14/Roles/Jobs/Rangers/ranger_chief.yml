@@ -6,6 +6,10 @@
   playTimeTracker: RangerChief
   # Forge-Change-Start
   requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   - !type:CharacterWhitelistRequirement
   # Forge-Change-End
   weight: 20

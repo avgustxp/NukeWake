@@ -1,0 +1,79 @@
+# Forge-Change
+#MARK: Supermutant NPC Spawners
+# Conditional spawners mirroring the raider spawners, for mappers to place.
+
+- type: entity
+  name: Supermutant Spawner - Melee
+  id: N14SpawnMobSupermutantMelee
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Nuclear14/Mobs/Species/Supermutant/parts.rsi
+      state: full
+    - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+    - N14MobSupermutantBrute
+    - N14MobSupermutantBruiser
+
+- type: entity
+  name: Supermutant Spawner - Pistol
+  id: N14SpawnMobSupermutantGunner
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Nuclear14/Mobs/Species/Supermutant/parts.rsi
+      state: full
+    - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+    - N14MobSupermutantGunner
+
+- type: entity
+  name: Supermutant Spawner - Rifle
+  id: N14SpawnMobSupermutantHunter
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Nuclear14/Mobs/Species/Supermutant/parts.rsi
+      state: full
+    - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+    - N14MobSupermutantHunter
+
+- type: entity
+  name: Supermutant Spawner - Shotgun
+  id: N14SpawnMobSupermutantSkirmisher
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Nuclear14/Mobs/Species/Supermutant/parts.rsi
+      state: full
+    - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+    - N14MobSupermutantSkirmisher
+
+- type: entity
+  name: Supermutant Spawner - Boss
+  id: N14SpawnMobSupermutantMaster
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Nuclear14/Mobs/Species/Supermutant/parts.rsi
+      state: full
+    - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+    - N14MobSupermutantMaster

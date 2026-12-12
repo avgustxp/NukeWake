@@ -2188,6 +2188,8 @@
         #   maxAmount: 3
         - id: N14ChemicalSyringeAntidote
           prob: 0.095
+        - id: N14StealthBoy
+          prob: 0.07
         - id: N14Stimpak
           prob: 0.05
           amount: 1

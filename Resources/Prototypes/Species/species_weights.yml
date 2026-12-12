@@ -4,3 +4,5 @@
   weights:
     Human: 5
     Ghoul: 4
+    Supermutant: 10 # Forge-Change
+    Shadow: 10 # Forge-Change

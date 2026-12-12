@@ -2,6 +2,11 @@
   id: MountieSkirmisher
   setPreference: false
   overrideConsoleVisibility: false
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   canBeAntag: false
   name: mountie skirmisher
   description: follow orders from your sergeant #need work

@@ -2,6 +2,7 @@ using Content.Client.Administration.Managers;
 using Content.Client.Changelog;
 using Content.Client.Chat.Managers;
 using Content.Client._NC.DiscordAuth;
+using Content.Client._Forge.Species;
 using Content.Client.JoinQueue;
 using Content.Client.DebugMon;
 using Content.Client.Eui;
@@ -80,6 +81,7 @@ namespace Content.Client.Entry
         [Dependency] private readonly ContentReplayPlaybackManager _replayMan = default!;
         [Dependency] private readonly DebugMonitorManager _debugMonitorManager = default!;
         [Dependency] private readonly SponsorManager _sponsorMan = default!; // Forge-Change
+        [Dependency] private readonly SpeciesStateManager _speciesStateMan = default!; // Forge-Change
 
         public override void Init()
         {
@@ -143,6 +145,7 @@ namespace Content.Client.Entry
             _jobRequirements.Initialize();
             _playbackMan.Initialize();
             _sponsorMan.Initialize(); // Forge-Change
+            _speciesStateMan.Initialize(); // Forge-Change
 
             //AUTOSCALING default Setup!
             _configManager.SetCVar("interface.resolutionAutoScaleUpperCutoffX", 1080);

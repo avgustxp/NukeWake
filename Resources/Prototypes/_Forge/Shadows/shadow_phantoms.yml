@@ -1,0 +1,41 @@
+# Client-side hallucination phantoms for Shadow madness (visual only in normal flow, but we extend behavior in code).
+# These are spawned locally by clients; they should not be meaningfully interactable server-side.
+
+- type: entity
+  id: ShadowPhantomDeathclaw
+  name: deathclaw phantom
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - state: deathclaw
+      sprite: Corvax/Mobs/Animals/icynail.rsi
+  - type: Transform
+    anchored: false
+
+- type: entity
+  id: ShadowPhantomYaoGuai
+  name: yaoguai phantom
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - state: yaoguai
+      sprite: _Nuclear14/Mobs/Animals/yaoguai.rsi
+  - type: Transform
+    anchored: false
+
+- type: entity
+  id: ShadowPhantomRadscorpion
+  name: radscorpion phantom
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - state: radscorpion
+      sprite: _Nuclear14/Mobs/Insects/radscorpion.rsi
+  - type: Transform
+    anchored: false

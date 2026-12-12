@@ -112,6 +112,7 @@ tiles-techmaint2-floor = стальной технический пол
 tiles-wood2 = деревянный узорчатый пол
 tiles-desert-floor = пол пустыня
 tiles-low-desert-floor = пол низинная пустыня
+tiles-n14-desert-grass-floor = пол пустынная трава
 tiles-grass-planet-floor = пол трава планеты
 tiles-basalt-floor = пол базальт
 tiles-snow-floor = пол снег

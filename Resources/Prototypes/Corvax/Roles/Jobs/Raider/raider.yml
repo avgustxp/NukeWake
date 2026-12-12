@@ -5,6 +5,10 @@
   description: job-description-raider
   playTimeTracker: Raider
   requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   # Forge-Change-Start
   - !type:CharacterOverallTimeRequirement
     min: 90000 # 25 hours

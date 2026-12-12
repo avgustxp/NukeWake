@@ -1,0 +1,162 @@
+# Forge-Change
+- type: damageModifierSet
+  id: ShadowPartDamage
+  coefficients:
+    Blunt: 1.0
+    Slash: 1.0
+    Piercing: 1.0
+    Heat: 1.0
+    Poison: 0.1
+    Cold: 0.5
+    Shock: 1.0
+    Radiation: 0.1
+    Cellular: 0.0
+
+- type: entity
+  id: PartShadow
+  parent: [BaseItem, BasePart]
+  name: "часть тела тени"
+  abstract: true
+  components:
+  - type: Damageable
+    damageContainer: OrganicPart # Shitmed Change
+    damageModifierSet: ShadowPartDamage
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 800
+      behaviors:
+      - !type:GibPartBehavior {}
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Piercing
+        damage: 800
+      behaviors:
+      - !type:GibPartBehavior {}
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Slash
+        damage: 1600
+      behaviors:
+      - !type:GibPartBehavior {}
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 800
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          Ash:
+            min: 2
+            max: 5
+      - !type:BurnBodyBehavior {}
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MeatLaserImpact
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 5
+      - ReagentId: Blood
+        Quantity: 10
+
+- type: entity
+  id: TorsoShadow
+  name: "торс тени"
+  parent: [PartShadow, BaseTorso]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "torso_m"
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 10
+      - ReagentId: Blood
+        Quantity: 40
+
+- type: entity
+  id: HeadShadow
+  name: "голова тени"
+  parent: [PartShadow, BaseHead]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "head_m"
+
+- type: entity
+  id: LeftArmShadow
+  name: "левая рука тени"
+  parent: [PartShadow, BaseLeftArm]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "l_arm"
+
+- type: entity
+  id: RightArmShadow
+  name: "правая рука тени"
+  parent: [PartShadow, BaseRightArm]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "r_arm"
+
+- type: entity
+  id: LeftHandShadow
+  name: "левая кисть тени"
+  parent: [PartShadow, BaseLeftHand]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "l_hand"
+
+- type: entity
+  id: RightHandShadow
+  name: "правая кисть тени"
+  parent: [PartShadow, BaseRightHand]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "r_hand"
+
+- type: entity
+  id: LeftLegShadow
+  name: "левая нога тени"
+  parent: [PartShadow, BaseLeftLeg]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "l_leg"
+
+- type: entity
+  id: RightLegShadow
+  name: "правая нога тени"
+  parent: [PartShadow, BaseRightLeg]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "r_leg"
+
+- type: entity
+  id: LeftFootShadow
+  name: "левая стопа тени"
+  parent: [PartShadow, BaseLeftFoot]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "l_foot"
+
+- type: entity
+  id: RightFootShadow
+  name: "правая стопа тени"
+  parent: [PartShadow, BaseRightFoot]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Mobs/Species/Shadow/parts.rsi
+    state: "r_foot"

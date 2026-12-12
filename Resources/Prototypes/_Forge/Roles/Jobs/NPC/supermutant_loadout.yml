@@ -1,0 +1,68 @@
+# Forge-Change
+#MARK: Supermutant NPC Loadouts
+# Armor is intentionally restricted to the three Supermutant armor prototypes.
+# Everything else is scavenged gear, the same way raider loadouts are put together.
+
+- type: startingGear
+  id: SupermutantBruteGear
+  equipment:
+    jumpsuit: N14ClothingUniformJumpsuitRags
+    shoes: N14ClothingShoesRaider
+    gloves: N14ClothingHandsGlovesCloth
+    mask: N14ClothingMaskBrownMask
+    outerClothing: N14ClothingMutantwild
+    pocket1: N14RaiderStash
+  inhand:
+  - N14SledgeHammer
+
+- type: startingGear
+  id: SupermutantBruiserGear
+  equipment:
+    jumpsuit: N14ClothingUniformJumpsuitCombat
+    shoes: N14ClothingBootsCombat
+    gloves: N14ClothingHandsGlovesDriver
+    eyes: N14ClothingEyesGlassesWelding
+    outerClothing: N14ClothingMutantmetal
+    pocket1: N14RaiderStash
+  inhand:
+  - N14TrenchClub
+
+- type: startingGear
+  id: SupermutantGunnerGear
+  equipment:
+    jumpsuit: N14ClothingUniformJumpsuitRags
+    shoes: N14ClothingBootsLeather
+    mask: N14ClothingMaskPlate
+    outerClothing: N14ClothingMutantmetal
+    pocket1: N14RaiderStash
+
+- type: startingGear
+  id: SupermutantHunterGear
+  equipment:
+    jumpsuit: N14ClothingUniformJumpsuitBrahminFarmer
+    shoes: N14ClothingBootsLeather
+    head: N14ClothingHoodWanderer
+    eyes: N14ClothingSnowGoggles
+    outerClothing: N14ClothingMutantwild
+    pocket1: N14RaiderStash
+
+- type: startingGear
+  id: SupermutantSkirmisherGear
+  equipment:
+    jumpsuit: N14ClothingUniformJumpsuitPreWarCasual
+    shoes: N14ClothingShoesBrown
+    mask: N14ClothingMaskRedMask
+    eyes: N14ClothingEyesGlassesWelding
+    outerClothing: N14ClothingMutantmetal
+    pocket1: N14RaiderStash
+
+- type: startingGear
+  id: SupermutantMasterGear
+  equipment:
+    jumpsuit: N14ClothingUniformJumpsuitWastelandDoc
+    shoes: N14ClothingBootsCombatMK2
+    head: N14ClothingHeadHatBeanie
+    mask: N14ClothingMaskBrownMask
+    eyes: N14ClothingEyesGlassesWelding
+    outerClothing: N14ClothingOuterMutantmaster
+    pocket1: N14RaiderStash

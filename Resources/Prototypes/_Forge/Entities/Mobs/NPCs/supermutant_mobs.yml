@@ -1,0 +1,187 @@
+# Forge-Change
+#MARK: Hostile Supermutants
+# Aggressive Supermutant NPCs modeled after the raider mobs.
+# Only the three Supermutant armor prototypes are used as outer clothing.
+
+- type: entity
+  abstract: true
+  parent: BaseMobSupermutant
+  id: N14BaseMobSupermutantHostile
+  suffix: AI
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Raider
+  - type: InputMover
+  - type: MobMover
+  - type: ProximityNPC
+  - type: NoSlip
+  - type: MindContainer
+    showExamineInfo: false
+  - type: Carriable
+  - type: SurgeryTarget
+    canOperate: false
+  - type: HTN
+    rootTask:
+      task: N14RangedHostileCompound
+  - type: NPCRetaliation
+    attackMemoryLength: 30
+  - type: LanguageKnowledge
+    speaks:
+    - English
+    understands:
+    - English
+
+- type: entity
+  abstract: true
+  parent: N14BaseMobSupermutantHostile
+  id: N14BaseMobSupermutantRanged
+  components:
+  - type: CombatMode
+  - type: Gun
+    useKey: false
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+
+#MARK: Melee
+- type: entity
+  name: супермутант-громила
+  parent: N14BaseMobSupermutantHostile
+  id: N14MobSupermutantBrute
+  description: Огромный мутант с куском арматуры вместо оружия. Бьёт так, что хрустят кости.
+  components:
+  - type: Loadout
+    prototypes:
+    - SupermutantBruteGear
+
+- type: entity
+  name: супермутант-бугай
+  parent: N14BaseMobSupermutantHostile
+  id: N14MobSupermutantBruiser
+  description: Заросший шрамами супермутант в металлических пластинах. Не знает пощады.
+  components:
+  - type: Loadout
+    prototypes:
+    - SupermutantBruiserGear
+
+#MARK: Ranged
+- type: entity
+  name: супермутант-стрелок
+  parent: N14BaseMobSupermutantRanged
+  id: N14MobSupermutantGunner
+  description: Супермутант с самодельным пистолетом. Медленно думает, но быстро стреляет.
+  components:
+  - type: Gun
+    minAngle: 6
+    maxAngle: 22.5
+    angleIncrease: 1
+    angleDecay: 4
+    fireRate: 1.33
+    soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol10mm/shot1.ogg
+  - type: BasicEntityAmmoProvider
+    proto: N14CartridgePistol10
+    capacity: 10
+    count: 10
+  - type: RechargeBasicEntityAmmo
+    rechargeAmount: 10
+    rechargeCooldown: 3
+    rechargeSound:
+      path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
+  - type: Loadout
+    prototypes:
+    - SupermutantGunnerGear
+  - type: NpcGunSprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Pistols/10mmPIPEpistol.rsi
+
+- type: entity
+  name: супермутант-охотник
+  parent: N14BaseMobSupermutantRanged
+  id: N14MobSupermutantHunter
+  description: Супермутант с длинной винтовкой. Опасен на любой дистанции.
+  components:
+  - type: Gun
+    minAngle: 4.5
+    maxAngle: 22.5
+    angleIncrease: 1
+    angleDecay: 4
+    fireRate: 0.5
+    soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Snipers/N14WeaponPipeRifle/shot1.ogg
+  - type: BasicEntityAmmoProvider
+    proto: N14Cartridge308Rifle
+    capacity: 1
+    count: 1
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 2
+    rechargeSound:
+      path: /Audio/Weapons/Guns/MagIn/bullet_insert.ogg
+  - type: Loadout
+    prototypes:
+    - SupermutantHunterGear
+  - type: NpcGunSprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Rifles/battlerifle.rsi
+
+- type: entity
+  name: супермутант-дробовик
+  parent: N14BaseMobSupermutantRanged
+  id: N14MobSupermutantSkirmisher
+  description: Супермутант с обрезом. На близкой дистанции от него лучше держаться подальше.
+  components:
+  - type: Gun
+    minAngle: 34.5
+    maxAngle: 104
+    angleIncrease: 8
+    angleDecay: 16
+    fireRate: 0.75
+    soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponCaravanShotgun/shot1.ogg
+  - type: BasicEntityAmmoProvider
+    proto: N14ShellShotgun12
+    capacity: 2
+    count: 2
+  - type: RechargeBasicEntityAmmo
+    rechargeAmount: 2
+    rechargeCooldown: 4
+    rechargeSound:
+      path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
+  - type: Loadout
+    prototypes:
+    - SupermutantSkirmisherGear
+  - type: NpcGunSprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/pipe_shotgun.rsi
+
+#MARK: Boss
+- type: entity
+  name: мастер-супермутант
+  parent: N14BaseMobSupermutantRanged
+  id: N14MobSupermutantMaster
+  description: Вожак стаи супермутантов. За его плечами не одна разорённая пустошь.
+  components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Critical
+      600: Dead
+  - type: Gun
+    minAngle: 10
+    maxAngle: 35
+    angleIncrease: 8
+    angleDecay: 16
+    fireRate: 4
+    soundGunshot: /Audio/_Nuclear14/Weapons/Guns/SMGs/N14Weapon45SMG/shot1.ogg
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+  - type: BasicEntityAmmoProvider
+    proto: N14CartridgePistol45
+    capacity: 20
+    count: 20
+  - type: RechargeBasicEntityAmmo
+    rechargeAmount: 20
+    rechargeCooldown: 12
+    rechargeSound:
+      path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
+  - type: Loadout
+    prototypes:
+    - SupermutantMasterGear
+  - type: NpcGunSprite
+    sprite: _Nuclear14/Objects/Weapons/Guns/SMGs/10mmPIPE.rsi

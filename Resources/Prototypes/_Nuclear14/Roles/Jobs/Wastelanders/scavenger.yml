@@ -7,6 +7,10 @@
   description: job-description-scavenger
   playTimeTracker: WastelandScavenger
   requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   # Forge-Change-Start
   - !type:CharacterOverallTimeRequirement
     min: 999999

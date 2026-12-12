@@ -1,0 +1,48 @@
+# Forge-Change
+#MARK: Merchant NPC Spawners
+# Conditional spawners for the three merchant tiers, for mappers to place.
+
+- type: entity
+  name: Merchant Spawner - Tier 1
+  id: N14SpawnMobMerchant
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Nuclear14/Markers/Jobs/wastelanders.rsi
+      state: wastelander
+    - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+    - N14MobHumanMerchant
+
+- type: entity
+  name: Merchant Spawner - Tier 2
+  id: N14SpawnMobMerchantTier2
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Nuclear14/Markers/Jobs/wastelanders.rsi
+      state: wastelander
+    - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+    - N14MobHumanMerchantTier2
+
+- type: entity
+  name: Merchant Spawner - Tier 3
+  id: N14SpawnMobMerchantTier3
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Nuclear14/Markers/Jobs/wastelanders.rsi
+      state: wastelander
+    - state: ai
+  - type: ConditionalSpawner
+    prototypes:
+    - N14MobHumanMerchantTier3

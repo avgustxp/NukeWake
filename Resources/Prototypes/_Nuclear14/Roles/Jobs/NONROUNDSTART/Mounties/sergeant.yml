@@ -2,6 +2,11 @@
   id: MountieSergeant
   setPreference: false
   overrideConsoleVisibility: false
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   canBeAntag: false
   name: mountie sergeant
   description: annex the land, the people on it doesnt matter #need work

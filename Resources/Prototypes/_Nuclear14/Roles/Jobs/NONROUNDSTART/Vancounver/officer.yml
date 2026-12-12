@@ -2,6 +2,11 @@
   id: PreventorOfficer
   setPreference: false
   overrideConsoleVisibility: false
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   canBeAntag: false
   name: preventor officer
   description: make sure the vancouver goverment and blue line commercial agreements are accomplished. #need work

@@ -5,6 +5,10 @@
   description: job-description-bos-west-gunsmith
   playTimeTracker: BoSWestGunsmith
   requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   # Forge-Change-Start
   - !type:CharacterOverallTimeRequirement
     min: 3600

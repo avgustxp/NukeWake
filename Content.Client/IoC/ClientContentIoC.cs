@@ -27,6 +27,7 @@ using Content.Shared.Chat;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Players.RateLimiting;
 using Content.Client._NC.Sponsor; // Forge-Change
+using Content.Client._Forge.Species; // Forge-Change
 using Content.Shared._NC.Sponsor; // Forge-Change
 using Content.Client.Corvax.ExportSprites; // Corvax-Wiki
 
@@ -70,6 +71,7 @@ namespace Content.Client.IoC
             collection.Register<DebugMonitorManager>();
             collection.Register<SponsorManager>(); // Forge-Change
             collection.Register<ISharedSponsorManager, SponsorManager>(); // Forge-Change
+            collection.Register<SpeciesStateManager>(); // Forge-Change
         }
     }
 }

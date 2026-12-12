@@ -1,0 +1,9 @@
+species-unlock-chat = You have unlocked the {$species} species!
+species-unlock-generic = Species unlocked.
+species-unlock-already = You have already unlocked this species.
+species-locked-fallback = You have not unlocked the selected species, so you spawned as a human instead.
+humanoid-profile-editor-species-locked = {$name} (locked)
+humanoid-profile-editor-species-no-slots = No free {$species} slots remain this round. You cannot select a profession until a slot frees up.
+fev-virus-name = FEV virus
+fev-virus-desc = A sealed vial of the Forced Evolutionary Virus. Using it rewrites your body and permanently unlocks the Supermutant species.
+n14-stealth-boy-no-cell = The stealth boy has no power cell installed.

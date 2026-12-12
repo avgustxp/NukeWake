@@ -125,20 +125,20 @@
     N14ChemicalSyringeAntidote: 95
     N14ChemicalSyringeAntidoteEmpty: 20
     N14ChineseSword: 800
-    N14Cigarette: 2
-    N14CigaretteKool: 2
-    N14CigaretteMarlboro: 2
-    N14CigarettePackCustom: 5
-    N14CigarettePackKool: 5
-    N14CigarettePackMarlboro: 5
-    N14CigarettePackRepublics: 5
-    N14CigarettePackSalem: 5
-    N14CigarettePackWinston: 5
-    N14CigaretteRepublic: 2
-    N14CigaretteRollie: 2
-    N14CigaretteSalem: 2
-    N14CigaretteSpent: 5
-    N14CigaretteWinston: 2
+    N14Cigarette: 1
+    N14CigaretteKool: 1
+    N14CigaretteMarlboro: 1
+    N14CigarettePackCustom: 15
+    N14CigarettePackKool: 15
+    N14CigarettePackMarlboro: 15
+    N14CigarettePackRepublics: 15
+    N14CigarettePackSalem: 15
+    N14CigarettePackWinston: 15
+    N14CigaretteRepublic: 1
+    N14CigaretteRollie: 1
+    N14CigaretteSalem: 1
+    N14CigaretteSpent: 1
+    N14CigaretteWinston: 1
     N14CleanGauze1: 15
     N14CleanGauze10: 5
     N14ClothingBackpackCaravanFilled: 80
@@ -406,7 +406,7 @@
     N14ClothingHeadTownGuardBrodieVisor: 20
     N14ClothingHeadTribalCloakHood: 20
     N14ClothingHeadTribalCloakHoodBr: 20
-    N14ClothingHeadVaultTecCombatHelmet: 80
+    N14ClothingHeadVaultTecCombatHelmet: 550
     N14ClothingHeadsetBOSMidwest: 40
     N14ClothingHeadsetBOSMidwestLightScribe: 40
     N14ClothingHeadsetBOSWashington: 40
@@ -727,7 +727,7 @@
     N14ClothingOuterTribalArmorHeavy: 300
     N14ClothingOuterTribalCoat: 30
     N14ClothingOuterVaultSecVest: 70
-    N14ClothingOuterVaultTecCombatArmor: 200
+    N14ClothingOuterVaultTecCombatArmor: 700
     N14ClothingOuterVestChinese: 200
     N14ClothingOuterVestLeather: 35
     N14ClothingOuterVestRCMP: 100

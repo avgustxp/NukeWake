@@ -7,6 +7,10 @@
   requirements: # Forge-Change
   - !type:CharacterOverallTimeRequirement
     min: 18000 # 5 hour
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   startingGear: FollowersGear # Forge-Change
   icon: "JobIconPassenger"
   supervisors: job-supervisors-followers

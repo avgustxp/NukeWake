@@ -450,4 +450,7 @@
 # Forge-Add-Start
 - type: Tag
   id: N14FlamerTank
+
+- type: Tag
+  id: SupermutantArmor
 # Forge-Add-End

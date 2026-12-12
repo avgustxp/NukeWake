@@ -48,7 +48,7 @@
     - English
   - type: FootPrints
   - type: PsionicInsulation
-#  - type: Ghoulify # Forge-Change
+  - type: Ghoulify # Forge-Change
 
 - type: entity
   parent: BaseSpeciesDummy

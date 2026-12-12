@@ -2,6 +2,11 @@
   id: MountiePatrolman
   setPreference: false
   overrideConsoleVisibility: false
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   canBeAntag: false
   name: mountie patrolman
   description: follow orders from your sergeant #need work

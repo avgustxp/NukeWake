@@ -1,0 +1,39 @@
+# Forge-Change
+- type: entity
+  id: OrganShadowHeart
+  parent: OrganHumanHeart
+  name: сердце тени
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Human ]
+
+- type: entity
+  id: OrganShadowLiver
+  parent: OrganHumanLiver
+  name: печень тени
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Human ]
+
+- type: entity
+  id: OrganShadowStomach
+  parent: OrganHumanStomach
+  name: желудок тени
+  components:
+  - type: Sprite
+    state: stomach
+  - type: Organ
+  - type: SolutionContainerManager
+    solutions:
+      stomach:
+        maxVol: 100
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 5
+  - type: Stomach
+  - type: Metabolizer
+    # mm very yummy
+    maxReagents: 5
+    metabolizerTypes: [ Human ]
