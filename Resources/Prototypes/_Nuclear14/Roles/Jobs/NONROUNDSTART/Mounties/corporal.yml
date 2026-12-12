@@ -2,6 +2,11 @@
   id: MountieCorporal
   setPreference: false
   overrideConsoleVisibility: false
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   canBeAntag: false
   name: mountie corporal
   description: follow orders from your sergeant #need work

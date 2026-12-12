@@ -16,6 +16,10 @@
     - rank: BoSMidSquire
   #Forge-Change-End
   requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   # Forge-Change-Start
   - !type:CharacterOverallTimeRequirement
     min: 3600

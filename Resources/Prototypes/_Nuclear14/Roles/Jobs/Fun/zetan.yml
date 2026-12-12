@@ -4,6 +4,11 @@
   name: job-name-zetan
   description: job-description-zetan
   playTimeTracker: Zetan
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   startingGear: ZetanGear
   icon: "JobIconPassenger"
   supervisors: job-supervisors-zetan

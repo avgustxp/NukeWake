@@ -2,6 +2,11 @@
   id: Survivor
   setPreference: true
   overrideConsoleVisibility: false
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   canBeAntag: false
   name: job-name-survivor
   description: job-description-survivor

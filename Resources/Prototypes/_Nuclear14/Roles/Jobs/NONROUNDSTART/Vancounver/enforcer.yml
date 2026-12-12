@@ -2,6 +2,11 @@
   id: PreventorEnforcer
   setPreference: false
   overrideConsoleVisibility: false
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   canBeAntag: false
   name: preventor enforcer
   description: make sure the vancouver goverment and blue line commercial agreements are accomplished. #need work

@@ -6,6 +6,11 @@
   name: job-name-robot
   description: job-description-robot
   playTimeTracker: Robot
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   icon: "JobIconPassenger"
   supervisors: job-supervisors-robot
   jobEntity: PlayerBorgGeneric

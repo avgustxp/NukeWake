@@ -2,6 +2,11 @@
   id: ChinesePartisan
   setPreference: false
   overrideConsoleVisibility: false
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
   canBeAntag: false
   name: chinese partisan
   description: follow orders from your superior, fight for the communism. #need work
