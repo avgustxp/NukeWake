@@ -1,0 +1,163 @@
+# Legion rank perks. Points are negative because they are spent on the trait.
+
+# Recruit
+
+- type: trait
+  id: N14LegionDeadeye
+  category: Physical
+  points: -2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireRecruit
+  functions:
+    - !type:TraitAddComponent
+      components:
+        - type: TraitKnifeThrow
+          throwSpeedMultiplier: 1.5
+
+- type: trait
+  id: N14LegionBullStrike
+  category: Physical
+  points: -3
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireRecruit
+  functions:
+    - !type:TraitModifyRoleBonus
+      meleeDamageMultiplier: 1.15
+
+# Warrior
+
+- type: trait
+  id: N14LegionScout
+  category: Physical
+  points: -6
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireWarrior
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14MovingAsset
+  functions:
+    - !type:TraitModifyRoleBonus
+      walkSpeedMultiplier: 1.1
+      sprintSpeedMultiplier: 1.1
+
+- type: trait
+  id: N14LegionBerserker
+  category: Physical
+  points: -5
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireWarrior
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14MovingAsset
+  functions:
+    - !type:TraitModifyRoleBonus
+      walkSpeedMultiplier: 1.1
+      sprintSpeedMultiplier: 1.1
+      meleeDamageMultiplier: 1.25
+    - !type:TraitAddComponent
+      components:
+        - type: TraitNoGuns
+
+- type: trait
+  id: N14LegionGrecoRoman
+  category: Physical
+  points: -2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireWarrior
+  functions:
+    - !type:TraitAddComponent
+      components:
+        - type: Shoving
+          staminaDamage: 60
+          disarmBonus: 0.15
+
+# Veteran
+
+- type: trait
+  id: N14LegionGladiator
+  category: Physical
+  points: -6
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireVeteran
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14LegionSpartan
+        - N14MovingAsset
+  functions:
+    - !type:TraitModifyRoleBonus
+      walkSpeedMultiplier: 1.15
+      sprintSpeedMultiplier: 1.15
+      meleeDamageMultiplier: 1.35
+      slowOnDamageModifier: 0
+    - !type:TraitAddArmor
+      damageModifierSets:
+        - N14LegionGladiatorResistance
+    - !type:TraitAddComponent
+      components:
+        - type: TraitNoGuns
+
+- type: trait
+  id: N14LegionSpartan
+  category: Physical
+  points: -4
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireVeteran
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14LegionGladiator
+  functions:
+    - !type:TraitModifyRoleBonus
+      meleeDamageMultiplier: 1.2
+      slowOnDamageModifier: 0
+    - !type:TraitAddArmor
+      damageModifierSets:
+        - N14LegionSpartanResistance
+    - !type:TraitReplaceComponent
+      components:
+        - type: PassiveDamage
+          allowedStates:
+            - Alive
+            - Critical
+          damageCap: 300
+          damage:
+            groups:
+              Brute: -0.35
+              Burn: -0.35
+            types:
+              Poison: -0.1
+              Bloodloss: -0.1
+
+- type: trait
+  id: N14LegionVeteranScout
+  category: Physical
+  points: -3
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - CaesarLegionLegionnaireVeteran
+    - !type:CharacterTraitRequirement
+      inverted: true
+      traits:
+        - N14MovingAsset
+  functions:
+    - !type:TraitModifyRoleBonus
+      walkSpeedMultiplier: 1.13
+      sprintSpeedMultiplier: 1.13
