@@ -18,6 +18,12 @@ public sealed class ParacusiaSystem : SharedParacusiaSystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
 
+    // Forge-Change: keep the active hallucination stream on the system instead of
+    // the networked component. If the mob is deleted before the detach event is
+    // delivered, the component (and the reference stored on it) is gone, which
+    // used to orphan the client-side audio entity and leave it playing forever.
+    private EntityUid? _stream;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -33,7 +39,10 @@ public sealed class ParacusiaSystem : SharedParacusiaSystem
             return;
 
         if (_player.LocalEntity is not EntityUid localPlayer)
+        {
+            _stream = StopStream(_stream);
             return;
+        }
 
         PlayParacusiaSounds(localPlayer);
     }
@@ -45,18 +54,21 @@ public sealed class ParacusiaSystem : SharedParacusiaSystem
 
     private void OnPlayerDetach(EntityUid uid, ParacusiaComponent component, LocalPlayerDetachedEvent args)
     {
-        component.Stream = _audio.Stop(component.Stream);
+        _stream = StopStream(_stream);
     }
 
     private void PlayParacusiaSounds(EntityUid uid)
     {
         if (!TryComp<ParacusiaComponent>(uid, out var paracusia))
+        {
+            _stream = StopStream(_stream);
             return;
+        }
 
         // While cloaked (e.g. by a stealth boy) the Shadow must not hear whispers.
         if (TryComp<StealthComponent>(uid, out var stealth) && stealth.Enabled)
         {
-            paracusia.Stream = _audio.Stop(paracusia.Stream);
+            _stream = StopStream(_stream);
             paracusia.NextIncidentTime = _timing.CurTime +
                 TimeSpan.FromSeconds(paracusia.MaxTimeBetweenIncidents);
             return;
@@ -78,13 +90,29 @@ public sealed class ParacusiaSystem : SharedParacusiaSystem
             );
 
         var newCoords = Transform(uid).Coordinates.Offset(randomOffset);
-        var sound = _audio.PlayStatic(paracusia.Sounds, uid, newCoords);
 
+        // Stop the previous hallucination before starting a new one, otherwise
+        // overlapping streams would be left running with no reference kept.
+        _stream = StopStream(_stream);
+
+        var sound = _audio.PlayStatic(paracusia.Sounds, uid, newCoords);
         if (sound == null)
             return;
 
         // Play the sound
-        paracusia.Stream = sound!.Value.Entity;
+        _stream = sound.Value.Entity;
     }
 
+    /// <summary>
+    /// Forge-Change: directly deletes a client-side audio entity instead of going
+    /// through <see cref="SharedAudioSystem.Stop"/>, which silently does nothing
+    /// when called outside the first predicted tick and would orphan the stream.
+    /// </summary>
+    private EntityUid? StopStream(EntityUid? stream)
+    {
+        if (stream is { } entity && !TerminatingOrDeleted(entity))
+            QueueDel(entity);
+
+        return null;
+    }
 }

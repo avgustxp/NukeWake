@@ -8,7 +8,7 @@
     SnowfallHeavy: 0
     SnowfallHeavyExtreme: 0
   # Forge-Change-End
-  mapName: 'РЎР°РЅРЅРёРІРµР№Р»'
+  mapName: 'Саннивейл'
   mapPath: /Maps/Corvax/CorvaxSunnyvaleSurface.yml # Forge-Change
   minPlayers: 0
   stations:
@@ -16,7 +16,7 @@
       stationProto: FalloutStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'РЎР°РЅРЅРёРІРµР№Р»'
+          mapNameTemplate: 'Саннивейл'
         - type: CP14StationAdditionalMap
           mapPaths:
           - /Maps/Corvax/CorvaxSunnyvaleUnderground.yml # Forge-Change
@@ -31,10 +31,6 @@
             WastelandFarmer: [ 2, 3 ]
             WastelandChaplain: [ 1, 1 ]
             WastelandBartender: [ 1, 2 ]
-            TribalElder: [ 1, 1 ]
-            Tribal: [ 2, 4 ]
-            TribalFarmer: [ 1, 2 ]
-            TribalHealer: [ 1, 2 ]
             TownMayor: [ 1, 1 ]
             TownSheriff: [ 1, 1 ]
             TownDeputy: [ 2, 4 ]
@@ -43,40 +39,37 @@
             TownShopkeeper: [ 1, 1 ]
             TownShopkeeperHelper: [ 1, 1 ]
             Townsperson: [ 5, 5 ]
+            # NCR
             NCRLT: [ 1, 1 ]
-            NCRRangerVeteran: [ 1, 1 ]
-            NCRRanger: [ 2, 3 ]
-            NCRSGT: [ 2, 3 ]
+            NCRMPinvestigator: [ 1, 1 ]
+            NCRSGT: [ 2, 2 ]
             NCRWS: [ 2, 2 ]
-            NCREngineer: [ 2, 2 ]
-            NCRMedic: [ 1, 2 ]
-            NCRSoldier: [ 3, 6 ]
-            NCRCadet: [ 2, 5 ]
-            # Forge-Change-Start
-            NCRMPinvestigator : [ 1, 1 ]
-#            CaravanLeader: [ 1, 1 ]
-#            CaravanTrader: [ 1, 1 ]
-#            CaravanGuard: [ 2, 2 ]
-#             BoSWashingtonCommander: [ 1, 0 ]
-            # BoSWashingtonPaladin: [ 1, 0 ]
-            # BoSWashingtonScribe: [ 2, 0 ]
-            # BoSWashingtonKnight: [ 2, 2 ]
-            # BoSWashingtonInitiate: [ 0, 2 ]
+            NCRMedic: [ 2, 2 ]
+            NCREngineer: [ 1, 1 ]
+            NCRSoldier: [ 4, 4 ]
+            NCRCadet: [ 3, 3 ]
+            NCRRanger: [ 4, 4 ]
+            NCRRangerVeteran: [ 1, 1 ]
+            # West BoS
             BoSWestElderCommander: [ 1, 1 ]
-            BoSWestPaladin: [ 1, 2 ]
-            BoSWestKnight: [ 2, 3 ]
-            BoSWestScribe: [ 1, 2 ]
-            BoSWestGunsmith: [ 2, 2 ]
+            BoSWestPaladin: [ 2, 2 ]
+            BoSWestKnight: [ 4, 4 ]
+            BoSWestGunsmith: [ 4, 4 ] # оруженосец ЗБС
+            BoSWestScribe: [ 3, 3 ]
+            # Caesar's Legion
+            CaesarLegionCenturion: [ 1, 1 ]
+            CaesarLegionVenator: [ 1, 1 ]
+            CaesarLegionRecruitDean: [ 1, 1 ] # декан рекрутов
+            CaesarLegionBellatorDean: [ 1, 1 ] # декан воинов
+            CaesarLegionVeteranDean: [ 1, 1 ] # декан ветеранов
+            CaesarLegionLegionnaireVeteran: [ 5, 5 ]
+            CaesarLegionLegionnaireWarrior: [ 6, 6 ]
+            CaesarLegionLegionnaireRecruit: [ 7, 7 ]
+            CaesarLegionSlave: [ 3, 3 ]
+            # Other
             Followers: [ 2, 2 ]
             #Overseer: [ 1, 1 ]
             #VaultDoctor: [ 2, 2 ]
             #VaultDweller: [ 4, 4 ]
             #VaultEngineer: [ 1, 1 ]
             #VaultSecurity: [ 2, 2 ]
-            #CaesarLegionCenturion: [ 0, 1 ] # Corvax-Legion
-            #CaesarLegionVenator: [ 0, 1 ] # Corvax-Legion
-            #CaesarLegionDean: [ 0, 2 ] # Corvax-Legion
-            #CaesarLegionLegionnaireVeteran: [ 0, 3 ] # Corvax-Legion
-            #CaesarLegionLegionnaireWarrior: [ 0, 4 ] # Corvax-Legion
-            #CaesarLegionLegionnaireRecruit: [ 0, 6 ] # Corvax-Legion
-            # Forge-Change-End
