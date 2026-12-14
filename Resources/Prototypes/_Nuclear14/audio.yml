@@ -9,6 +9,16 @@
   rules: NearWasteland
   priority: 2
 
+# Radio songs provided by the server owner. Higher priority than regular wasteland ambience.
+- type: ambientMusic
+  id: WastelandSongs
+  sound:
+    params:
+      volume: -12
+    collection: AmbienceWastelandSongs
+  rules: NearWasteland
+  priority: 4
+
 #- type: ambientMusic
 #  id: Supermarket
 #  sound:
@@ -65,16 +75,35 @@
     - /Audio/_Nuclear14/Ambience/22-All-Clear_Signal.ogg
     - /Audio/_Nuclear14/Ambience/23-Acolytes_Of_The_New_God.ogg
     - /Audio/_Nuclear14/Ambience/24-Desert_Wind.ogg
-    
+
+- type: soundCollection
+  id: AmbienceWastelandSongs
+  files:
+    - /Audio/_Nuclear14/Ambience/25-Big_Iron.ogg
+    - /Audio/_Nuclear14/Ambience/26-Howdy_Pardner.ogg
+    - /Audio/_Nuclear14/Ambience/27-Its_A_Sin.ogg
+    - /Audio/_Nuclear14/Ambience/28-Hallo_Mister_X.ogg
+    - /Audio/_Nuclear14/Ambience/29-Happy_Times.ogg
+    - /Audio/_Nuclear14/Ambience/30-Heartaches_By_The_Number.ogg
+    - /Audio/_Nuclear14/Ambience/31-Im_Movin_Out.ogg
+    - /Audio/_Nuclear14/Ambience/32-Gangs_Of_New_Vegas.ogg
+    - /Audio/_Nuclear14/Ambience/33-Jingle_Jangle_Jingle.ogg
+    - /Audio/_Nuclear14/Ambience/34-Johnny_Guitar.ogg
+    - /Audio/_Nuclear14/Ambience/35-The_Two_Headed_Bear.ogg
+    - /Audio/_Nuclear14/Ambience/36-Lazy_Day_Blues.ogg
+    - /Audio/_Nuclear14/Ambience/37-The_Vipers_Sting.ogg
+    - /Audio/_Nuclear14/Ambience/38-Roundhouse_Rock.ogg
+    - /Audio/_Nuclear14/Ambience/39-Stars_Of_The_Midnight_Range.ogg
+
 - type: soundCollection
   id: AmbienceBrotherhood
   files:
-    - /Audio/_Nuclear14/Ambience/04-Metallic_Monks.ogg 
-    
+    - /Audio/_Nuclear14/Ambience/04-Metallic_Monks.ogg
+
 - type: soundCollection
   id: AmbienceEyebot
   files:
-    - /Audio/_Nuclear14/Music/MUS_Patriotic_America.ogg 
+    - /Audio/_Nuclear14/Music/MUS_Patriotic_America.ogg
     - /Audio/_Nuclear14/Music/MUS_Patriotic_BattleHymn.ogg
     - /Audio/_Nuclear14/Music/MUS_Patriotic_BattleHymn_mono.ogg
     - /Audio/_Nuclear14/Music/MUS_Patriotic_Dixie.ogg
