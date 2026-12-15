@@ -26,8 +26,6 @@
   components:
   - type: Sprite
     state: joshua_1
-  - type: Transform
-    noRot: true
   - type: Fixtures
     fixtures:
       fix1:
@@ -68,8 +66,6 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Misc/trees-ms.rsi
     state: bald
-  - type: Transform
-    noRot: true
   - type: Fixtures
     fixtures:
       fix1:

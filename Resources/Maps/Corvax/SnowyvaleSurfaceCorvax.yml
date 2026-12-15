@@ -774121,7 +774121,6 @@ entities:
   - uid: 96419
     components:
     - type: Transform
-      rot: 1.5707963267948966 rad
       pos: -33.5,-187.5
       parent: 1
   - uid: 96420

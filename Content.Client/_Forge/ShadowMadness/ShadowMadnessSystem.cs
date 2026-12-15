@@ -15,6 +15,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -76,6 +77,19 @@ public sealed class ShadowMadnessSystem : EntitySystem
 
     private float Now => (float) _timing.CurTime.TotalSeconds;
 
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        // Forge-Change: make sure the looping whisper is torn down the moment
+        // the local player is detached from the Shadow mob (death, respawn or
+        // role change). Relying only on the per-frame Update check could leave
+        // the client-side audio entity alive forever if the old mob is deleted
+        // before the next Update, or if Stop() is a no-op outside the first
+        // predicted tick.
+        SubscribeLocalEvent<ShadowMadnessComponent, LocalPlayerDetachedEvent>(OnLocalPlayerDetached);
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -95,8 +109,8 @@ public sealed class ShadowMadnessSystem : EntitySystem
             if (_phantoms.Count > 0)
                 ClearPhantoms();
 
-            _voiceStream = _audio.Stop(_voiceStream);
-            _whisperStream = _audio.Stop(_whisperStream);
+            _voiceStream = StopStream(_voiceStream);
+            _whisperStream = StopStream(_whisperStream);
             _madness = null;
             _suppressed = false;
             return;
@@ -110,7 +124,7 @@ public sealed class ShadowMadnessSystem : EntitySystem
             _fakeDamageAccum = 0f;
             _fakeDamagePhase = false;
             _nextPhantomHit = Now + madness.PhantomHitInterval;
-            _whisperStream = _audio.Stop(_whisperStream);
+            _whisperStream = StopStream(_whisperStream);
         }
 
         // While the Shadow is cloaked, all madness manifestations disappear: phantoms,
@@ -122,8 +136,8 @@ public sealed class ShadowMadnessSystem : EntitySystem
             {
                 _suppressed = true;
                 ClearPhantoms();
-                _voiceStream = _audio.Stop(_voiceStream);
-                _whisperStream = _audio.Stop(_whisperStream);
+                _voiceStream = StopStream(_voiceStream);
+                _whisperStream = StopStream(_whisperStream);
                 _fakeDamageAccum = 0f;
                 _fakeDamagePhase = false;
             }
@@ -588,13 +602,31 @@ public sealed class ShadowMadnessSystem : EntitySystem
     private void Reset()
     {
         ClearPhantoms();
-        _voiceStream = _audio.Stop(_voiceStream);
-        _whisperStream = _audio.Stop(_whisperStream);
+        _voiceStream = StopStream(_voiceStream);
+        _whisperStream = StopStream(_whisperStream);
         _madness = null;
         _localPlayer = null;
         _suppressed = false;
         _fakeDamageAccum = 0f;
         _fakeDamagePhase = false;
+    }
+
+    private void OnLocalPlayerDetached(EntityUid uid, ShadowMadnessComponent component, LocalPlayerDetachedEvent args)
+    {
+        Reset();
+    }
+
+    /// <summary>
+    /// Forge-Change: directly deletes a client-side audio entity instead of going
+    /// through <see cref="SharedAudioSystem.Stop"/>, which silently does nothing
+    /// when called outside the first predicted tick and would orphan the stream.
+    /// </summary>
+    private EntityUid? StopStream(EntityUid? stream)
+    {
+        if (stream is { } entity && !TerminatingOrDeleted(entity))
+            QueueDel(entity);
+
+        return null;
     }
 
     private void ClearPhantoms()

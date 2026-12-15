@@ -85,6 +85,11 @@ namespace Content.Server.Body.Systems
         {
             base.Update(frameTime);
 
+            // Forge-Change: buffer due metabolizers first.
+            // Reagent effects such as Polymorph (FEV) can add or remove
+            // MetabolizerComponent while it would otherwise be enumerated,
+            // which throws "Collection was modified" and aborts the tick.
+            var toUpdate = new ValueList<(EntityUid Uid, MetabolizerComponent Comp)>();
             var query = EntityQueryEnumerator<MetabolizerComponent>();
             while (query.MoveNext(out var uid, out var metab))
             {
@@ -93,6 +98,20 @@ namespace Content.Server.Body.Systems
                     continue;
 
                 metab.NextUpdate += metab.UpdateInterval;
+                toUpdate.Add((uid, metab));
+            }
+
+            foreach (var (uid, metab) in toUpdate)
+            {
+                // A previous metabolism effect may have deleted the entity or
+                // removed/replaced its metabolizer (e.g. polymorph). Skip those.
+                if (TerminatingOrDeleted(uid)
+                    || !TryComp<MetabolizerComponent>(uid, out var current)
+                    || current != metab)
+                {
+                    continue;
+                }
+
                 TryMetabolize((uid, metab));
             }
         }
