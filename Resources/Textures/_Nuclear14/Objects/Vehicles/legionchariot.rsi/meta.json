@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "license": "All Rights Reserved",
+  "copyright": "Provided by the server owner for NukeWake.",
+  "size": {
+    "x": 96,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "chariot",
+      "directions": 4
+    },
+    {
+      "name": "chariot-destroyed",
+      "directions": 4
+    }
+  ]
+}

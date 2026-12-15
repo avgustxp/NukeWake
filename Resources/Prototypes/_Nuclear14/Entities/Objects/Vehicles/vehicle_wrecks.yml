@@ -70,3 +70,29 @@
         layer:
         - MidImpassable
         - LowImpassable
+
+- type: entity
+  parent: BaseStructure
+  id: N14VehicleMotorbikeWreck
+  name: wrecked motorbike
+  description: A burnt-out motorbike. It could be repaired with a welding tool.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Vehicles/motorbike.rsi
+    state: motorbike-destroyed
+    noRot: true
+  - type: N14VehicleWreck
+    vehiclePrototype: N14VehicleMotorbike
+
+- type: entity
+  parent: BaseStructure
+  id: N14VehicleLegionChariotWreck
+  name: wrecked Legion chariot
+  description: The remains of a Legion chariot, twisted and blackened. It could be repaired with a welding tool.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Vehicles/legionchariot.rsi
+    state: chariot-destroyed
+    noRot: true
+  - type: N14VehicleWreck
+    vehiclePrototype: N14VehicleLegionChariot
