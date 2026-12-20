@@ -325,36 +325,3 @@ trait-description-N14GooglyEyes =
 trait-name-N14PetDogNCRK9Medical = NCR Medical K9
 trait-description-N14PetDogNCRK9Medical =
      You (might) have an NCRA trained medical dog companion assigned to you.
-trait-name-N14LegionDeadeye = Deadeye
-trait-description-N14LegionDeadeye =
-    You throw knives much faster and more accurately than others; years of training honed this skill.
-
-trait-name-N14LegionBullStrike = Bull Strike
-trait-description-N14LegionBullStrike =
-    Despite your rank, you were well trained in cold weapons. +15% melee damage.
-
-trait-name-N14LegionScout = Scout
-trait-description-N14LegionScout =
-    You run 10% faster than others.
-
-trait-name-N14LegionBerserker = Bellator Berserker
-trait-description-N14LegionBerserker =
-    You prefer cold weapons and refuse to use firearms. +25% cold weapon damage, +10% speed.
-
-trait-name-N14LegionGrecoRoman = Greco-Roman Wrestler
-trait-description-N14LegionGrecoRoman =
-    You studied historical wrestling manuals. Your shoves deal stamina damage like a baton.
-
-trait-name-N14LegionGladiator = Gladiator
-trait-description-N14LegionGladiator =
-    A fearless warrior who mastered cold weapons. +35% cold weapon damage, +15% speed, +10% damage resistance. You do not lose mobility at poor or bad condition. You cannot use firearms.
-
-trait-name-N14LegionSpartan = Spartan
-trait-description-N14LegionSpartan =
-    A hardened warrior. +20% cold weapon damage, +5% damage resistance. You do not lose mobility at poor or bad condition and slowly recover while in critical condition.
-
-trait-name-N14LegionVeteranScout = Veteran Scout
-trait-description-N14LegionVeteranScout =
-    +13% movement speed.
-
-legion-perk-no-guns-popup = You refuse to use firearms.

@@ -34,7 +34,6 @@
   - Knight
   - Scribe
   - Paladin
-  - RadioBroadcast
   special:
   - !type:AddComponentSpecial
     components:

@@ -28,7 +28,6 @@
   access:
   - CaesarLegion
   - CaesarLegionDean
-  - RadioBroadcast
   special:
   - !type:AddComponentSpecial
     components:
@@ -95,7 +94,6 @@
   access:
   - CaesarLegion
   - CaesarLegionDean
-  - RadioBroadcast
   special:
   - !type:AddComponentSpecial
     components:
@@ -156,7 +154,6 @@
   access:
   - CaesarLegion
   - CaesarLegionDean
-  - RadioBroadcast
   special:
   - !type:AddComponentSpecial
     components:

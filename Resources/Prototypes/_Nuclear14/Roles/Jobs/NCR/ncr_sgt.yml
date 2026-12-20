@@ -45,7 +45,6 @@
   access:
   - NCR
   - NCRSGT
-  - RadioBroadcast
   special:
   - !type:AddComponentSpecial
     components:

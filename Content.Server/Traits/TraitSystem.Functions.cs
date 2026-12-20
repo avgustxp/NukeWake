@@ -21,8 +21,6 @@ using Content.Shared.Mobs;
 using Content.Shared.Damage.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Weapons.Melee;
-using Content.Shared._Forge.Roles;
-using Content.Shared.Movement.Systems;
 using Robust.Shared.Audio;
 
 namespace Content.Server.Traits;
@@ -677,43 +675,5 @@ public sealed partial class TraitModifyUnarmed : TraitFunction
             melee.AttackRate *= AttackRateModifier.Value;
 
         entityManager.Dirty(uid, melee);
-    }
-}
-
-/// <summary>
-///     Multiplies the fields of an existing <see cref="RoleBonusComponent"/>, or adds one if the entity has none.
-/// </summary>
-[UsedImplicitly]
-public sealed partial class TraitModifyRoleBonus : TraitFunction
-{
-    [DataField, AlwaysPushInheritance]
-    public float WalkSpeedMultiplier = 1f;
-
-    [DataField, AlwaysPushInheritance]
-    public float SprintSpeedMultiplier = 1f;
-
-    [DataField, AlwaysPushInheritance]
-    public float MeleeDamageMultiplier = 1f;
-
-    /// <summary>
-    ///     Reduces the movement slowdown from damage. 1 = no change, 0 = full immunity.
-    /// </summary>
-    [DataField, AlwaysPushInheritance]
-    public float SlowOnDamageModifier = 1f;
-
-    public override void OnPlayerSpawn(EntityUid uid,
-        IComponentFactory factory,
-        IEntityManager entityManager,
-        ISerializationManager serializationManager)
-    {
-        var bonus = entityManager.EnsureComponent<RoleBonusComponent>(uid);
-
-        bonus.WalkSpeedMultiplier *= WalkSpeedMultiplier;
-        bonus.SprintSpeedMultiplier *= SprintSpeedMultiplier;
-        bonus.MeleeDamageMultiplier *= MeleeDamageMultiplier;
-        bonus.SlowOnDamageModifier *= SlowOnDamageModifier;
-
-        entityManager.Dirty(uid, bonus);
-        entityManager.System<MovementSpeedModifierSystem>().RefreshMovementSpeedModifiers(uid);
     }
 }
