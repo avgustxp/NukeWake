@@ -22,7 +22,6 @@
   - BoSWest
   - WestPaladin
   - WestKnight
-  - RadioBroadcast
   special:
   - !type:AddComponentSpecial
     components:
