@@ -13,10 +13,6 @@
       tags:
         - N14CartridgePistol5
     capacity: 200
-  - type: Item # #Burger - larger profile in bag to make up for capacity increase
-    size: Large
-    shape:
-    - 0,0,2,2
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container

@@ -61,8 +61,6 @@ namespace Content.Client.Chat.UI
 
         public Vector2 ContentSize { get; private set; }
 
-        private readonly List<BubbleTypewriter> _typewriters = new();
-
         // man down
         public event Action<EntityUid, SpeechBubble>? OnDied;
 
@@ -106,91 +104,9 @@ namespace Content.Client.Chat.UI
             bubble.Measure(Vector2Helpers.Infinity);
             ContentSize = bubble.DesiredSize;
             _verticalOffsetAchieved = -ContentSize.Y;
-
-            InitializeTypewriters();
         }
 
         protected abstract Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor = null);
-
-        /// <summary>
-        /// Registers a label whose text should be revealed one character at a time.
-        /// </summary>
-        protected void RegisterTypewriter(RichTextLabel label, FormattedMessage message)
-        {
-            var total = TypewriterHelper.CountRunes(message);
-            if (total <= 0)
-                return;
-
-            _typewriters.Add(new BubbleTypewriter
-            {
-                Label = label,
-                Message = message,
-                Total = total,
-                // Long messages speed up so they do not take longer than the cap.
-                Speed = Math.Max(TypewriterHelper.CharsPerSecond, total / TypewriterHelper.MaxDuration),
-            });
-        }
-
-        private void InitializeTypewriters()
-        {
-            if (_typewriters.Count == 0)
-                return;
-
-            var longest = 0f;
-            foreach (var typewriter in _typewriters)
-            {
-                // Start with one character so the bubble never measures as completely empty.
-                typewriter.Revealed = 1;
-                typewriter.Progress = 1;
-                typewriter.Label.SetMessage(TypewriterHelper.Truncate(typewriter.Message, 1));
-                longest = Math.Max(longest, (typewriter.Total - 1) / typewriter.Speed);
-            }
-
-            // Do not cut the reveal short when the message is longer than the default bubble lifetime.
-            _timeLeft = Math.Max(_timeLeft, longest + FadeTime + 0.5f);
-        }
-
-        private void AdvanceTypewriters(float deltaSeconds)
-        {
-            for (var i = _typewriters.Count - 1; i >= 0; i--)
-            {
-                var typewriter = _typewriters[i];
-                typewriter.Elapsed += deltaSeconds;
-                if (typewriter.Elapsed < TypewriterHelper.UpdateInterval)
-                    continue;
-
-                typewriter.Progress += typewriter.Elapsed * typewriter.Speed;
-                typewriter.Elapsed = 0;
-                var target = Math.Min((int) typewriter.Progress, typewriter.Total);
-                if (target > typewriter.Revealed)
-                {
-                    typewriter.Revealed = target;
-                    typewriter.Label.SetMessage(TypewriterHelper.Truncate(typewriter.Message, target));
-                }
-
-                if (typewriter.Revealed >= typewriter.Total)
-                    _typewriters.RemoveAt(i);
-            }
-        }
-
-        private void FinishTypewriters()
-        {
-            foreach (var typewriter in _typewriters)
-                typewriter.Label.SetMessage(typewriter.Message);
-
-            _typewriters.Clear();
-        }
-
-        private sealed class BubbleTypewriter
-        {
-            public RichTextLabel Label = default!;
-            public FormattedMessage Message = default!;
-            public int Total;
-            public int Revealed;
-            public float Progress;
-            public float Elapsed;
-            public float Speed;
-        }
 
         // #Forge-Change-Start: the chat controller advances lifetime even when Visible=false,
         // because hidden controls do not receive FrameUpdate from the UI manager.
@@ -212,8 +128,6 @@ namespace Content.Client.Chat.UI
                 Timer.Spawn(0, Die);
                 return;
             }
-
-            AdvanceTypewriters(args.DeltaSeconds);
 
             // Lerp to our new vertical offset if it's been modified.
             if (MathHelper.CloseToPercent(_verticalOffsetAchieved - VerticalOffset, 0, 0.1))
@@ -283,9 +197,6 @@ namespace Content.Client.Chat.UI
         /// </summary>
         public void FadeNow()
         {
-            // Do not force-fade a bubble that is still typing; show the full line first.
-            FinishTypewriters();
-
             if (_timeLeft > FadeTime)
             {
                 _timeLeft = FadeTime;
@@ -322,9 +233,7 @@ namespace Content.Client.Chat.UI
                 MaxWidth = SpeechMaxWidth,
             };
 
-            var formatted = FormatSpeech(message.WrappedMessage, fontColor);
-            label.SetMessage(formatted);
-            RegisterTypewriter(label, formatted);
+            label.SetMessage(FormatSpeech(message.WrappedMessage, fontColor));
 
             var panel = new PanelContainer
             {
@@ -354,9 +263,7 @@ namespace Content.Client.Chat.UI
                     MaxWidth = SpeechMaxWidth
                 };
 
-                var formatted = ExtractAndFormatSpeechSubstring(message, "BubbleContent", fontColor);
-                label.SetMessage(formatted);
-                RegisterTypewriter(label, formatted);
+                label.SetMessage(ExtractAndFormatSpeechSubstring(message, "BubbleContent", fontColor));
 
                 var unfanciedPanel = new PanelContainer
                 {
@@ -380,11 +287,8 @@ namespace Content.Client.Chat.UI
             };
 
             //We'll be honest. *Yes* this is hacky. Doing this in a cleaner way would require a bottom-up refactor of how saycode handles sending chat messages. -Myr
-            var headerMessage = ExtractAndFormatSpeechSubstring(message, "BubbleHeader", fontColor);
-            var contentMessage = ExtractAndFormatSpeechSubstring(message, "BubbleContent", fontColor);
-            bubbleHeader.SetMessage(headerMessage);
-            bubbleContent.SetMessage(contentMessage);
-            RegisterTypewriter(bubbleContent, contentMessage);
+            bubbleHeader.SetMessage(ExtractAndFormatSpeechSubstring(message, "BubbleHeader", fontColor));
+            bubbleContent.SetMessage(ExtractAndFormatSpeechSubstring(message, "BubbleContent", fontColor));
 
             //As for below: Some day this could probably be converted to xaml. But that is not today. -Myr
             var mainPanel = new PanelContainer
