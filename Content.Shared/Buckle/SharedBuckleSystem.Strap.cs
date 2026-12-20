@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Numerics;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Construction;
 using Content.Shared.Destructible;
@@ -74,26 +73,6 @@ public abstract partial class SharedBuckleSystem
         }
 
         return avail >= buckleComp.Size;
-    }
-
-    /// <summary>
-    /// Changes the strap's buckle offset and moves any currently buckled entities to match.
-    /// </summary>
-    public void SetBuckleOffset(EntityUid uid, Vector2 offset, StrapComponent? strap = null)
-    {
-        if (!Resolve(uid, ref strap, false))
-            return;
-
-        if (strap.BuckleOffset.Equals(offset))
-            return;
-
-        strap.BuckleOffset = offset;
-        Dirty(uid, strap);
-
-        foreach (var buckled in strap.BuckledEntities)
-        {
-            _transform.SetLocalPositionNoLerp(buckled, offset);
-        }
     }
 
     /// <summary>
