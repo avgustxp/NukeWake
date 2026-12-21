@@ -154,3 +154,23 @@
     Slash: 4
     Piercing: 4
     Heat: 4
+
+- type: damageModifierSet
+  id: N14LegionGladiatorResistance
+  coefficients:
+    Blunt: 0.9
+    Slash: 0.9
+    Piercing: 0.9
+    Heat: 0.9
+    Cold: 0.9
+    Shock: 0.9
+
+- type: damageModifierSet
+  id: N14LegionSpartanResistance
+  coefficients:
+    Blunt: 0.95
+    Slash: 0.95
+    Piercing: 0.95
+    Heat: 0.95
+    Cold: 0.95
+    Shock: 0.95
