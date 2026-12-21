@@ -616,6 +616,11 @@ public sealed class ChatUIController : UIController
             }
         }
         UpdateQueuedSpeechBubbles(delta);
+
+        foreach (var chat in _chats)
+        {
+            chat.UpdateTypewriter(delta.DeltaSeconds);
+        }
     }
 
     private void UpdateQueuedSpeechBubbles(FrameEventArgs delta)

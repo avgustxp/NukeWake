@@ -1,3 +1,4 @@
+using Content.Client.Chat.UI;
 using Content.Client.UserInterface.Systems.Chat.Controls;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
@@ -35,6 +36,13 @@ public partial class ChatBox : UIWidget
     private int _chatStackAmount = 0;
     private bool _chatStackEnabled => _chatStackAmount > 0;
     private List<ChatStackData> _chatStackList;
+
+    // Typewriter effect for newly received chat lines.
+    private const float TypewriterCharsPerSecond = TypewriterHelper.CharsPerSecond;
+    private const float TypewriterMaxDuration = TypewriterHelper.MaxDuration;
+
+    private TypewriterState? _typewriter;
+    private bool _suppressTypewriter;
    
 
     public ChatBox()
@@ -88,6 +96,9 @@ public partial class ChatBox : UIWidget
 
         msg.Read = true;
 
+        // Complete the previous typewriter before touching the last entry.
+        FinishTypewriter();
+
         var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
 
        
@@ -127,7 +138,7 @@ public partial class ChatBox : UIWidget
         for (int i = index; i >= 0; i--)
         {
             var data = _chatStackList[i];
-            AddLine(data.WrappedMessage, data.ColorOverride, data.RepeatCount);
+            AddLine(data.WrappedMessage, data.ColorOverride, data.RepeatCount, animate: false);
             Contents.RemoveEntry(Index.FromEnd(index + 2));
         }
     }
@@ -150,22 +161,29 @@ public partial class ChatBox : UIWidget
 
     public void Repopulate()
     {
+        _typewriter = null;
+        _suppressTypewriter = true;
         Contents.Clear();
         _chatStackList = new List<ChatStackData>(_chatStackAmount);
         foreach (var message in _controller.History)
         {
             OnMessageAdded(message.Item2);
         }
+        _suppressTypewriter = false;
     }
 
     private void OnChannelFilter(ChatChannel channel, bool active)
     {
+        _typewriter = null;
+        _suppressTypewriter = true;
         Contents.Clear();
 
         foreach (var message in _controller.History)
         {
             OnMessageAdded(message.Item2);
         }
+
+        _suppressTypewriter = false;
 
         if (active)
         {
@@ -173,7 +191,7 @@ public partial class ChatBox : UIWidget
         }
     }
 
-    public void AddLine(string message, Color color, int repeat = 0)
+    public void AddLine(string message, Color color, int repeat = 0, bool animate = true)
     {
         var formatted = new FormattedMessage(4); 
         formatted.PushColor(color);
@@ -188,7 +206,94 @@ public partial class ChatBox : UIWidget
                                 ("size", 8 + sizeIncrease)
                                 ));
         }
-        Contents.AddMessage(formatted);
+
+        if (animate && !_suppressTypewriter)
+            StartTypewriter(formatted);
+        else
+        {
+            // A non-animated line is being added after the animating one, so finish it first.
+            FinishTypewriter();
+            Contents.AddMessage(formatted);
+        }
+    }
+
+    /// <summary>
+    /// Advances the currently animating chat line. Called from the chat UI controller every frame.
+    /// </summary>
+    public void UpdateTypewriter(float deltaSeconds)
+    {
+        if (_typewriter is not { } state)
+            return;
+
+        if (Contents.EntryCount == 0)
+        {
+            _typewriter = null;
+            return;
+        }
+
+        state.Elapsed += deltaSeconds;
+        if (state.Elapsed < TypewriterHelper.UpdateInterval)
+            return;
+
+        state.Progress += state.Elapsed * state.Speed;
+        state.Elapsed = 0;
+        var target = Math.Min((int) state.Progress, state.Total);
+        if (target > state.Revealed)
+        {
+            state.Revealed = target;
+            Contents.SetMessage(Index.FromEnd(1), TypewriterHelper.Truncate(state.Message, target));
+        }
+
+        if (state.Revealed >= state.Total)
+            _typewriter = null;
+    }
+
+    private void StartTypewriter(FormattedMessage message)
+    {
+        FinishTypewriter();
+
+        var total = TypewriterHelper.CountRunes(message);
+        if (total <= 0)
+        {
+            Contents.AddMessage(message);
+            return;
+        }
+
+        var start = Math.Min(1, total);
+        Contents.AddMessage(TypewriterHelper.Truncate(message, start));
+
+        _typewriter = new TypewriterState
+        {
+            Message = message,
+            Total = total,
+            Revealed = start,
+            Progress = start,
+            // Long messages get a faster reveal so they do not take forever to finish.
+            Speed = Math.Max(TypewriterCharsPerSecond, total / TypewriterMaxDuration),
+        };
+    }
+
+    /// <summary>
+    /// Instantly reveals the rest of the currently animating line.
+    /// </summary>
+    private void FinishTypewriter()
+    {
+        if (_typewriter is not { } state)
+            return;
+
+        _typewriter = null;
+        if (Contents.EntryCount > 0)
+            Contents.SetMessage(Index.FromEnd(1), state.Message);
+    }
+
+    private sealed class TypewriterState
+    {
+        public FormattedMessage Message = default!;
+        public int Total;
+        public int Revealed;
+        public float Progress;
+        public float Elapsed;
+        public float Speed;
     }
 
     public void Focus(ChatSelectChannel? channel = null)
