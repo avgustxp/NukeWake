@@ -247,10 +247,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.75
-        Slash: 0.75
-        Piercing: 0.75
-        Heat: 0.75
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.9
   - type: ExplosionResistance
     damageCoefficient: 0.85
 
@@ -265,8 +265,8 @@
   - type: Clothing
     sprite: _NukeWake/Clothing/OuterClothing/Armor/LegionVenatorArmorLight.rsi
   - type: ClothingSpeedModifier
-    walkModifier: 1.1
-    sprintModifier: 1.1
+    walkModifier: 1.15
+    sprintModifier: 1.15
   - type: Armor
     modifiers:
       coefficients:
